@@ -8,7 +8,7 @@
     <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
-    <div class="bg-animation"></div>
+    <canvas id="processor3D"></canvas>
 
     <header>
         <nav class="glass-nav">
@@ -108,5 +108,116 @@
     <footer>
         <p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p>
     </footer>
+
+    <script>
+        const canvas = document.getElementById('processor3D');
+        const ctx = canvas.getContext('2d');
+        let w, h, angle = 0;
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function draw3DChip() {
+            ctx.clearRect(0, 0, w, h);
+            
+            const bgGrad = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, Math.max(w, h)*0.7);
+            bgGrad.addColorStop(0, 'rgba(0, 210, 255, 0.16)');
+            bgGrad.addColorStop(0.5, 'rgba(138, 43, 226, 0.08)');
+            bgGrad.addColorStop(1, '#040711');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const cy = h / 2;
+            const size = Math.min(w, h) * 0.42;
+            const tiltX = Math.sin(angle) * 18;
+            const tiltY = Math.cos(angle) * 14;
+
+            ctx.save();
+            ctx.translate(cx + tiltX, cy + tiltY);
+
+            for (let d = 22; d >= 0; d--) {
+                ctx.fillStyle = d === 0 ? '#0f172a' : `rgb(${8 + d}, ${18 + d}, ${32 + d})`;
+                ctx.beginPath();
+                ctx.roundRect(-size/2 + d*0.7, -size/2 + d*0.9, size, size, 24);
+                ctx.fill();
+            }
+
+            const pinCount = 12;
+            const pinSpacing = (size * 0.72) / pinCount;
+            const startOffset = -(size * 0.72) / 2 + pinSpacing / 2;
+
+            for (let i = 0; i < pinCount; i++) {
+                const pos = startOffset + i * pinSpacing;
+                const goldGrad = ctx.createLinearGradient(-10, -10, 10, 10);
+                goldGrad.addColorStop(0, '#f59e0b');
+                goldGrad.addColorStop(0.5, '#fde047');
+                goldGrad.addColorStop(1, '#b45309');
+                ctx.fillStyle = goldGrad;
+
+                ctx.fillRect(pos - 4, -size/2 - 14, 8, 16);
+                ctx.fillRect(pos - 4, size/2 - 2, 8, 16);
+                ctx.fillRect(-size/2 - 14, pos - 4, 16, 8);
+                ctx.fillRect(size/2 - 2, pos - 4, 16, 8);
+            }
+
+            const metalGrad = ctx.createLinearGradient(-size/2, -size/2, size/2, size/2);
+            metalGrad.addColorStop(0, '#64748b');
+            metalGrad.addColorStop(0.3, '#cbd5e1');
+            metalGrad.addColorStop(0.6, '#334155');
+            metalGrad.addColorStop(1, '#0f172a');
+            ctx.fillStyle = metalGrad;
+            ctx.beginPath();
+            ctx.roundRect(-size*0.42, -size*0.42, size*0.84, size*0.84, 18);
+            ctx.fill();
+
+            ctx.fillStyle = '#060a14';
+            ctx.beginPath();
+            ctx.roundRect(-size*0.35, -size*0.35, size*0.70, size*0.70, 14);
+            ctx.fill();
+
+            const coreSize = size * 0.44;
+            const coreGrad = ctx.createLinearGradient(-coreSize/2, -coreSize/2, coreSize/2, coreSize/2);
+            coreGrad.addColorStop(0, '#00f2fe');
+            coreGrad.addColorStop(0.5, '#4facfe');
+            coreGrad.addColorStop(1, '#a855f7');
+            
+            ctx.shadowColor = '#00f2fe';
+            ctx.shadowBlur = 28;
+            ctx.fillStyle = coreGrad;
+            ctx.beginPath();
+            ctx.roundRect(-coreSize/2, -coreSize/2, coreSize, coreSize, 10);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            ctx.strokeStyle = 'rgba(6, 10, 20, 0.75)';
+            ctx.lineWidth = 2.5;
+            for (let g = -2; g <= 2; g++) {
+                ctx.beginPath();
+                ctx.moveTo(-coreSize*0.4, g * (coreSize*0.16));
+                ctx.lineTo(coreSize*0.4, g * (coreSize*0.16));
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(g * (coreSize*0.16), -coreSize*0.4);
+                ctx.lineTo(g * (coreSize*0.16), coreSize*0.4);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `bold ${Math.max(12, size*0.055)}px Poppins, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText("SWAGATA'S AI-CORE", 0, size*0.31);
+
+            ctx.restore();
+            angle += 0.015;
+            requestAnimationFrame(draw3DChip);
+        }
+        draw3DChip();
+    </script>
 </body>
 </html>
