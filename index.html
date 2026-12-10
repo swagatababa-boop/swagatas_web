@@ -61,118 +61,68 @@
         </div>
     </section>
     <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>
-
     <script>
-        const canvas = document.getElementById('processor3D'), ctx = canvas.getContext('2d');
-        let w = 0, h = 0, lastWidth = 0, t = 0;
-
-        function setCanvasSize() {
-            if (window.innerWidth !== lastWidth) {
-                lastWidth = w = canvas.width = window.innerWidth;
-                h = canvas.height = Math.max(window.innerHeight, document.documentElement.clientHeight);
-            }
+        const c = document.getElementById('processor3D'), x = c.getContext('2d');
+        let w = 0, h = 0, lw = 0, t = 0;
+        function sz() { if (window.innerWidth !== lw) { lw = w = c.width = window.innerWidth; h = c.height = Math.max(window.innerHeight, document.documentElement.clientHeight); } }
+        window.addEventListener('resize', sz); sz();
+        function p3(px, py, pz, rx, ry, cx, cy) {
+            let y1 = py*Math.cos(rx) - pz*Math.sin(rx), z1 = py*Math.sin(rx) + pz*Math.cos(rx);
+            let x2 = px*Math.cos(ry) + z1*Math.sin(ry), z2 = -px*Math.sin(ry) + z1*Math.cos(ry);
+            let s = 780 / (1000 + z2);
+            return { x: cx + x2*s, y: cy + y1*s, s: s };
         }
-        window.addEventListener('resize', setCanvasSize);
-        setCanvasSize();
-
-        function project3D(x, y, z, rx, ry, cx, cy) {
-            let y1 = y * Math.cos(rx) - z * Math.sin(rx);
-            let z1 = y * Math.sin(rx) + z * Math.cos(rx);
-            let x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
-            let z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
-            let fov = 780;
-            let scale = fov / (fov + z2 + 220);
-            return { x: cx + x2 * scale, y: cy + y1 * scale, scale: scale };
-        }
-
-        function draw3DBox(halfW, halfH, zBottom, zTop, rx, ry, cx, cy, topFill, sideDark, sideLight, strokeCol) {
-            const b1 = project3D(-halfW, -halfH, zBottom, rx, ry, cx, cy);
-            const b2 = project3D(halfW, -halfH, zBottom, rx, ry, cx, cy);
-            const b3 = project3D(halfW, halfH, zBottom, rx, ry, cx, cy);
-            const b4 = project3D(-halfW, halfH, zBottom, rx, ry, cx, cy);
-
-            const t1 = project3D(-halfW, -halfH, zTop, rx, ry, cx, cy);
-            const t2 = project3D(halfW, -halfH, zTop, rx, ry, cx, cy);
-            const t3 = project3D(halfW, halfH, zTop, rx, ry, cx, cy);
-            const t4 = project3D(-halfW, halfH, zTop, rx, ry, cx, cy);
-
-            const walls = [
-                { pts: [b4, b3, t3, t4], col: sideDark, ny: 1, nx: 0 },
-                { pts: [b2, b3, t3, t2], col: sideLight, ny: 0, nx: 1 },
-                { pts: [b1, b2, t2, t1], col: sideLight, ny: -1, nx: 0 },
-                { pts: [b1, b4, t4, t1], col: sideDark, ny: 0, nx: -1 }
-            ];
-
-            walls.forEach(wall => {
-                ctx.beginPath();
-                ctx.moveTo(wall.pts[0].x, wall.pts[0].y);
-                ctx.lineTo(wall.pts[1].x, wall.pts[1].y);
-                ctx.lineTo(wall.pts[2].x, wall.pts[2].y);
-                ctx.lineTo(wall.pts[3].x, wall.pts[3].y);
-                ctx.closePath();
-                ctx.fillStyle = wall.col;
-                ctx.fill();
-                if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 0.8; ctx.stroke(); }
+        function box(hw, hh, zb, zt, rx, ry, cx, cy, topC, darkC, lightC, str) {
+            let b = [p3(-hw,-hh,zb,rx,ry,cx,cy), p3(hw,-hh,zb,rx,ry,cx,cy), p3(hw,hh,zb,rx,ry,cx,cy), p3(-hw,hh,zb,rx,ry,cx,cy)];
+            let u = [p3(-hw,-hh,zt,rx,ry,cx,cy), p3(hw,-hh,zt,rx,ry,cx,cy), p3(hw,hh,zt,rx,ry,cx,cy), p3(-hw,hh,zt,rx,ry,cx,cy)];
+            [[b[3],b[2],u[2],u[3],darkC],[b[1],b[2],u[2],u[1],lightC],[b[0],b[1],u[1],u[0],lightC],[b[0],b[3],u[3],u[0],darkC]].forEach(w => {
+                x.beginPath(); x.moveTo(w[0].x,w[0].y); x.lineTo(w[1].x,w[1].y); x.lineTo(w[2].x,w[2].y); x.lineTo(w[3].x,w[3].y); x.closePath();
+                x.fillStyle = w[4]; x.fill(); if(str){ x.strokeStyle=str; x.lineWidth=0.7; x.stroke(); }
             });
-
-            ctx.beginPath();
-            ctx.moveTo(t1.x, t1.y);
-            ctx.lineTo(t2.x, t2.y);
-            ctx.lineTo(t3.x, t3.y);
-            ctx.lineTo(t4.x, t4.y);
-            ctx.closePath();
-            ctx.fillStyle = topFill;
-            ctx.fill();
-            if (strokeCol) { ctx.strokeStyle = strokeCol; ctx.lineWidth = 1.2; ctx.stroke(); }
+            x.beginPath(); x.moveTo(u[0].x,u[0].y); x.lineTo(u[1].x,u[1].y); x.lineTo(u[2].x,u[2].y); x.lineTo(u[3].x,u[3].y); x.closePath();
+            x.fillStyle = topC; x.fill(); if(str){ x.strokeStyle=str; x.lineWidth=1.2; x.stroke(); }
         }
-
-        function render() {
-            ctx.clearRect(0, 0, w, h);
-
-            const bg = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, Math.max(w, h)*0.75);
-            bg.addColorStop(0, 'rgba(0, 220, 255, 0.22)');
-            bg.addColorStop(0.55, 'rgba(120, 40, 220, 0.12)');
-            bg.addColorStop(1, '#040711');
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, w, h);
-
-            const cx = w / 2;
-            const cy = h / 2;
-            const base = Math.min(w, h) * 0.34;
-            const rx = 0.48 + Math.sin(t) * 0.16;
-            const ry = Math.cos(t * 0.85) * 0.28;
-
-            // 1. Deep Floating Drop Shadow on Floor
-            ctx.save();
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
-            ctx.shadowBlur = 55;
-            draw3DBox(base*1.05, base*1.05, -75, -70, rx, ry, cx + 18, cy + 36, 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0.85)', null);
-            ctx.restore();
-
-            // 2. Thick Green-Teal PCB Substrate Board (3D Extruded Height: 0 to 18)
-            const pcbTop = ctx.createLinearGradient(cx - base, cy - base, cx + base, cy + base);
-            pcbTop.addColorStop(0, '#0f3d3e');
-            pcbTop.addColorStop(0.5, '#09262c');
-            pcbTop.addColorStop(1, '#041318');
-            draw3DBox(base, base, 0, 18, rx, ry, cx, cy, pcbTop, '#031114', '#165b5c', 'rgba(0, 242, 254, 0.35)');
-
-            // 3. 3D Gold Pins protruding around the PCB
-            const pins = 11;
-            for (let i = -pins/2 + 0.5; i < pins/2; i++) {
-                let offset = (i / (pins/2)) * (base * 0.82);
-                draw3DBox(base*0.032, base*0.07, 4, 14, rx, ry, cx + offset*Math.cos(ry), cy - base*0.95, '#fbbf24', '#78350f', '#fde047', null);
-                draw3DBox(base*0.032, base*0.07, 4, 14, rx, ry, cx + offset*Math.cos(ry), cy + base*0.95, '#fbbf24', '#78350f', '#fde047', null);
+        function run() {
+            x.clearRect(0, 0, w, h);
+            let bg = x.createRadialGradient(w/2, h/2, 20, w/2, h/2, Math.max(w,h)*0.75);
+            bg.addColorStop(0, 'rgba(0,220,255,0.24)'); bg.addColorStop(0.55, 'rgba(120,40,220,0.12)'); bg.addColorStop(1, '#040711');
+            x.fillStyle = bg; x.fillRect(0, 0, w, h);
+            let cx = w/2, cy = h/2, b = Math.min(w,h)*0.34, rx = 0.48 + Math.sin(t)*0.16, ry = Math.cos(t*0.85)*0.28;
+            x.save(); x.shadowColor = 'rgba(0,0,0,0.95)'; x.shadowBlur = 50;
+            box(b*1.05, b*1.05, -75, -70, rx, ry, cx+18, cy+36, 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0.85)', null);
+            x.restore();
+            let pcb = x.createLinearGradient(cx-b, cy-b, cx+b, cy+b);
+            pcb.addColorStop(0, '#0f3d3e'); pcb.addColorStop(0.5, '#09262c'); pcb.addColorStop(1, '#041318');
+            box(b, b, 0, 18, rx, ry, cx, cy, pcb, '#031114', '#165b5c', 'rgba(0,242,254,0.35)');
+            for (let i = -5; i <= 5; i++) {
+                let off = (i/5.5)*(b*0.82);
+                box(b*0.03, b*0.07, 4, 14, rx, ry, cx+off*Math.cos(ry), cy-b*0.95, '#fbbf24', '#78350f', '#fde047', null);
+                box(b*0.03, b*0.07, 4, 14, rx, ry, cx+off*Math.cos(ry), cy+b*0.95, '#fbbf24', '#78350f', '#fde047', null);
             }
-
-            // 4. Raised Brushed Metallic Heat Spreader (Height: 18 to 38)
-            const ihsGrad = ctx.createLinearGradient(cx - base*0.7, cy - base*0.7, cx + base*0.7, cy + base*0.7);
-            ihsGrad.addColorStop(0, '#cbd5e1');
-            ihsGrad.addColorStop(0.35, '#64748b');
-            ihsGrad.addColorStop(0.7, '#94a3b8');
-            ihsGrad.addColorStop(1, '#1e293b');
-            draw3DBox(base*0.78, base*0.78, 18, 38, rx, ry, cx, cy, ihsGrad, '#1e293b', '#94a3b8', 'rgba(255,255,255,0.4)');
-
-            // 5. Recessed Dark Silicon Frame (Height: 38 to 44)
-            draw3DBox(base*0.56, base*0.56, 38, 44, rx, ry, cx, cy, '#060a14', '#02040a', '#1e293b', 'rgba(0, 242, 254, 0.4)');
-
-            // 6. High-Raised Glowing 3D Silicon Die Core (Height: 44 to 62)
+            let ihs = x.createLinearGradient(cx-b*0.7, cy-b*0.7, cx+b*0.7, cy+b*0.7);
+            ihs.addColorStop(0, '#cbd5e1'); ihs.addColorStop(0.4, '#64748b'); ihs.addColorStop(0.7, '#94a3b8'); ihs.addColorStop(1, '#1e293b');
+            box(b*0.78, b*0.78, 18, 38, rx, ry, cx, cy, ihs, '#1e293b', '#94a3b8', 'rgba(255,255,255,0.4)');
+            box(b*0.56, b*0.56, 38, 44, rx, ry, cx, cy, '#060a14', '#02040a', '#1e293b', 'rgba(0,242,254,0.4)');
+            let core = x.createLinearGradient(cx-b*0.4, cy-b*0.4, cx+b*0.4, cy+b*0.4);
+            core.addColorStop(0, '#00f2fe'); core.addColorStop(0.5, '#3b82f6'); core.addColorStop(1, '#a855f7');
+            x.save(); x.shadowColor = '#00f2fe'; x.shadowBlur = 30;
+            box(b*0.40, b*0.40, 44, 62, rx, ry, cx, cy, core, '#1d4ed8', '#67e8f9', '#ffffff');
+            x.restore();
+            let top = p3(0, 0, 63, rx, ry, cx, cy);
+            x.save(); x.translate(top.x, top.y); x.scale(top.s, top.s*Math.cos(rx)); x.rotate(ry*0.6);
+            x.strokeStyle = 'rgba(4,7,17,0.75)'; x.lineWidth = 2.5;
+            let gs = b*0.34;
+            for (let g = -2; g <= 2; g++) {
+                x.beginPath(); x.moveTo(-gs, g*gs*0.38); x.lineTo(gs, g*gs*0.38); x.stroke();
+                x.beginPath(); x.moveTo(g*gs*0.38, -gs); x.lineTo(g*gs*0.38, gs); x.stroke();
+            }
+            x.fillStyle = '#ffffff'; x.font = '800 ' + Math.max(12, b*0.095) + 'px Poppins, sans-serif';
+            x.textAlign = 'center'; x.shadowColor = 'rgba(0,0,0,0.9)'; x.shadowBlur = 6;
+            x.fillText("SWAGATA'S AI", 0, b*0.58);
+            x.restore();
+            t += 0.018; requestAnimationFrame(run);
+        }
+        run();
+    </script>
+</body>
+</html>
