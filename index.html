@@ -9,7 +9,6 @@
 </head>
 <body>
     <canvas id="processor3D"></canvas>
-
     <header>
         <nav class="glass-nav">
             <div class="logo">SWAGATA'S</div>
@@ -22,7 +21,6 @@
             </ul>
         </nav>
     </header>
-
     <section id="home" class="hero">
         <div class="hero-content card-3d">
             <h1>Building Next-Gen <span class="highlight">Android Apps</span> & <span class="highlight">3D Websites</span></h1>
@@ -33,67 +31,25 @@
             </div>
         </div>
     </section>
-
     <section id="apps" class="section">
         <h2 class="section-title">Our 6 Android Applications</h2>
         <div class="grid-container">
-            <div class="card-3d app-card">
-                <div class="app-icon">📱</div>
-                <h3>App One</h3>
-                <p>Smart utility and daily productivity tool built for speed and simplicity.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">⚡</div>
-                <h3>App Two</h3>
-                <p>Fast, lightweight performance enhancer and user-friendly interface.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🎨</div>
-                <h3>App Three</h3>
-                <p>Creative design and customization companion for Android devices.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🛡️</div>
-                <h3>App Four</h3>
-                <p>Secure data management and smart organization for everyday tasks.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🚀</div>
-                <h3>App Five</h3>
-                <p>Next-level digital assistant engineered for seamless navigation.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🌐</div>
-                <h3>App Six</h3>
-                <p>Connected smart tools designed to simplify your digital lifestyle.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
+            <div class="card-3d app-card"><div class="app-icon">📱</div><h3>App One</h3><p>Smart utility and daily productivity tool built for speed and simplicity.</p><span class="badge">Coming Soon on Play Store</span></div>
+            <div class="card-3d app-card"><div class="app-icon">⚡</div><h3>App Two</h3><p>Fast, lightweight performance enhancer and user-friendly interface.</p><span class="badge">Coming Soon on Play Store</span></div>
+            <div class="card-3d app-card"><div class="app-icon">🎨</div><h3>App Three</h3><p>Creative design and customization companion for Android devices.</p><span class="badge">Coming Soon on Play Store</span></div>
+            <div class="card-3d app-card"><div class="app-icon">🛡️</div><h3>App Four</h3><p>Secure data management and smart organization for everyday tasks.</p><span class="badge">Coming Soon on Play Store</span></div>
+            <div class="card-3d app-card"><div class="app-icon">🚀</div><h3>App Five</h3><p>Next-level digital assistant engineered for seamless navigation.</p><span class="badge">Coming Soon on Play Store</span></div>
+            <div class="card-3d app-card"><div class="app-icon">🌐</div><h3>App Six</h3><p>Connected smart tools designed to simplify your digital lifestyle.</p><span class="badge">Coming Soon on Play Store</span></div>
         </div>
     </section>
-
     <section id="services" class="section">
         <h2 class="section-title">Web Development Services</h2>
         <div class="grid-container">
-            <div class="card-3d service-card">
-                <h3>3D Interactive Websites</h3>
-                <p>Modern, responsive websites with 3D glassmorphism effects and smooth animations.</p>
-            </div>
-            <div class="card-3d service-card">
-                <h3>Custom Android Development</h3>
-                <p>End-to-end Android application design, development, and Play Store deployment.</p>
-            </div>
-            <div class="card-3d service-card">
-                <h3>Business Portfolio & Landing Pages</h3>
-                <p>High-converting, fast-loading websites tailored for brands and startups.</p>
-            </div>
+            <div class="card-3d service-card"><h3>3D Interactive Websites</h3><p>Modern, responsive websites with 3D glassmorphism effects and smooth animations.</p></div>
+            <div class="card-3d service-card"><h3>Custom Android Development</h3><p>End-to-end Android application design, development, and Play Store deployment.</p></div>
+            <div class="card-3d service-card"><h3>Business Portfolio & Landing Pages</h3><p>High-converting, fast-loading websites tailored for brands and startups.</p></div>
         </div>
     </section>
-
     <section id="contact" class="section">
         <div class="card-3d contact-box">
             <h2>Get In Touch</h2>
@@ -104,132 +60,62 @@
             </div>
         </div>
     </section>
-
-    <footer>
-        <p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p>
-    </footer>
-
+    <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>
     <script>
-        const canvas = document.getElementById('processor3D');
-        const ctx = canvas.getContext('2d');
+        const canvas = document.getElementById('processor3D'), ctx = canvas.getContext('2d');
         let w, h, angle = 0;
-
-        function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
+        function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        function drawBox(x, y, width, height, r) {
+            ctx.beginPath(); ctx.moveTo(x+r, y); ctx.lineTo(x+width-r, y); ctx.quadraticCurveTo(x+width, y, x+width, y+r);
+            ctx.lineTo(x+width, y+height-r); ctx.quadraticCurveTo(x+width, y+height, x+width-r, y+height);
+            ctx.lineTo(x+r, y+height); ctx.quadraticCurveTo(x, y+height, x, y+height-r);
+            ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
         }
-        window.addEventListener('resize', resize);
-        resize();
-
-        function drawBox(x, y, width, height, radius) {
-            ctx.beginPath();
-            ctx.moveTo(x + radius, y);
-            ctx.lineTo(x + width - radius, y);
-            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-            ctx.lineTo(x + width, y + height - radius);
-            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-            ctx.lineTo(x + radius, y + height);
-            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-            ctx.lineTo(x, y + radius);
-            ctx.quadraticCurveTo(x, y, x + radius, y);
-            ctx.closePath();
-        }
-
         function draw3DChip() {
             ctx.clearRect(0, 0, w, h);
-
             const bgGrad = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, Math.max(w, h)*0.75);
-            bgGrad.addColorStop(0, 'rgba(0, 242, 254, 0.22)');
-            bgGrad.addColorStop(0.5, 'rgba(138, 43, 226, 0.12)');
-            bgGrad.addColorStop(1, '#040711');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, w, h);
-
-            const cx = w / 2;
-            const cy = h / 2;
-            const size = Math.min(w, h) * 0.52;
-            const tiltX = Math.sin(angle) * 22;
-            const tiltY = Math.cos(angle) * 16;
-
-            ctx.save();
-            ctx.translate(cx + tiltX, cy + tiltY);
-
-            // Neon Circuit Traces radiating from Chip
-            ctx.strokeStyle = 'rgba(0, 242, 254, 0.25)';
-            ctx.lineWidth = 2;
+            bgGrad.addColorStop(0, 'rgba(0, 242, 254, 0.25)'); bgGrad.addColorStop(0.5, 'rgba(138, 43, 226, 0.14)'); bgGrad.addColorStop(1, '#040711');
+            ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
+            const cx = w/2, cy = h/2, size = Math.min(w, h)*0.56, tiltX = Math.sin(angle)*24, tiltY = Math.cos(angle)*18;
+            ctx.save(); ctx.translate(cx + tiltX, cy + tiltY);
+            ctx.strokeStyle = 'rgba(0, 242, 254, 0.32)'; ctx.lineWidth = 2.5;
             for (let t = -3; t <= 3; t++) {
-                ctx.beginPath();
-                ctx.moveTo(t * (size*0.12), -size*0.5);
-                ctx.lineTo(t * (size*0.16), -h*0.6);
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(t * (size*0.12), size*0.5);
-                ctx.lineTo(t * (size*0.16), h*0.6);
-                ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(t*(size*0.12), -size*0.5); ctx.lineTo(t*(size*0.16), -h*0.6); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(t*(size*0.12), size*0.5); ctx.lineTo(t*(size*0.16), h*0.6); ctx.stroke();
             }
-
-            // Deep 3D Extruded Shadow & Solid Base (28 Layers)
-            for (let d = 28; d >= 0; d--) {
-                if (d === 28) {
-                    ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
-                    ctx.shadowBlur = 35;
-                } else {
-                    ctx.shadowBlur = 0;
-                }
-                ctx.fillStyle = d === 0 ? '#111c33' : `rgb(${6 + d}, ${16 + d}, ${34 + d})`;
-                drawBox(-size/2 + d*0.75, -size/2 + d*0.95, size, size, 24);
-                ctx.fill();
+            for (let d = 30; d >= 0; d--) {
+                ctx.shadowColor = d === 30 ? 'rgba(0, 0, 0, 0.95)' : 'transparent'; ctx.shadowBlur = d === 30 ? 40 : 0;
+                ctx.fillStyle = d === 0 ? '#111c33' : 'rgb('+(8+d)+','+(20+d)+','+(38+d)+')';
+                drawBox(-size/2 + d*0.8, -size/2 + d*1.0, size, size, 24); ctx.fill();
             }
-
-            // 3D Gold Pins on all 4 sides
-            const pinCount = 14;
-            const pinSpacing = (size * 0.76) / pinCount;
-            const startOffset = -(size * 0.76) / 2 + pinSpacing / 2;
-
-            for (let i = 0; i < pinCount; i++) {
-                const pos = startOffset + i * pinSpacing;
-                const goldGrad = ctx.createLinearGradient(-15, -15, 15, 15);
-                goldGrad.addColorStop(0, '#d97706');
-                goldGrad.addColorStop(0.5, '#fde047');
-                goldGrad.addColorStop(1, '#92400e');
-                ctx.fillStyle = goldGrad;
-
-                ctx.fillRect(pos - 4, -size/2 - 18, 8, 20);
-                ctx.fillRect(pos - 4, size/2 - 2, 8, 20);
-                ctx.fillRect(-size/2 - 18, pos - 4, 20, 8);
-                ctx.fillRect(size/2 - 2, pos - 4, 20, 8);
-            }
-
-            // Raised Metallic Heat Spreader Plate
-            const metalGrad = ctx.createLinearGradient(-size/2, -size/2, size/2, size/2);
-            metalGrad.addColorStop(0, '#475569');
-            metalGrad.addColorStop(0.3, '#e2e8f0');
-            metalGrad.addColorStop(0.6, '#334155');
-            metalGrad.addColorStop(1, '#0f172a');
-            ctx.fillStyle = metalGrad;
-            drawBox(-size*0.43, -size*0.43, size*0.86, size*0.86, 18);
-            ctx.fill();
-
-            // Inner Dark Silicon Cavity
-            ctx.fillStyle = '#050811';
-            drawBox(-size*0.35, -size*0.35, size*0.70, size*0.70, 14);
-            ctx.fill();
-
-            // Glowing 3D Silicon Die Core
-            const coreSize = size * 0.44;
-            const coreGrad = ctx.createLinearGradient(-coreSize/2, -coreSize/2, coreSize/2, coreSize/2);
-            coreGrad.addColorStop(0, '#00f2fe');
-            coreGrad.addColorStop(0.5, '#3b82f6');
-            coreGrad.addColorStop(1, '#a855f7');
-
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = 32;
-            ctx.fillStyle = coreGrad;
-            drawBox(-coreSize/2, -coreSize/2, coreSize, coreSize, 10);
-            ctx.fill();
             ctx.shadowBlur = 0;
-
-            // Micro-Circuit Grid inside Core
-            ctx.strokeStyle = 'rgba(4, 7, 17, 0.8)';
-            ctx.lineWidth = 2.5;
+            const pinCount = 14, pinSpacing = (size*0.76)/pinCount, startOffset = -(size*0.76)/2 + pinSpacing/2;
+            for (let i = 0; i < pinCount; i++) {
+                const pos = startOffset + i*pinSpacing, goldGrad = ctx.createLinearGradient(-15, -15, 15, 15);
+                goldGrad.addColorStop(0, '#f59e0b'); goldGrad.addColorStop(0.5, '#fef08a'); goldGrad.addColorStop(1, '#92400e');
+                ctx.fillStyle = goldGrad;
+                ctx.fillRect(pos-4, -size/2-20, 9, 22); ctx.fillRect(pos-4, size/2-2, 9, 22);
+                ctx.fillRect(-size/2-20, pos-4, 22, 9); ctx.fillRect(size/2-2, pos-4, 22, 9);
+            }
+            const metalGrad = ctx.createLinearGradient(-size/2, -size/2, size/2, size/2);
+            metalGrad.addColorStop(0, '#64748b'); metalGrad.addColorStop(0.3, '#f1f5f9'); metalGrad.addColorStop(0.6, '#334155'); metalGrad.addColorStop(1, '#0f172a');
+            ctx.fillStyle = metalGrad; drawBox(-size*0.43, -size*0.43, size*0.86, size*0.86, 18); ctx.fill();
+            ctx.fillStyle = '#050811'; drawBox(-size*0.35, -size*0.35, size*0.70, size*0.70, 14); ctx.fill();
+            const coreSize = size*0.44, coreGrad = ctx.createLinearGradient(-coreSize/2, -coreSize/2, coreSize/2, coreSize/2);
+            coreGrad.addColorStop(0, '#00f2fe'); coreGrad.addColorStop(0.5, '#3b82f6'); coreGrad.addColorStop(1, '#a855f7');
+            ctx.shadowColor = '#00f2fe'; ctx.shadowBlur = 35; ctx.fillStyle = coreGrad;
+            drawBox(-coreSize/2, -coreSize/2, coreSize, coreSize, 10); ctx.fill(); ctx.shadowBlur = 0;
+            ctx.strokeStyle = 'rgba(4, 7, 17, 0.85)'; ctx.lineWidth = 2.5;
+            for (let g = -2; g <= 2; g++) {
+                ctx.beginPath(); ctx.moveTo(-coreSize*0.42, g*(coreSize*0.16)); ctx.lineTo(coreSize*0.42, g*(coreSize*0.16)); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(g*(coreSize*0.16), -coreSize*0.42); ctx.lineTo(g*(coreSize*0.16), coreSize*0.42); ctx.stroke();
+            }
+            ctx.fillStyle = '#ffffff'; ctx.font = '800 ' + Math.max(13, size*0.058) + 'px Poppins, sans-serif';
+            ctx.textAlign = 'center'; ctx.fillText("SWAGATA'S AI-CORE", 0, size*0.31);
+            ctx.restore(); angle += 0.015; requestAnimationFrame(draw3DChip);
+        }
+        draw3DChip();
+    </script>
+</body>
+</html>
