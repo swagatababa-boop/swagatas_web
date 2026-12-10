@@ -98,21 +98,37 @@
             x.fillStyle = '#02040a'; x.fillRect(0, 0, w, h);
             x.save(); x.globalCompositeOperation = 'lighter';
             var sp = p3(0, 0, -10, rx, ry, rz, cx, cy);
-            var furnace = x.createRadialGradient(sp.x, sp.y, b*0.18, sp.x, sp.y, b*1.1);
-            furnace.addColorStop(0, 'rgba(255,250,210,0.92)'); furnace.addColorStop(0.42, 'rgba(255,105,0,0.75)'); furnace.addColorStop(0.75, 'rgba(210,20,10,0.32)'); furnace.addColorStop(1, 'transparent');
-            x.fillStyle = furnace; x.beginPath(); x.arc(sp.x, sp.y, b*1.1, 0, Math.PI*2); x.fill();
+
+            // Blinding Incandescent Yellow Core at the Base of the Chip
+            var furnace = x.createRadialGradient(sp.x, sp.y, b*0.12, sp.x, sp.y, b*1.18);
+            furnace.addColorStop(0, '#ffffff');
+            furnace.addColorStop(0.28, 'rgba(255, 250, 120, 0.98)');
+            furnace.addColorStop(0.55, 'rgba(255, 195, 0, 0.82)');
+            furnace.addColorStop(0.82, 'rgba(255, 85, 0, 0.42)');
+            furnace.addColorStop(1, 'transparent');
+            x.fillStyle = furnace; x.beginPath(); x.arc(sp.x, sp.y, b*1.18, 0, Math.PI*2); x.fill();
+
+            // Tongues of Fire: Blinding Yellow Base -> Deep Yellow Middle -> Fiery Orange Tips
             for (var k = 0; k < flames.length; k++) {
                 var fl = flames[k], flicker = Math.sin(t*fl.spd*2.4+fl.phase), wave = Math.cos(t*fl.spd*1.7+fl.phase)*0.14;
-                var reach = b*(fl.len+0.52+flicker*0.3), ang = fl.ang+Math.sin(t*0.4)*0.12;
+                var reach = b*(fl.len+0.56+flicker*0.32), ang = fl.ang+Math.sin(t*0.4)*0.12;
                 var tipX = sp.x+Math.cos(ang+wave)*reach, tipY = sp.y+Math.sin(ang+wave)*reach, baseR = b*0.44;
                 var lX = sp.x+Math.cos(ang-fl.spread)*baseR, lY = sp.y+Math.sin(ang-fl.spread)*baseR;
                 var rX = sp.x+Math.cos(ang+fl.spread)*baseR, rY = sp.y+Math.sin(ang+fl.spread)*baseR;
                 var mD = reach*0.58, c1X = sp.x+Math.cos(ang-fl.spread*0.6-wave)*mD, c1Y = sp.y+Math.sin(ang-fl.spread*0.6-wave)*mD;
                 var c2X = sp.x+Math.cos(ang+fl.spread*0.6-wave)*mD, c2Y = sp.y+Math.sin(ang+fl.spread*0.6-wave)*mD;
+
                 var fG = x.createLinearGradient(sp.x, sp.y, tipX, tipY);
-                fG.addColorStop(0, 'rgba(255,235,130,0.85)'); fG.addColorStop(0.45, 'rgba(255,85,0,0.68)'); fG.addColorStop(0.8, 'rgba(200,15,15,0.32)'); fG.addColorStop(1, 'transparent');
+                fG.addColorStop(0, '#ffffff');
+                fG.addColorStop(0.32, 'rgba(255, 245, 70, 0.96)');
+                fG.addColorStop(0.62, 'rgba(255, 185, 0, 0.85)');
+                fG.addColorStop(0.86, 'rgba(255, 75, 0, 0.72)');
+                fG.addColorStop(1, 'transparent');
+
                 x.beginPath(); x.moveTo(lX, lY); x.quadraticCurveTo(c1X, c1Y, tipX, tipY); x.quadraticCurveTo(c2X, c2Y, rX, rY); x.closePath(); x.fillStyle = fG; x.fill();
             }
+
+            // Sharp High-Speed Laser Rays Shooting Through the Fire
             var maxD = Math.max(w, h)*0.88;
             for (var j = 0; j < rays.length; j++) {
                 var r = rays[j], prog = (t*r.spd*20+r.off)%1, r1 = b*0.35+prog*maxD, r2 = r1+maxD*r.len*(0.3+prog), rAng = r.ang-Math.cos(t*0.5)*0.15;
@@ -122,12 +138,15 @@
                 x.strokeStyle = lg; x.lineWidth = r.w*(0.5+prog); x.lineCap = 'round'; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
             }
             x.restore();
+
             x.save(); x.shadowColor = '#000'; x.shadowBlur = 45;
             box(b*1.04, b*1.04, -55, -52, rx, ry, rz, cx+14, cy+38, 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', null);
             x.restore();
+
             var pcb = x.createLinearGradient(cx-b, cy-b, cx+b, cy+b);
             pcb.addColorStop(0, '#006d77'); pcb.addColorStop(0.5, '#003844'); pcb.addColorStop(1, '#01161e');
             box(b, b, 0, 16, rx, ry, rz, cx, cy, pcb, '#021b22', '#00818a', '#00f2fe');
+
             for (var i = -5; i <= 5; i++) {
                 var off = (i/5.5)*(b*0.84), pf = p3(off, b*0.92, 8, rx, ry, rz, cx, cy), pb = p3(off, -b*0.92, 8, rx, ry, rz, cx, cy);
                 var pl = p3(-b*0.92, off, 8, rx, ry, rz, cx, cy), pr = p3(b*0.92, off, 8, rx, ry, rz, cx, cy);
@@ -136,15 +155,18 @@
                 box(b*0.065, b*0.028, 2, 12, rx, ry, rz, pl.x, pl.y, '#ffd000', '#9a3412', '#f59e0b', null);
                 box(b*0.065, b*0.028, 2, 12, rx, ry, rz, pr.x, pr.y, '#ffd000', '#9a3412', '#f59e0b', null);
             }
+
             var ihs = x.createLinearGradient(cx-b*0.7, cy-b*0.7, cx+b*0.7, cy+b*0.7);
             ihs.addColorStop(0, '#e2e8f0'); ihs.addColorStop(0.45, '#475569'); ihs.addColorStop(0.8, '#94a3b8'); ihs.addColorStop(1, '#0f172a');
             box(b*0.76, b*0.76, 16, 34, rx, ry, rz, cx, cy, ihs, '#1e293b', '#64748b', 'rgba(255,255,255,0.6)');
             box(b*0.54, b*0.54, 34, 40, rx, ry, rz, cx, cy, '#02040a', '#000', '#1e293b', '#00f2fe');
+
             var core = x.createLinearGradient(cx-b*0.4, cy-b*0.4, cx+b*0.4, cy+b*0.4);
             core.addColorStop(0, '#00f2fe'); core.addColorStop(0.45, '#2563eb'); core.addColorStop(1, '#d946ef');
-            x.save(); x.shadowColor = '#ff7700'; x.shadowBlur = 32;
+            x.save(); x.shadowColor = '#ffe600'; x.shadowBlur = 38;
             box(b*0.38, b*0.38, 40, 56, rx, ry, rz, cx, cy, core, '#1e3a8a', '#38bdf8', '#ffffff');
             x.restore();
+
             x.strokeStyle = 'rgba(2,4,10,0.9)'; x.lineWidth = 2.6;
             var gs = b*0.32;
             for (var g = -2; g <= 2; g++) {
@@ -153,10 +175,12 @@
                 var p3v = p3(g*gs*0.38, -gs, 57, rx, ry, rz, cx, cy), p4v = p3(g*gs*0.38, gs, 57, rx, ry, rz, cx, cy);
                 x.beginPath(); x.moveTo(p3v.x, p3v.y); x.lineTo(p4v.x, p4v.y); x.stroke();
             }
+
             var oP = p3(0, b*0.65, 35, rx, ry, rz, cx, cy), rP = p3(50, b*0.65, 35, rx, ry, rz, cx, cy), dP = p3(0, b*0.65+50, 35, rx, ry, rz, cx, cy);
             x.save(); x.setTransform((rP.x-oP.x)/50, (rP.y-oP.y)/50, (dP.x-oP.x)/50, (dP.y-oP.y)/50, oP.x, oP.y);
             x.fillStyle = '#020617'; x.font = '800 ' + Math.max(12, b*0.11) + 'px Poppins, sans-serif';
             x.textAlign = 'center'; x.fillText("SWAGATA'S AI", 0, 0); x.restore();
+
             t += 0.018; requestAnimationFrame(run);
         }
         run();
