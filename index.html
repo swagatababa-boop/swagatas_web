@@ -91,7 +91,7 @@
             x.beginPath(); x.moveTo(u[0].x,u[0].y); x.lineTo(u[1].x,u[1].y); x.lineTo(u[2].x,u[2].y); x.lineTo(u[3].x,u[3].y); x.closePath();
             x.fillStyle = topC; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 1.4; x.stroke(); }
         }
-        function run() {
+         function run() {
             x.clearRect(0, 0, w, h);
             var cx = w/2, cy = h/2, b = Math.min(w,h)*0.33;
             var rx = Math.sin(t*0.72)*0.58 + Math.cos(t*0.31)*0.25, ry = Math.sin(t*0.53)*0.58 + Math.sin(t*0.23)*0.25, rz = Math.sin(t*0.37)*0.35;
@@ -99,19 +99,19 @@
             x.save(); x.globalCompositeOperation = 'lighter';
             var sp = p3(0, 0, -10, rx, ry, rz, cx, cy);
 
-            // Blinding Incandescent Yellow Core at the Base of the Chip
-            var furnace = x.createRadialGradient(sp.x, sp.y, b*0.12, sp.x, sp.y, b*1.18);
+            // Expanded Blinding Yellow Furnace Glow extending far outward
+            var furnace = x.createRadialGradient(sp.x, sp.y, b*0.15, sp.x, sp.y, b*1.38);
             furnace.addColorStop(0, '#ffffff');
-            furnace.addColorStop(0.28, 'rgba(255, 250, 120, 0.98)');
-            furnace.addColorStop(0.55, 'rgba(255, 195, 0, 0.82)');
-            furnace.addColorStop(0.82, 'rgba(255, 85, 0, 0.42)');
+            furnace.addColorStop(0.45, 'rgba(255, 252, 110, 0.98)');
+            furnace.addColorStop(0.75, 'rgba(255, 215, 0, 0.88)');
+            furnace.addColorStop(0.92, 'rgba(255, 95, 0, 0.55)');
             furnace.addColorStop(1, 'transparent');
-            x.fillStyle = furnace; x.beginPath(); x.arc(sp.x, sp.y, b*1.18, 0, Math.PI*2); x.fill();
+            x.fillStyle = furnace; x.beginPath(); x.arc(sp.x, sp.y, b*1.38, 0, Math.PI*2); x.fill();
 
-            // Tongues of Fire: Blinding Yellow Base -> Deep Yellow Middle -> Fiery Orange Tips
+            // Tongues of Fire: 80% Blinding & Deep Yellow -> Fiery Orange Only at the Very Tips
             for (var k = 0; k < flames.length; k++) {
                 var fl = flames[k], flicker = Math.sin(t*fl.spd*2.4+fl.phase), wave = Math.cos(t*fl.spd*1.7+fl.phase)*0.14;
-                var reach = b*(fl.len+0.56+flicker*0.32), ang = fl.ang+Math.sin(t*0.4)*0.12;
+                var reach = b*(fl.len+0.62+flicker*0.32), ang = fl.ang+Math.sin(t*0.4)*0.12;
                 var tipX = sp.x+Math.cos(ang+wave)*reach, tipY = sp.y+Math.sin(ang+wave)*reach, baseR = b*0.44;
                 var lX = sp.x+Math.cos(ang-fl.spread)*baseR, lY = sp.y+Math.sin(ang-fl.spread)*baseR;
                 var rX = sp.x+Math.cos(ang+fl.spread)*baseR, rY = sp.y+Math.sin(ang+fl.spread)*baseR;
@@ -120,9 +120,9 @@
 
                 var fG = x.createLinearGradient(sp.x, sp.y, tipX, tipY);
                 fG.addColorStop(0, '#ffffff');
-                fG.addColorStop(0.32, 'rgba(255, 245, 70, 0.96)');
-                fG.addColorStop(0.62, 'rgba(255, 185, 0, 0.85)');
-                fG.addColorStop(0.86, 'rgba(255, 75, 0, 0.72)');
+                fG.addColorStop(0.55, 'rgba(255, 248, 65, 0.98)');
+                fG.addColorStop(0.80, 'rgba(255, 200, 0, 0.92)');
+                fG.addColorStop(0.93, 'rgba(255, 80, 0, 0.85)');
                 fG.addColorStop(1, 'transparent');
 
                 x.beginPath(); x.moveTo(lX, lY); x.quadraticCurveTo(c1X, c1Y, tipX, tipY); x.quadraticCurveTo(c2X, c2Y, rX, rY); x.closePath(); x.fillStyle = fG; x.fill();
@@ -163,7 +163,7 @@
 
             var core = x.createLinearGradient(cx-b*0.4, cy-b*0.4, cx+b*0.4, cy+b*0.4);
             core.addColorStop(0, '#00f2fe'); core.addColorStop(0.45, '#2563eb'); core.addColorStop(1, '#d946ef');
-            x.save(); x.shadowColor = '#ffe600'; x.shadowBlur = 38;
+            x.save(); x.shadowColor = '#fff000'; x.shadowBlur = 42;
             box(b*0.38, b*0.38, 40, 56, rx, ry, rz, cx, cy, core, '#1e3a8a', '#38bdf8', '#ffffff');
             x.restore();
 
@@ -187,3 +187,4 @@
     </script>
 </body>
 </html>
+       
