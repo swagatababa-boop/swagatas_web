@@ -1,235 +1,241 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SWAGATA'S | Android Apps & 3D Web Development</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
-</head>
-<body>
-    <!-- Real-Time 3D Processor Canvas -->
-    <canvas id="processor3D"></canvas>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
 
-    <header>
-        <nav class="glass-nav">
-            <div class="logo">SWAGATA'S</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#apps">Apps</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="privacy.html">Privacy Policy</a></li>
-            </ul>
-        </nav>
-    </header>
+body {
+    background-color: #040711;
+    color: #ffffff;
+    overflow-x: hidden;
+}
 
-    <section id="home" class="hero">
-        <div class="hero-content card-3d">
-            <h1>Building Next-Gen <span class="highlight">Android Apps</span> & <span class="highlight">3D Websites</span></h1>
-            <p>Welcome to SWAGATA'S Digital Studio. Crafting innovative mobile experiences and modern web solutions.</p>
-            <div class="hero-buttons">
-                <a href="#apps" class="btn primary-btn">Explore 6 Apps</a>
-                <a href="https://wa.me" target="_blank" class="btn secondary-btn">WhatsApp Us</a>
-            </div>
-        </div>
-    </section>
+#processor3D {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
 
-    <section id="apps" class="section">
-        <h2 class="section-title">Our 6 Android Applications</h2>
-        <div class="grid-container">
-            <div class="card-3d app-card">
-                <div class="app-icon">📱</div>
-                <h3>App One</h3>
-                <p>Smart utility and daily productivity tool built for speed and simplicity.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">⚡</div>
-                <h3>App Two</h3>
-                <p>Fast, lightweight performance enhancer and user-friendly interface.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🎨</div>
-                <h3>App Three</h3>
-                <p>Creative design and customization companion for Android devices.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🛡️</div>
-                <h3>App Four</h3>
-                <p>Secure data management and smart organization for everyday tasks.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🚀</div>
-                <h3>App Five</h3>
-                <p>Next-level digital assistant engineered for seamless navigation.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-            <div class="card-3d app-card">
-                <div class="app-icon">🌐</div>
-                <h3>App Six</h3>
-                <p>Connected smart tools designed to simplify your digital lifestyle.</p>
-                <span class="badge">Coming Soon on Play Store</span>
-            </div>
-        </div>
-    </section>
+.glass-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: rgba(6, 10, 22, 0.78);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0, 242, 254, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-    <section id="services" class="section">
-        <h2 class="section-title">Web Development Services</h2>
-        <div class="grid-container">
-            <div class="card-3d service-card">
-                <h3>3D Interactive Websites</h3>
-                <p>Modern, responsive websites with 3D glassmorphism effects and smooth animations.</p>
-            </div>
-            <div class="card-3d service-card">
-                <h3>Custom Android Development</h3>
-                <p>End-to-end Android application design, development, and Play Store deployment.</p>
-            </div>
-            <div class="card-3d service-card">
-                <h3>Business Portfolio & Landing Pages</h3>
-                <p>High-converting, fast-loading websites tailored for brands and startups.</p>
-            </div>
-        </div>
-    </section>
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #00f2fe, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
-    <section id="contact" class="section">
-        <div class="card-3d contact-box">
-            <h2>Get In Touch</h2>
-            <p>Have a project in mind or feedback on our apps? Reach out directly!</p>
-            <div class="contact-details">
-                <a href="mailto:swagatababa@gmail.com" class="contact-item">📧 swagatababa@gmail.com</a>
-                <a href="https://wa.me" target="_blank" class="contact-item">💬 WhatsApp: +91 8250431769</a>
-            </div>
-        </div>
-    </section>
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
 
-    <footer>
-        <p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p>
-    </footer>
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
 
-    <!-- 3D High-Quality Processor Rendering Script -->
-    <script>
-        const canvas = document.getElementById('processor3D');
-        const ctx = canvas.getContext('2d');
-        let w, h, angle = 0;
+.nav-links a:hover {
+    color: #00f2fe;
+}
 
-        function resize() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 8%;
+    text-align: center;
+}
 
-        function draw3DChip() {
-            ctx.clearRect(0, 0, w, h);
-            
-            // Deep Space Glow
-            const bgGrad = ctx.createRadialGradient(w/2, h/2, 20, w/2, h/2, Math.max(w, h)*0.7);
-            bgGrad.addColorStop(0, 'rgba(0, 210, 255, 0.16)');
-            bgGrad.addColorStop(0.5, 'rgba(138, 43, 226, 0.08)');
-            bgGrad.addColorStop(1, '#040711');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, w, h);
+.hero-content {
+    max-width: 820px;
+    padding: 50px 30px;
+}
 
-            const cx = w / 2;
-            const cy = h / 2;
-            const size = Math.min(w, h) * 0.42;
-            const tiltX = Math.sin(angle) * 18;
-            const tiltY = Math.cos(angle) * 14;
+.hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 20px;
+    line-height: 1.25;
+}
 
-            ctx.save();
-            ctx.translate(cx + tiltX, cy + tiltY);
+.highlight {
+    background: linear-gradient(90deg, #00f2fe, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
-            // 3D Extruded Depth Layers (Makes chip look raised & physical)
-            for (let d = 22; d >= 0; d--) {
-                ctx.fillStyle = d === 0 ? '#0f172a' : `rgb(${8 + d}, ${18 + d}, ${32 + d})`;
-                ctx.beginPath();
-                ctx.roundRect(-size/2 + d*0.7, -size/2 + d*0.9, size, size, 24);
-                ctx.fill();
-            }
+.hero p {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
 
-            // Gold Pins on all 4 sides
-            const pinCount = 12;
-            const pinSpacing = (size * 0.72) / pinCount;
-            const startOffset = -(size * 0.72) / 2 + pinSpacing / 2;
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
 
-            for (let i = 0; i < pinCount; i++) {
-                const pos = startOffset + i * pinSpacing;
-                const goldGrad = ctx.createLinearGradient(-10, -10, 10, 10);
-                goldGrad.addColorStop(0, '#f59e0b');
-                goldGrad.addColorStop(0.5, '#fde047');
-                goldGrad.addColorStop(1, '#b45309');
-                ctx.fillStyle = goldGrad;
+.btn {
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
 
-                // Top & Bottom Pins
-                ctx.fillRect(pos - 4, -size/2 - 14, 8, 16);
-                ctx.fillRect(pos - 4, size/2 - 2, 8, 16);
-                // Left & Right Pins
-                ctx.fillRect(-size/2 - 14, pos - 4, 16, 8);
-                ctx.fillRect(size/2 - 2, pos - 4, 16, 8);
-            }
+.primary-btn {
+    background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+    color: #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.45);
+}
 
-            // Metallic Heat Spreader Plate (3D Bevel)
-            const metalGrad = ctx.createLinearGradient(-size/2, -size/2, size/2, size/2);
-            metalGrad.addColorStop(0, '#64748b');
-            metalGrad.addColorStop(0.3, '#cbd5e1');
-            metalGrad.addColorStop(0.6, '#334155');
-            metalGrad.addColorStop(1, '#0f172a');
-            ctx.fillStyle = metalGrad;
-            ctx.beginPath();
-            ctx.roundRect(-size*0.42, -size*0.42, size*0.84, size*0.84, 18);
-            ctx.fill();
+.secondary-btn {
+    background: rgba(0, 210, 255, 0.14);
+    color: #00f2fe;
+    border: 1px solid rgba(0, 210, 255, 0.45);
+}
 
-            // Inner Dark Silicon Cavity
-            ctx.fillStyle = '#060a14';
-            ctx.beginPath();
-            ctx.roundRect(-size*0.35, -size*0.35, size*0.70, size*0.70, 14);
-            ctx.fill();
+.btn:hover {
+    transform: translateY(-4px);
+}
 
-            // Glowing Silicon Die Core
-            const coreSize = size * 0.44;
-            const coreGrad = ctx.createLinearGradient(-coreSize/2, -coreSize/2, coreSize/2, coreSize/2);
-            coreGrad.addColorStop(0, '#00f2fe');
-            coreGrad.addColorStop(0.5, '#4facfe');
-            coreGrad.addColorStop(1, '#a855f7');
-            
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = 28;
-            ctx.fillStyle = coreGrad;
-            ctx.beginPath();
-            ctx.roundRect(-coreSize/2, -coreSize/2, coreSize, coreSize, 10);
-            ctx.fill();
-            ctx.shadowBlur = 0;
+.section {
+    padding: 70px 8%;
+}
 
-            // Micro-Circuit Traces inside Silicon Die
-            ctx.strokeStyle = 'rgba(6, 10, 20, 0.75)';
-            ctx.lineWidth = 2.5;
-            for (let g = -2; g <= 2; g++) {
-                ctx.beginPath();
-                ctx.moveTo(-coreSize*0.4, g * (coreSize*0.16));
-                ctx.lineTo(coreSize*0.4, g * (coreSize*0.16));
-                ctx.stroke();
+.section-title {
+    text-align: center;
+    font-size: 2.1rem;
+    margin-bottom: 45px;
+}
 
-                ctx.beginPath();
-                ctx.moveTo(g * (coreSize*0.16), -coreSize*0.4);
-                ctx.lineTo(g * (coreSize*0.16), coreSize*0.4);
-                ctx.stroke();
-            }
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 28px;
+    perspective: 1200px;
+}
 
-            // Brand Engraving on Chip
-            ctx.fillStyle = '#ffffff';
-            ctx.font = `bold ${Math.max(12, size*0.055)}px Poppins, sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.fillText("SWAGATA'S AI-CORE", 0, size*0.31);
+.card-3d {
+    background: rgba(10, 16, 32, 0.55);
+    border: 1px solid rgba(0, 242, 254, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
 
-            ctx.restore();
-            angle += 0.015;
-            requestAnimationFrame(draw3DChip);
-        }
-        draw3DChip();
-    </script>
-</body>
-</html>
+.card-3d:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+    border-color: #00f2fe;
+}
+
+.app-icon {
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+}
+
+.card-3d h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.card-3d p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(0, 242, 254, 0.18);
+    color: #00f2fe;
+    border: 1px solid rgba(0, 242, 254, 0.35);
+    border-radius: 12px;
+}
+
+.contact-box {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.contact-details {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.contact-item {
+    padding: 12px 24px;
+    background: rgba(0, 242, 254, 0.14);
+    border: 1px solid rgba(0, 242, 254, 0.35);
+    border-radius: 14px;
+    color: #00f2fe;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(4, 7, 17, 0.9);
+    border-top: 1px solid rgba(0, 242, 254, 0.2);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #00f2fe;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .glass-nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .nav-links {
+        justify-content: center;
+        gap: 14px;
+    }
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+}
