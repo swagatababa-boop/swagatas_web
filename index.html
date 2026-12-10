@@ -66,63 +66,95 @@
         let w = 0, h = 0, lw = 0, t = 0;
         function sz() { if (window.innerWidth !== lw) { lw = w = c.width = window.innerWidth; h = c.height = Math.max(window.innerHeight, document.documentElement.clientHeight); } }
         window.addEventListener('resize', sz); sz();
+
         function p3(px, py, pz, rx, ry, cx, cy) {
-            let y1 = py*Math.cos(rx) - pz*Math.sin(rx), z1 = py*Math.sin(rx) + pz*Math.cos(rx);
-            let x2 = px*Math.cos(ry) + z1*Math.sin(ry), z2 = -px*Math.sin(ry) + z1*Math.cos(ry);
-            let s = 780 / (1000 + z2);
-            return { x: cx + x2*s, y: cy + y1*s, s: s };
+            let y1 = py * Math.cos(rx) + pz * Math.sin(rx);
+            let z1 = -py * Math.sin(rx) + pz * Math.cos(rx);
+            let x2 = px * Math.cos(ry) + z1 * Math.sin(ry);
+            let z2 = -px * Math.sin(ry) + z1 * Math.cos(ry);
+            let fov = 720;
+            let s = fov / (fov - z2 + 120);
+            return { x: cx + x2 * s, y: cy + y1 * s, s: s, z: z2 };
         }
-        function box(hw, hh, zb, zt, rx, ry, cx, cy, topC, darkC, lightC, str) {
+
+        function box(hw, hh, zb, zt, rx, ry, cx, cy, topC, frontC, sideC, str) {
             let b = [p3(-hw,-hh,zb,rx,ry,cx,cy), p3(hw,-hh,zb,rx,ry,cx,cy), p3(hw,hh,zb,rx,ry,cx,cy), p3(-hw,hh,zb,rx,ry,cx,cy)];
             let u = [p3(-hw,-hh,zt,rx,ry,cx,cy), p3(hw,-hh,zt,rx,ry,cx,cy), p3(hw,hh,zt,rx,ry,cx,cy), p3(-hw,hh,zt,rx,ry,cx,cy)];
-            [[b[3],b[2],u[2],u[3],darkC],[b[1],b[2],u[2],u[1],lightC],[b[0],b[1],u[1],u[0],lightC],[b[0],b[3],u[3],u[0],darkC]].forEach(w => {
-                x.beginPath(); x.moveTo(w[0].x,w[0].y); x.lineTo(w[1].x,w[1].y); x.lineTo(w[2].x,w[2].y); x.lineTo(w[3].x,w[3].y); x.closePath();
-                x.fillStyle = w[4]; x.fill(); if(str){ x.strokeStyle=str; x.lineWidth=0.7; x.stroke(); }
+            let faces = [
+                { p: [b[3],b[2],u[2],u[3]], col: frontC, z: (b[3].z+b[2].z+u[2].z+u[3].z)/4 },
+                { p: [b[1],b[2],u[2],u[1]], col: sideC, z: (b[1].z+b[2].z+u[2].z+u[1].z)/4 },
+                { p: [b[0],b[3],u[3],u[0]], col: sideC, z: (b[0].z+b[3].z+u[3].z+u[0].z)/4 },
+                { p: [b[0],b[1],u[1],u[0]], col: frontC, z: (b[0].z+b[1].z+u[1].z+u[0].z)/4 }
+            ];
+            faces.sort((a, b) => a.z - b.z);
+            faces.forEach(f => {
+                x.beginPath(); x.moveTo(f.p[0].x,f.p[0].y); x.lineTo(f.p[1].x,f.p[1].y); x.lineTo(f.p[2].x,f.p[2].y); x.lineTo(f.p[3].x,f.p[3].y); x.closePath();
+                x.fillStyle = f.col; x.fill(); if(str){ x.strokeStyle=str; x.lineWidth=0.9; x.stroke(); }
             });
             x.beginPath(); x.moveTo(u[0].x,u[0].y); x.lineTo(u[1].x,u[1].y); x.lineTo(u[2].x,u[2].y); x.lineTo(u[3].x,u[3].y); x.closePath();
-            x.fillStyle = topC; x.fill(); if(str){ x.strokeStyle=str; x.lineWidth=1.2; x.stroke(); }
+            x.fillStyle = topC; x.fill(); if(str){ x.strokeStyle=str; x.lineWidth=1.4; x.stroke(); }
         }
+
         function run() {
             x.clearRect(0, 0, w, h);
-            let bg = x.createRadialGradient(w/2, h/2, 20, w/2, h/2, Math.max(w,h)*0.75);
-            bg.addColorStop(0, 'rgba(0,220,255,0.24)'); bg.addColorStop(0.55, 'rgba(120,40,220,0.12)'); bg.addColorStop(1, '#040711');
-            x.fillStyle = bg; x.fillRect(0, 0, w, h);
-            let cx = w/2, cy = h/2, b = Math.min(w,h)*0.34, rx = 0.48 + Math.sin(t)*0.16, ry = Math.cos(t*0.85)*0.28;
-            x.save(); x.shadowColor = 'rgba(0,0,0,0.95)'; x.shadowBlur = 50;
-            box(b*1.05, b*1.05, -75, -70, rx, ry, cx+18, cy+36, 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0.85)', null);
+            let cx = w/2, cy = h/2, b = Math.min(w,h)*0.33;
+            let rx = 0.55 + Math.sin(t) * 0.14;
+            let ry = Math.sin(t * 0.7) * 0.28;
+            let pulse = 0.88 + Math.sin(t * 2.8) * 0.12;
+
+            // Deep Rich Dark Background
+            x.fillStyle = '#02040a';
+            x.fillRect(0, 0, w, h);
+
+            // 1. Intense Fiery & Electric Back-Flare (Aguner Holka behind Chip)
+            x.save();
+            x.globalCompositeOperation = 'screen';
+            let backSpot = p3(0, -b*0.25, -15, rx, ry, cx, cy);
+            let fireGrad = x.createRadialGradient(backSpot.x, backSpot.y, b*0.08, backSpot.x, backSpot.y, b*1.85*pulse);
+            fireGrad.addColorStop(0, 'rgba(255, 250, 210, 0.95)');
+            fireGrad.addColorStop(0.22, 'rgba(255, 110, 0, 0.88)');
+            fireGrad.addColorStop(0.45, 'rgba(235, 20, 90, 0.62)');
+            fireGrad.addColorStop(0.72, 'rgba(0, 170, 255, 0.35)');
+            fireGrad.addColorStop(1, 'rgba(2, 4, 10, 0)');
+            x.fillStyle = fireGrad;
+            x.fillRect(0, 0, w, h);
+
+            // Dynamic Energy Flare Rays shooting out from behind
+            for (let r = 0; r < 18; r++) {
+                let rayAng = (r / 18) * Math.PI * 2 + t * 0.35;
+                let rayLen = b * (1.35 + Math.sin(t * 3 + r * 2) * 0.42);
+                let rGrad = x.createLinearGradient(backSpot.x, backSpot.y, backSpot.x + Math.cos(rayAng)*rayLen, backSpot.y + Math.sin(rayAng)*rayLen);
+                rGrad.addColorStop(0, r % 2 === 0 ? 'rgba(255, 160, 20, 0.75)' : 'rgba(0, 242, 254, 0.65)');
+                rGrad.addColorStop(0.5, 'rgba(255, 45, 85, 0.35)');
+                rGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                x.beginPath();
+                x.moveTo(backSpot.x, backSpot.y);
+                x.lineTo(backSpot.x + Math.cos(rayAng - 0.09)*rayLen, backSpot.y + Math.sin(rayAng - 0.09)*rayLen);
+                x.lineTo(backSpot.x + Math.cos(rayAng + 0.09)*rayLen, backSpot.y + Math.sin(rayAng + 0.09)*rayLen);
+                x.closePath();
+                x.fillStyle = rGrad;
+                x.fill();
+            }
             x.restore();
+
+            // 2. Deep Ground Shadow
+            x.save(); x.shadowColor = 'rgba(0,0,0,0.98)'; x.shadowBlur = 50;
+            box(b*1.04, b*1.04, -55, -52, rx, ry, cx+14, cy+38, 'rgba(0,0,0,0.9)', 'rgba(0,0,0,0.9)', 'rgba(0,0,0,0.9)', null);
+            x.restore();
+
+            // 3. Deep Emerald-Teal PCB Base
             let pcb = x.createLinearGradient(cx-b, cy-b, cx+b, cy+b);
-            pcb.addColorStop(0, '#0f3d3e'); pcb.addColorStop(0.5, '#09262c'); pcb.addColorStop(1, '#041318');
-            box(b, b, 0, 18, rx, ry, cx, cy, pcb, '#031114', '#165b5c', 'rgba(0,242,254,0.35)');
+            pcb.addColorStop(0, '#005f6b'); pcb.addColorStop(0.5, '#003844'); pcb.addColorStop(1, '#01161e');
+            box(b, b, 0, 16, rx, ry, cx, cy, pcb, '#021b22', '#00818a', '#00f2fe');
+
+            // 4. Rich Gold Pins
             for (let i = -5; i <= 5; i++) {
-                let off = (i/5.5)*(b*0.82);
-                box(b*0.03, b*0.07, 4, 14, rx, ry, cx+off*Math.cos(ry), cy-b*0.95, '#fbbf24', '#78350f', '#fde047', null);
-                box(b*0.03, b*0.07, 4, 14, rx, ry, cx+off*Math.cos(ry), cy+b*0.95, '#fbbf24', '#78350f', '#fde047', null);
+                let off = (i/5.5)*(b*0.84);
+                let pf = p3(off, b*0.92, 8, rx, ry, cx, cy);
+                let pb = p3(off, -b*0.92, 8, rx, ry, cx, cy);
+                box(b*0.028, b*0.065, 2, 12, rx, ry, pf.x, pf.y, '#ffd000', '#9a3412', '#f59e0b', null);
+                box(b*0.028, b*0.065, 2, 12, rx, ry, pb.x, pb.y, '#ffd000', '#9a3412', '#f59e0b', null);
             }
+
+            // 5. High-Contrast Brushed Titanium Heat Spreader
             let ihs = x.createLinearGradient(cx-b*0.7, cy-b*0.7, cx+b*0.7, cy+b*0.7);
-            ihs.addColorStop(0, '#cbd5e1'); ihs.addColorStop(0.4, '#64748b'); ihs.addColorStop(0.7, '#94a3b8'); ihs.addColorStop(1, '#1e293b');
-            box(b*0.78, b*0.78, 18, 38, rx, ry, cx, cy, ihs, '#1e293b', '#94a3b8', 'rgba(255,255,255,0.4)');
-            box(b*0.56, b*0.56, 38, 44, rx, ry, cx, cy, '#060a14', '#02040a', '#1e293b', 'rgba(0,242,254,0.4)');
-            let core = x.createLinearGradient(cx-b*0.4, cy-b*0.4, cx+b*0.4, cy+b*0.4);
-            core.addColorStop(0, '#00f2fe'); core.addColorStop(0.5, '#3b82f6'); core.addColorStop(1, '#a855f7');
-            x.save(); x.shadowColor = '#00f2fe'; x.shadowBlur = 30;
-            box(b*0.40, b*0.40, 44, 62, rx, ry, cx, cy, core, '#1d4ed8', '#67e8f9', '#ffffff');
-            x.restore();
-            let top = p3(0, 0, 63, rx, ry, cx, cy);
-            x.save(); x.translate(top.x, top.y); x.scale(top.s, top.s*Math.cos(rx)); x.rotate(ry*0.6);
-            x.strokeStyle = 'rgba(4,7,17,0.75)'; x.lineWidth = 2.5;
-            let gs = b*0.34;
-            for (let g = -2; g <= 2; g++) {
-                x.beginPath(); x.moveTo(-gs, g*gs*0.38); x.lineTo(gs, g*gs*0.38); x.stroke();
-                x.beginPath(); x.moveTo(g*gs*0.38, -gs); x.lineTo(g*gs*0.38, gs); x.stroke();
-            }
-            x.fillStyle = '#ffffff'; x.font = '800 ' + Math.max(12, b*0.095) + 'px Poppins, sans-serif';
-            x.textAlign = 'center'; x.shadowColor = 'rgba(0,0,0,0.9)'; x.shadowBlur = 6;
-            x.fillText("SWAGATA'S AI", 0, b*0.58);
-            x.restore();
-            t += 0.018; requestAnimationFrame(run);
-        }
-        run();
-    </script>
-</body>
-</html>
