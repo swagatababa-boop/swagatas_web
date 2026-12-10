@@ -62,141 +62,197 @@
     </section>
     <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>
     <script>
-        var c = document.getElementById('processor3D'), x = c.getContext('2d');
+        var c = document.getElementById('processor3D');
+        var x = c.getContext('2d');
         var w = 0, h = 0, lw = 0, t = 0;
-        function sz() { if (window.innerWidth !== lw) { lw = w = c.width = window.innerWidth; h = c.height = Math.max(window.innerHeight, document.documentElement.clientHeight); } }
-        window.addEventListener('resize', sz); sz();
 
-        var streaks = [];
-        for (var k = 0; k < 42; k++) {
-            streaks.push({
-                ang: (k / 42) * Math.PI * 2 + (Math.random() - 0.5) * 0.15,
-                spd: 0.022 + Math.random() * 0.028,
-                off: Math.random(),
-                len: 0.28 + Math.random() * 0.35,
-                col: k % 3 === 0 ? '#00f2fe' : (k % 3 === 1 ? '#ffaa00' : '#ff2a85'),
-                w: 1.5 + Math.random() * 2.2
+        function sz() {
+            if (window.innerWidth !== lw) {
+                lw = w = c.width = window.innerWidth;
+                h = c.height = Math.max(window.innerHeight, document.documentElement.clientHeight);
+            }
+        }
+        window.addEventListener('resize', sz);
+        sz();
+
+        var rays = [];
+        for (var k = 0; k < 48; k++) {
+            rays.push({
+                ang: (k / 48) * Math.PI * 2,
+                spd: 0.025 + (k % 5) * 0.006,
+                off: (k * 0.17) % 1,
+                len: 0.35 + (k % 4) * 0.12,
+                col: k % 3 === 0 ? '#00f2fe' : (k % 3 === 1 ? '#ffae00' : '#ff2a85'),
+                w: 1.8 + (k % 3) * 0.8
             });
         }
 
         function p3(px, py, pz, rx, ry, cx, cy) {
-            var y1 = py * Math.cos(rx) + pz * Math.sin(rx), z1 = -py * Math.sin(rx) + pz * Math.cos(rx);
-            var x2 = px * Math.cos(ry) + z1 * Math.sin(ry), z2 = -px * Math.sin(ry) + z1 * Math.cos(ry);
+            var y1 = py * Math.cos(rx) + pz * Math.sin(rx);
+            var z1 = -py * Math.sin(rx) + pz * Math.cos(rx);
+            var x2 = px * Math.cos(ry) + z1 * Math.sin(ry);
+            var z2 = -px * Math.sin(ry) + z1 * Math.cos(ry);
             var s = 720 / (840 - z2);
             return { x: cx + x2 * s, y: cy + y1 * s, s: s, z: z2 };
         }
 
         function box(hw, hh, zb, zt, rx, ry, cx, cy, topC, frontC, sideC, str) {
-            var b = [p3(-hw,-hh,zb,rx,ry,cx,cy), p3(hw,-hh,zb,rx,ry,cx,cy), p3(hw,hh,zb,rx,ry,cx,cy), p3(-hw,hh,zb,rx,ry,cx,cy)];
-            var u = [p3(-hw,-hh,zt,rx,ry,cx,cy), p3(hw,-hh,zt,rx,ry,cx,cy), p3(hw,hh,zt,rx,ry,cx,cy), p3(-hw,hh,zt,rx,ry,cx,cy)];
+            var b = [
+                p3(-hw, -hh, zb, rx, ry, cx, cy),
+                p3(hw, -hh, zb, rx, ry, cx, cy),
+                p3(hw, hh, zb, rx, ry, cx, cy),
+                p3(-hw, hh, zb, rx, ry, cx, cy)
+            ];
+            var u = [
+                p3(-hw, -hh, zt, rx, ry, cx, cy),
+                p3(hw, -hh, zt, rx, ry, cx, cy),
+                p3(hw, hh, zt, rx, ry, cx, cy),
+                p3(-hw, hh, zt, rx, ry, cx, cy)
+            ];
             var fs = [
-                { p: [b[3],b[2],u[2],u[3]], col: frontC, z: b[3].z+b[2].z },
-                { p: [b[1],b[2],u[2],u[1]], col: sideC, z: b[1].z+b[2].z },
-                { p: [b[0],b[3],u[3],u[0]], col: sideC, z: b[0].z+b[3].z },
-                { p: [b[0],b[1],u[1],u[0]], col: frontC, z: b[0].z+b[1].z }
-            ].sort(function(a, b) { return a.z - b.z; });
+                { p: [b[3], b[2], u[2], u[3]], col: frontC, z: b[3].z + b[2].z },
+                { p: [b[1], b[2], u[2], u[1]], col: sideC, z: b[1].z + b[2].z },
+                { p: [b[0], b[3], u[3], u[0]], col: sideC, z: b[0].z + b[3].z },
+                { p: [b[0], b[1], u[1], u[0]], col: frontC, z: b[0].z + b[1].z }
+            ];
+            fs.sort(function(a, b) { return a.z - b.z; });
             for (var i = 0; i < fs.length; i++) {
                 var f = fs[i];
-                x.beginPath(); x.moveTo(f.p[0].x, f.p[0].y); x.lineTo(f.p[1].x, f.p[1].y); x.lineTo(f.p[2].x, f.p[2].y); x.lineTo(f.p[3].x, f.p[3].y); x.closePath();
-                x.fillStyle = f.col; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 0.9; x.stroke(); }
+                x.beginPath();
+                x.moveTo(f.p[0].x, f.p[0].y);
+                x.lineTo(f.p[1].x, f.p[1].y);
+                x.lineTo(f.p[2].x, f.p[2].y);
+                x.lineTo(f.p[3].x, f.p[3].y);
+                x.closePath();
+                x.fillStyle = f.col;
+                x.fill();
+                if (str) { x.strokeStyle = str; x.lineWidth = 0.9; x.stroke(); }
             }
-            x.beginPath(); x.moveTo(u[0].x, u[0].y); x.lineTo(u[1].x, u[1].y); x.lineTo(u[2].x, u[2].y); x.lineTo(u[3].x, u[3].y); x.closePath();
-            x.fillStyle = topC; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 1.4; x.stroke(); }
+            x.beginPath();
+            x.moveTo(u[0].x, u[0].y);
+            x.lineTo(u[1].x, u[1].y);
+            x.lineTo(u[2].x, u[2].y);
+            x.lineTo(u[3].x, u[3].y);
+            x.closePath();
+            x.fillStyle = topC;
+            x.fill();
+            if (str) { x.strokeStyle = str; x.lineWidth = 1.4; x.stroke(); }
         }
 
         function run() {
             x.clearRect(0, 0, w, h);
             var cx = w / 2, cy = h / 2, b = Math.min(w, h) * 0.33;
-            var rx = 0.55 + Math.sin(t) * 0.14, ry = Math.sin(t * 0.7) * 0.28;
+            var rx = 0.55 + Math.sin(t) * 0.14;
+            var ry = Math.sin(t * 0.7) * 0.28;
 
-            x.fillStyle = '#02040a'; x.fillRect(0, 0, w, h);
+            x.fillStyle = '#02040a';
+            x.fillRect(0, 0, w, h);
 
-            // Sharp High-Velocity Shooting Light Streaks (No Fog/Haze)
+            // Sharp High-Speed Laser Rays Shooting Outward (Zero Fog)
             x.save();
             x.globalCompositeOperation = 'lighter';
-            var sp = p3(0, -b * 0.15, -10, rx, ry, cx, cy);
-            var maxDist = Math.max(w, h) * 0.85;
+            var sp = p3(0, 0, -5, rx, ry, cx, cy);
+            var maxD = Math.max(w, h) * 0.9;
 
-            // Crisp Intense Core Flash right behind the chip
-            var coreFlash = x.createRadialGradient(sp.x, sp.y, 5, sp.x, sp.y, b * 0.85);
-            coreFlash.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-            coreFlash.addColorStop(0.35, 'rgba(0, 242, 254, 0.65)');
-            coreFlash.addColorStop(0.7, 'rgba(255, 110, 0, 0.25)');
-            coreFlash.addColorStop(1, 'transparent');
-            x.fillStyle = coreFlash;
-            x.beginPath(); x.arc(sp.x, sp.y, b * 0.85, 0, Math.PI * 2); x.fill();
+            for (var k = 0; k < rays.length; k++) {
+                var r = rays[k];
+                var prog = (t * r.spd * 22 + r.off) % 1;
+                var r1 = b * 0.3 + prog * maxD;
+                var r2 = r1 + maxD * r.len * (0.3 + prog);
+                var ang = r.ang + Math.sin(t * 0.6) * 0.15;
 
-            // Razor-Sharp Laser Beams Shooting Outward
-            for (var k = 0; k < streaks.length; k++) {
-                var st = streaks[k];
-                var prog = (t * st.spd * 18 + st.off) % 1;
-                var rStart = b * 0.35 + prog * maxDist;
-                var rEnd = rStart + maxDist * st.len * (0.4 + prog * 0.8);
-                var ang = st.ang + Math.sin(t * 0.5) * 0.12;
-
-                var x1 = sp.x + Math.cos(ang) * rStart, y1 = sp.y + Math.sin(ang) * rStart;
-                var x2 = sp.x + Math.cos(ang) * rEnd, y2 = sp.y + Math.sin(ang) * rEnd;
+                var x1 = sp.x + Math.cos(ang) * r1;
+                var y1 = sp.y + Math.sin(ang) * r1;
+                var x2 = sp.x + Math.cos(ang) * r2;
+                var y2 = sp.y + Math.sin(ang) * r2;
 
                 var lg = x.createLinearGradient(x1, y1, x2, y2);
                 lg.addColorStop(0, 'transparent');
-                lg.addColorStop(0.3, st.col);
-                lg.addColorStop(0.85, '#ffffff');
+                lg.addColorStop(0.4, r.col);
+                lg.addColorStop(0.9, '#ffffff');
                 lg.addColorStop(1, 'transparent');
 
                 x.strokeStyle = lg;
-                x.lineWidth = st.w * (0.6 + prog);
+                x.lineWidth = r.w * (0.5 + prog);
                 x.lineCap = 'round';
-                x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+                x.beginPath();
+                x.moveTo(x1, y1);
+                x.lineTo(x2, y2);
+                x.stroke();
             }
             x.restore();
 
             // Deep Ground Shadow
-            x.save(); x.shadowColor = '#000'; x.shadowBlur = 45;
-            box(b*1.04, b*1.04, -55, -52, rx, ry, cx+14, cy+38, 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', null);
+            x.save();
+            x.shadowColor = '#000000';
+            x.shadowBlur = 45;
+            box(b * 1.04, b * 1.04, -55, -52, rx, ry, cx + 14, cy + 38, 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', null);
             x.restore();
 
             // Deep Emerald PCB Base
-            var pcb = x.createLinearGradient(cx-b, cy-b, cx+b, cy+b);
-            pcb.addColorStop(0, '#006d77'); pcb.addColorStop(0.5, '#003844'); pcb.addColorStop(1, '#01161e');
+            var pcb = x.createLinearGradient(cx - b, cy - b, cx + b, cy + b);
+            pcb.addColorStop(0, '#006d77');
+            pcb.addColorStop(0.5, '#003844');
+            pcb.addColorStop(1, '#01161e');
             box(b, b, 0, 16, rx, ry, cx, cy, pcb, '#021b22', '#00818a', '#00f2fe');
 
             // Gold Pins
             for (var i = -5; i <= 5; i++) {
                 var off = (i / 5.5) * (b * 0.84);
-                var pf = p3(off, b * 0.92, 8, rx, ry, cx, cy), pb = p3(off, -b * 0.92, 8, rx, ry, cx, cy);
-                box(b*0.028, b*0.065, 2, 12, rx, ry, pf.x, pf.y, '#ffd000', '#9a3412', '#f59e0b', null);
-                box(b*0.028, b*0.065, 2, 12, rx, ry, pb.x, pb.y, '#ffd000', '#9a3412', '#f59e0b', null);
+                var pf = p3(off, b * 0.92, 8, rx, ry, cx, cy);
+                var pb = p3(off, -b * 0.92, 8, rx, ry, cx, cy);
+                box(b * 0.028, b * 0.065, 2, 12, rx, ry, pf.x, pf.y, '#ffd000', '#9a3412', '#f59e0b', null);
+                box(b * 0.028, b * 0.065, 2, 12, rx, ry, pb.x, pb.y, '#ffd000', '#9a3412', '#f59e0b', null);
             }
 
             // Metal Heat Spreader & Dark Frame
-            var ihs = x.createLinearGradient(cx-b*0.7, cy-b*0.7, cx+b*0.7, cy+b*0.7);
-            ihs.addColorStop(0, '#e2e8f0'); ihs.addColorStop(0.45, '#475569'); ihs.addColorStop(0.8, '#94a3b8'); ihs.addColorStop(1, '#0f172a');
-            box(b*0.76, b*0.76, 16, 34, rx, ry, cx, cy, ihs, '#1e293b', '#64748b', 'rgba(255,255,255,0.6)');
-            box(b*0.54, b*0.54, 34, 40, rx, ry, cx, cy, '#02040a', '#000', '#1e293b', '#00f2fe');
+            var ihs = x.createLinearGradient(cx - b * 0.7, cy - b * 0.7, cx + b * 0.7, cy + b * 0.7);
+            ihs.addColorStop(0, '#e2e8f0');
+            ihs.addColorStop(0.45, '#475569');
+            ihs.addColorStop(0.8, '#94a3b8');
+            ihs.addColorStop(1, '#0f172a');
+            box(b * 0.76, b * 0.76, 16, 34, rx, ry, cx, cy, ihs, '#1e293b', '#64748b', 'rgba(255,255,255,0.6)');
+            box(b * 0.54, b * 0.54, 34, 40, rx, ry, cx, cy, '#02040a', '#000000', '#1e293b', '#00f2fe');
 
-            // Glowing Core
-            var core = x.createLinearGradient(cx-b*0.4, cy-b*0.4, cx+b*0.4, cy+b*0.4);
-            core.addColorStop(0, '#00f2fe'); core.addColorStop(0.45, '#2563eb'); core.addColorStop(1, '#d946ef');
-            x.save(); x.shadowColor = '#00f2fe'; x.shadowBlur = 30;
-            box(b*0.38, b*0.38, 40, 56, rx, ry, cx, cy, core, '#1e3a8a', '#38bdf8', '#ffffff');
+            // Glowing Silicon Core
+            var core = x.createLinearGradient(cx - b * 0.4, cy - b * 0.4, cx + b * 0.4, cy + b * 0.4);
+            core.addColorStop(0, '#00f2fe');
+            core.addColorStop(0.45, '#2563eb');
+            core.addColorStop(1, '#d946ef');
+            x.save();
+            x.shadowColor = '#00f2fe';
+            x.shadowBlur = 30;
+            box(b * 0.38, b * 0.38, 40, 56, rx, ry, cx, cy, core, '#1e3a8a', '#38bdf8', '#ffffff');
             x.restore();
 
-            // Circuit Grid & Brand Text
-            x.strokeStyle = 'rgba(2,4,10,0.9)'; x.lineWidth = 2.6;
+            // Circuit Grid on Top of Core
+            x.strokeStyle = 'rgba(2, 4, 10, 0.9)';
+            x.lineWidth = 2.6;
             var gs = b * 0.32;
             for (var g = -2; g <= 2; g++) {
-                var p1 = p3(-gs, g*gs*0.38, 57, rx, ry, cx, cy), p2 = p3(gs, g*gs*0.38, 57, rx, ry, cx, cy);
+                var p1 = p3(-gs, g * gs * 0.38, 57, rx, ry, cx, cy);
+                var p2 = p3(gs, g * gs * 0.38, 57, rx, ry, cx, cy);
                 x.beginPath(); x.moveTo(p1.x, p1.y); x.lineTo(p2.x, p2.y); x.stroke();
-                var p3v = p3(g*gs*0.38, -gs, 57, rx, ry, cx, cy), p4v = p3(g*gs*0.38, gs, 57, rx, ry, cx, cy);
+
+                var p3v = p3(g * gs * 0.38, -gs, 57, rx, ry, cx, cy);
+                var p4v = p3(g * gs * 0.38, gs, 57, rx, ry, cx, cy);
                 x.beginPath(); x.moveTo(p3v.x, p3v.y); x.lineTo(p4v.x, p4v.y); x.stroke();
             }
 
-            var lbl = p3(0, b * 0.64, 35, rx, ry, cx, cy);
-            x.save(); x.translate(lbl.x, lbl.y); x.scale(lbl.s, lbl.s * Math.cos(rx)); x.rotate(-ry * Math.sin(rx));
-            x.fillStyle = '#020617'; x.font = '800 ' + Math.max(12, b * 0.095) + 'px Poppins, sans-serif';
-            x.textAlign = 'center'; x.fillText("SWAGATA'S AI", 0, 0); x.restore();
+            // 100% Surface-Locked 3D Matrix Transform for "SWAGATA'S AI" Text
+            var oP = p3(0, b * 0.65, 35, rx, ry, cx, cy);
+            var rP = p3(50, b * 0.65, 35, rx, ry, cx, cy);
+            var dP = p3(0, b * 0.65 + 50, 35, rx, ry, cx, cy);
+            x.save();
+            x.setTransform((rP.x - oP.x) / 50, (rP.y - oP.y) / 50, (dP.x - oP.x) / 50, (dP.y - oP.y) / 50, oP.x, oP.y);
+            x.fillStyle = '#020617';
+            x.font = '800 ' + Math.max(12, b * 0.11) + 'px Poppins, sans-serif';
+            x.textAlign = 'center';
+            x.fillText("SWAGATA'S AI", 0, 0);
+            x.restore();
 
-            t += 0.018; requestAnimationFrame(run);
+            t += 0.018;
+            requestAnimationFrame(run);
         }
         run();
     </script>
