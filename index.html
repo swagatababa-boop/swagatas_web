@@ -1,72 +1,82 @@
-// প্রসেসরের পেছনে ন্যাচারাল ফায়ার ও এমবার (Ember) ইফেক্ট
-const embers = [];
-const emberCount = 55;
-
-for (let i = 0; i < emberCount; i++) {
-  embers.push({
-    x: (Math.random() - 0.5) * 260,
-    y: (Math.random() - 0.5) * 220,
-    size: Math.random() * 2.5 + 0.8,
-    speedY: Math.random() * 0.8 + 0.3,
-    speedX: (Math.random() - 0.5) * 0.4,
-    alpha: Math.random() * 0.8 + 0.2,
-    flicker: Math.random() * 0.05 + 0.01
-  });
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWAGATA'S | Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="chipBg"></canvas>
+<header><nav class="glass-nav"><div class="logo">SWAGATA'S</div><ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#apps">Apps</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav></header>
+<section id="home" class="hero"><div class="hero-content card-3d"><h1>Next-Gen <span class="highlight">Android Apps</span> & <span class="highlight">3D Web</span></h1><p>Welcome to SWAGATA'S Digital Studio.</p><div class="hero-buttons"><a href="#apps" class="btn primary-btn">Explore Apps</a><a href="https://wa.me" target="_blank" class="btn secondary-btn">WhatsApp Us</a></div></div></section>
+<section id="apps" class="section"><h2 class="section-title">Android Applications</h2><div class="grid-container">
+<div class="card-3d app-card"><div class="app-icon">📱</div><h3>App One</h3><p>Daily productivity tool.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">⚡</div><h3>App Two</h3><p>Lightweight speed booster.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🎨</div><h3>App Three</h3><p>Device customization suite.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🛡️</div><h3>App Four</h3><p>Smart task organizer.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🚀</div><h3>App Five</h3><p>Seamless digital assistant.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🌐</div><h3>App Six</h3><p>Connected smart utilities.</p><span class="badge">Coming Soon</span></div>
+</div></section>
+<section id="services" class="section"><h2 class="section-title">Web & App Services</h2><div class="grid-container">
+<div class="card-3d service-card"><h3>3D Interactive Websites</h3><p>Modern glassmorphism web animations.</p></div>
+<div class="card-3d service-card"><h3>Android Development</h3><p>Custom app creation and Play Store launch.</p></div>
+<div class="card-3d service-card"><h3>Landing Pages</h3><p>Fast business portfolios for brands.</p></div>
+</div></section>
+<section id="contact" class="section"><div class="card-3d contact-box"><h2>Get In Touch</h2><div class="contact-details"><a href="mailto:swagatababa@gmail.com" class="contact-item">📧 swagatababa@gmail.com</a><a href="https://wa.me" target="_blank" class="contact-item">💬 +91 8250431769</a></div></div></section>
+<footer><p>&copy; 2026 SWAGATA'S | <a href="privacy.html">Privacy Policy</a></p></footer>
+<script>
+const el = document.getElementById('chipBg'), g = el.getContext('2d');
+let tm = 0, pts = Array.from({length: 60}, (_, n) => ({u: Math.random(), v: Math.random(), sp: 0.002 + (n%5)*0.0008, sz: 1.2 + (n%3)*0.9, ph: n}));
+function proj(px, py, pz, rx, ry, rz, cx, cy) {
+  let x1 = px*Math.cos(rz)-py*Math.sin(rz), y1 = px*Math.sin(rz)+py*Math.cos(rz);
+  let y2 = y1*Math.cos(rx)+pz*Math.sin(rx), z2 = -y1*Math.sin(rx)+pz*Math.cos(rx);
+  let x3 = x2*Math.cos(ry)+z2*Math.sin(ry), z3 = -x2*Math.sin(ry)+z2*Math.cos(ry);
+  let sc = 740 / (860 - z3); return {x: cx + x3*sc, y: cy + y2*sc, z: z3};
 }
-
-function drawNaturalProcessorFire(ctx, centerX, centerY, time) {
-  ctx.save();
-  ctx.globalCompositeOperation = 'screen';
-
-  // ১. নরম তাপীয় আভা (Soft Radial Heat Glow - কৃত্রিম লেজার রশ্মির বদলে)
-  const pulse = Math.sin(time * 0.002) * 12;
-  const glowRadius = 210 + pulse;
-  const heatGrad = ctx.createRadialGradient(centerX, centerY, 20, centerX, centerY, glowRadius);
-  heatGrad.addColorStop(0, 'rgba(255, 190, 70, 0.38)');   // ভেতরে হালকা সোনালি তাপ
-  heatGrad.addColorStop(0.45, 'rgba(255, 95, 15, 0.20)');  // মাঝখানে ন্যাচারাল কমলা
-  heatGrad.addColorStop(0.8, 'rgba(180, 30, 5, 0.07)');    // বাইরে গভীর লালচে আভা
-  heatGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-  ctx.fillStyle = heatGrad;
-  ctx.beginPath();
-  ctx.arc(centerX, centerY, glowRadius, 0, Math.PI * 2);
-  ctx.fill();
-
-  // ২. হালকা ঢেউখেলানো আগুনের শিখা (Subtle Organic Flicker)
-  for (let i = 0; i < 6; i++) {
-    const offsetX = Math.sin(time * 0.0015 + i * 1.5) * 28;
-    const offsetY = Math.cos(time * 0.002 + i) * 22 - 15;
-    const flameGrad = ctx.createRadialGradient(
-      centerX + offsetX, centerY + offsetY, 5,
-      centerX + offsetX, centerY + offsetY, 110
-    );
-    flameGrad.addColorStop(0, 'rgba(255, 160, 40, 0.14)');
-    flameGrad.addColorStop(0.6, 'rgba(230, 65, 10, 0.06)');
-    flameGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-    ctx.fillStyle = flameGrad;
-    ctx.beginPath();
-    ctx.arc(centerX + offsetX, centerY + offsetY, 110, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // ৩. ধীরে ওপরে ওঠা বাস্তব আগুনের ফুলকি (Floating Natural Embers)
-  embers.forEach((p) => {
-    p.y -= p.speedY;
-    p.x += p.speedX + Math.sin(time * 0.003 + p.y * 0.05) * 0.25;
-    p.alpha -= p.flicker * 0.25;
-
-    if (p.alpha <= 0 || p.y < -160) {
-      p.x = (Math.random() - 0.5) * 220;
-      p.y = 90 + Math.random() * 50;
-      p.alpha = Math.random() * 0.8 + 0.2;
+function cub(hw, hh, z0, z1, rx, ry, rz, cx, cy, topCol, sideCol, edge) {
+  let b = [proj(-hw,-hh,z0,rx,ry,rz,cx,cy), proj(hw,-hh,z0,rx,ry,rz,cx,cy), proj(hw,hh,z0,rx,ry,rz,cx,cy), proj(-hw,hh,z0,rx,ry,rz,cx,cy)];
+  let u = [proj(-hw,-hh,z1,rx,ry,rz,cx,cy), proj(hw,-hh,z1,rx,ry,rz,cx,cy), proj(hw,hh,z1,rx,ry,rz,cx,cy), proj(-hw,hh,z1,rx,ry,rz,cx,cy)];
+  [[0,1],[1,2],[2,3],[3,0]].forEach(e => {
+    g.beginPath(); g.moveTo(b[e[0]].x,b[e[0]].y); g.lineTo(b[e[1]].x,b[e[1]].y); g.lineTo(u[e[1]].x,u[e[1]].y); g.lineTo(u[e[0]].x,u[e[0]].y); g.closePath();
+    g.fillStyle = sideCol; g.fill();
+  });
+  g.beginPath(); g.moveTo(u[0].x,u[0].y); g.lineTo(u[1].x,u[1].y); g.lineTo(u[2].x,u[2].y); g.lineTo(u[3].x,u[3].y); g.closePath();
+  g.fillStyle = topCol; g.fill(); if (edge) { g.strokeStyle = edge; g.lineWidth = 1.2; g.stroke(); }
+}
+function frame() {
+  el.width = innerWidth; el.height = innerHeight;
+  let cx = el.width/2, cy = el.height/2, rad = Math.min(cx, cy)*0.64;
+  let rx = Math.sin(tm*0.7)*0.55, ry = Math.cos(tm*0.5)*0.55, rz = Math.sin(tm*0.35)*0.3;
+  g.fillStyle = '#02040a'; g.fillRect(0, 0, el.width, el.height);
+  g.save(); g.globalCompositeOperation = 'screen';
+  let aura = g.createRadialGradient(cx, cy-rad*0.1, rad*0.1, cx, cy-rad*0.1, rad*1.55);
+  aura.addColorStop(0, 'rgba(255,215,120,0.52)'); aura.addColorStop(0.42, 'rgba(255,105,20,0.28)'); aura.addColorStop(0.8, 'rgba(170,35,5,0.08)'); aura.addColorStop(1, 'transparent');
+  g.fillStyle = aura; g.beginPath(); g.arc(cx, cy-rad*0.1, rad*1.55, 0, 6.28); g.fill();
+  pts.forEach((p, idx) => {
+    p.v = (p.v - p.sp + 1) % 1;
+    let al = Math.sin(p.v * 3.1416), px = cx + (p.u - 0.5)*rad*1.55 + Math.sin(tm*1.8 + p.ph)*24, py = cy + (p.v - 0.55)*rad*1.75;
+    if (idx < 24) {
+      let fg = g.createRadialGradient(px, py, 0, px, py, rad*0.36*al);
+      fg.addColorStop(0, `rgba(255,165,45,${al*0.24})`); fg.addColorStop(1, 'transparent');
+      g.fillStyle = fg; g.beginPath(); g.arc(px, py, rad*0.36*al, 0, 6.28); g.fill();
     }
-
-    ctx.fillStyle = `rgba(255, 185, 65, ${p.alpha})`;
-    ctx.beginPath();
-    ctx.arc(centerX + p.x, centerY + p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
+    g.fillStyle = `rgba(255,195,75,${al*0.85})`; g.beginPath(); g.arc(px, py, p.sz, 0, 6.28); g.fill();
   });
-
-  ctx.restore();
+  g.restore();
+  cub(rad, rad, 0, 16, rx, ry, rz, cx, cy, '#004b57', '#011c24', '#00f2fe');
+  for (let i = -4; i <= 4; i++) {
+    let d = (i/4.5)*rad*0.82;
+    [proj(d,rad*0.92,8,rx,ry,rz,cx,cy), proj(d,-rad*0.92,8,rx,ry,rz,cx,cy), proj(rad*0.92,d,8,rx,ry,rz,cx,cy), proj(-rad*0.92,d,8,rx,ry,rz,cx,cy)].forEach(pt => cub(rad*0.035, rad*0.035, 2, 12, rx, ry, rz, pt.x, pt.y, '#ffd000', '#b45309', null));
+  }
+  cub(rad*0.74, rad*0.74, 16, 32, rx, ry, rz, cx, cy, '#64748b', '#1e293b', 'rgba(255,255,255,0.5)');
+  cub(rad*0.38, rad*0.38, 32, 48, rx, ry, rz, cx, cy, '#2563eb', '#1e3a8a', '#00f2fe');
+  let o = proj(0, rad*0.62, 33, rx, ry, rz, cx, cy), r = proj(50, rad*0.62, 33, rx, ry, rz, cx, cy), u = proj(0, rad*0.62+50, 33, rx, ry, rz, cx, cy);
+  g.save(); g.setTransform((r.x-o.x)/50, (r.y-o.y)/50, (u.x-o.x)/50, (u.y-o.y)/50, o.x, o.y);
+  g.fillStyle = '#020617'; g.font = 'bold ' + Math.max(12, rad*0.11) + 'px sans-serif'; g.textAlign = 'center'; g.fillText("SWAGATA'S AI", 0, 0); g.restore();
+  tm += 0.02; requestAnimationFrame(frame);
 }
+frame();
+</script>
+</body>
+</html>
