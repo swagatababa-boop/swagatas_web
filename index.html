@@ -61,76 +61,77 @@
         </div>
     </section>
     <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>
-    <script>
+        <script>
         var c = document.getElementById('processor3D'), x = c.getContext('2d'), w = 0, h = 0, lw = 0, t = 0;
         function sz() { if (window.innerWidth !== lw) { lw = w = c.width = window.innerWidth; h = c.height = Math.max(window.innerHeight, document.documentElement.clientHeight); } }
         window.addEventListener('resize', sz); sz();
-        var flames = [], rays = [];
-        for (var k = 0; k < 32; k++) flames.push({ ang: (k/32)*Math.PI*2, spd: 2.1+(k%5)*0.4, phase: k*0.8, len: 0.72+(k%4)*0.2, spread: 0.14+(k%3)*0.04 });
-        for (var j = 0; j < 28; j++) rays.push({ ang: (j/28)*Math.PI*2+0.11, spd: 0.024+(j%4)*0.007, off: (j*0.23)%1, len: 0.35+(j%3)*0.14, col: j%2===0 ? '#00f2fe' : '#ffbe0b', w: 1.6+(j%3)*0.7 });
+        var firePlumes = [], embers = [];
+        for (var k = 0; k < 28; k++) firePlumes.push({ life: Math.random(), spd: 0.28 + (k % 5) * 0.055, ox: (Math.random() - 0.5) * 1.45, oy: (Math.random() - 0.3) * 0.7, sway: 0.25 + (k % 4) * 0.09, phase: k * 1.37, rad: 0.34 + (k % 3) * 0.11 });
+        for (var j = 0; j < 65; j++) embers.push({ life: Math.random(), spd: 0.16 + (j % 6) * 0.045, ox: (Math.random() - 0.5) * 1.9, oy: (Math.random() - 0.2) * 1.0, sway: 0.18 + (j % 5) * 0.06, phase: j * 0.91, sz: 1.1 + (j % 3) * 0.85 });
         function p3(px, py, pz, rx, ry, rz, cx, cy) {
-            var x0 = px*Math.cos(rz)-py*Math.sin(rz), y0 = px*Math.sin(rz)+py*Math.cos(rz);
-            var y1 = y0*Math.cos(rx)+pz*Math.sin(rx), z1 = -y0*Math.sin(rx)+pz*Math.cos(rx);
-            var x2 = x0*Math.cos(ry)+z1*Math.sin(ry), z2 = -x0*Math.sin(ry)+z1*Math.cos(ry);
-            var s = 740 / (860 - z2);
-            return { x: cx + x2*s, y: cy + y1*s, s: s, z: z2 };
+            var x0 = px * Math.cos(rz) - py * Math.sin(rz), y0 = px * Math.sin(rz) + py * Math.cos(rz);
+            var y1 = y0 * Math.cos(rx) + pz * Math.sin(rx), z1 = -y0 * Math.sin(rx) + pz * Math.cos(rx);
+            var x2 = x0 * Math.cos(ry) + z1 * Math.sin(ry), z2 = -x0 * Math.sin(ry) + z1 * Math.cos(ry);
+            var s = 740 / (860 - z2); return { x: cx + x2 * s, y: cy + y1 * s, s: s, z: z2 };
         }
         function box(hw, hh, zb, zt, rx, ry, rz, cx, cy, topC, frontC, sideC, str) {
-            var b = [p3(-hw,-hh,zb,rx,ry,rz,cx,cy), p3(hw,-hh,zb,rx,ry,rz,cx,cy), p3(hw,hh,zb,rx,ry,rz,cx,cy), p3(-hw,hh,zb,rx,ry,rz,cx,cy)];
-            var u = [p3(-hw,-hh,zt,rx,ry,rz,cx,cy), p3(hw,-hh,zt,rx,ry,rz,cx,cy), p3(hw,hh,zt,rx,ry,rz,cx,cy), p3(-hw,hh,zt,rx,ry,rz,cx,cy)];
-            var fs = [
-                { p: [b[3],b[2],u[2],u[3]], col: frontC, z: b[3].z+b[2].z },
-                { p: [b[1],b[2],u[2],u[1]], col: sideC, z: b[1].z+b[2].z },
-                { p: [b[0],b[3],u[3],u[0]], col: sideC, z: b[0].z+b[3].z },
-                { p: [b[0],b[1],u[1],u[0]], col: frontC, z: b[0].z+b[1].z }
-            ].sort(function(a, b) { return a.z - b.z; });
-            for (var i = 0; i < fs.length; i++) {
-                var f = fs[i]; x.beginPath(); x.moveTo(f.p[0].x,f.p[0].y); x.lineTo(f.p[1].x,f.p[1].y); x.lineTo(f.p[2].x,f.p[2].y); x.lineTo(f.p[3].x,f.p[3].y); x.closePath();
-                x.fillStyle = f.col; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 0.9; x.stroke(); }
-            }
-            x.beginPath(); x.moveTo(u[0].x,u[0].y); x.lineTo(u[1].x,u[1].y); x.lineTo(u[2].x,u[2].y); x.lineTo(u[3].x,u[3].y); x.closePath();
-            x.fillStyle = topC; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 1.4; x.stroke(); }
+            var b = [p3(-hw, -hh, zb, rx, ry, rz, cx, cy), p3(hw, -hh, zb, rx, ry, rz, cx, cy), p3(hw, hh, zb, rx, ry, rz, cx, cy), p3(-hw, hh, zb, rx, ry, rz, cx, cy)];
+            var u = [p3(-hw, -hh, zt, rx, ry, rz, cx, cy), p3(hw, -hh, zt, rx, ry, rz, cx, cy), p3(hw, hh, zt, rx, ry, rz, cx, cy), p3(-hw, hh, zt, rx, ry, rz, cx, cy)];
+            var fs = [{ p: [b[3], b[2], u[2], u[3]], col: frontC, z: b[3].z + b[2].z }, { p: [b[1], b[2], u[2], u[1]], col: sideC, z: b[1].z + b[2].z }, { p: [b[0], b[3], u[3], u[0]], col: sideC, z: b[0].z + b[3].z }, { p: [b[0], b[1], u[1], u[0]], col: frontC, z: b[0].z + b[1].z }].sort(function (a, b) { return a.z - b.z; });
+            for (var i = 0; i < fs.length; i++) { var f = fs[i]; x.beginPath(); x.moveTo(f.p[0].x, f.p[0].y); x.lineTo(f.p[1].x, f.p[1].y); x.lineTo(f.p[2].x, f.p[2].y); x.lineTo(f.p[3].x, f.p[3].y); x.closePath(); x.fillStyle = f.col; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 0.9; x.stroke(); } }
+            x.beginPath(); x.moveTo(u[0].x, u[0].y); x.lineTo(u[1].x, u[1].y); x.lineTo(u[2].x, u[2].y); x.lineTo(u[3].x, u[3].y); x.closePath(); x.fillStyle = topC; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 1.4; x.stroke(); }
         }
         function run() {
             x.clearRect(0, 0, w, h);
-            var cx = w/2, cy = h/2, b = Math.min(w,h)*0.33;
-            var rx = Math.sin(t*0.72)*0.58 + Math.cos(t*0.31)*0.25, ry = Math.sin(t*0.53)*0.58 + Math.sin(t*0.23)*0.25, rz = Math.sin(t*0.37)*0.35;
+            var cx = w / 2, cy = h / 2, b = Math.min(w, h) * 0.33;
+            var rx = Math.sin(t * 0.72) * 0.58 + Math.cos(t * 0.31) * 0.25, ry = Math.sin(t * 0.53) * 0.58 + Math.sin(t * 0.23) * 0.25, rz = Math.sin(t * 0.37) * 0.35;
             x.fillStyle = '#02040a'; x.fillRect(0, 0, w, h);
-            x.save(); x.globalCompositeOperation = 'lighter';
+            x.save(); x.globalCompositeOperation = 'screen';
             var sp = p3(0, 0, -10, rx, ry, rz, cx, cy);
-
-            var furnace = x.createRadialGradient(sp.x, sp.y, b*0.15, sp.x, sp.y, b*1.38);
-            furnace.addColorStop(0, '#ffffff');
-            furnace.addColorStop(0.45, 'rgba(255, 252, 110, 0.98)');
-            furnace.addColorStop(0.75, 'rgba(255, 215, 0, 0.88)');
-            furnace.addColorStop(0.92, 'rgba(255, 95, 0, 0.55)');
-            furnace.addColorStop(1, 'transparent');
-            x.fillStyle = furnace; x.beginPath(); x.arc(sp.x, sp.y, b*1.38, 0, Math.PI*2); x.fill();
-
-            for (var k = 0; k < flames.length; k++) {
-                var fl = flames[k], flicker = Math.sin(t*fl.spd*2.4+fl.phase), wave = Math.cos(t*fl.spd*1.7+fl.phase)*0.14;
-                var reach = b*(fl.len+0.62+flicker*0.32), ang = fl.ang+Math.sin(t*0.4)*0.12;
-                var tipX = sp.x+Math.cos(ang+wave)*reach, tipY = sp.y+Math.sin(ang+wave)*reach, baseR = b*0.44;
-                var lX = sp.x+Math.cos(ang-fl.spread)*baseR, lY = sp.y+Math.sin(ang-fl.spread)*baseR;
-                var rX = sp.x+Math.cos(ang+fl.spread)*baseR, rY = sp.y+Math.sin(ang+fl.spread)*baseR;
-                var mD = reach*0.58, c1X = sp.x+Math.cos(ang-fl.spread*0.6-wave)*mD, c1Y = sp.y+Math.sin(ang-fl.spread*0.6-wave)*mD;
-                var c2X = sp.x+Math.cos(ang+fl.spread*0.6-wave)*mD, c2Y = sp.y+Math.sin(ang+fl.spread*0.6-wave)*mD;
-
-                var fG = x.createLinearGradient(sp.x, sp.y, tipX, tipY);
-                fG.addColorStop(0, '#ffffff');
-                fG.addColorStop(0.55, 'rgba(255, 248, 65, 0.98)');
-                fG.addColorStop(0.80, 'rgba(255, 200, 0, 0.92)');
-                fG.addColorStop(0.93, 'rgba(255, 80, 0, 0.85)');
-                fG.addColorStop(1, 'transparent');
-
-                x.beginPath(); x.moveTo(lX, lY); x.quadraticCurveTo(c1X, c1Y, tipX, tipY); x.quadraticCurveTo(c2X, c2Y, rX, rY); x.closePath(); x.fillStyle = fG; x.fill();
+            var auraR = b * (1.55 + Math.sin(t * 3.1) * 0.04 + Math.cos(t * 5.3) * 0.025);
+            var aura = x.createRadialGradient(sp.x, sp.y - b * 0.1, b * 0.12, sp.x, sp.y - b * 0.1, auraR);
+            aura.addColorStop(0, 'rgba(255, 225, 130, 0.55)'); aura.addColorStop(0.32, 'rgba(255, 135, 30, 0.34)'); aura.addColorStop(0.65, 'rgba(195, 45, 5, 0.14)'); aura.addColorStop(1, 'transparent');
+            x.fillStyle = aura; x.beginPath(); x.arc(sp.x, sp.y - b * 0.1, auraR, 0, Math.PI * 2); x.fill();
+            for (var k = 0; k < firePlumes.length; k++) {
+                var fl = firePlumes[k], p = (t * fl.spd + fl.life) % 1, rise = p * b * 1.48, swayX = Math.sin(p * 5.2 + fl.phase + t * 1.6) * b * fl.sway * p;
+                var px = sp.x + fl.ox * b * 0.52 * (1 - p * 0.38) + swayX, py = sp.y + fl.oy * b * 0.32 - rise, r = b * fl.rad * (1 - p * 0.65) * (0.85 + Math.sin(p * Math.PI) * 0.25);
+                if (r > 2) {
+                    var fg = x.createRadialGradient(px, py, 0, px, py, r), alpha = Math.sin(p * Math.PI);
+                    if (p < 0.38) { fg.addColorStop(0, 'rgba(255, 245, 185, ' + (alpha * 0.42) + ')'); fg.addColorStop(0.45, 'rgba(255, 155, 35, ' + (alpha * 0.26) + ')'); fg.addColorStop(1, 'transparent'); }
+                    else { fg.addColorStop(0, 'rgba(255, 125, 20, ' + (alpha * 0.32) + ')'); fg.addColorStop(0.55, 'rgba(205, 40, 5, ' + (alpha * 0.16) + ')'); fg.addColorStop(1, 'transparent'); }
+                    x.fillStyle = fg; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
+                }
             }
-
-            var maxD = Math.max(w, h)*0.88;
-            for (var j = 0; j < rays.length; j++) {
-                var r = rays[j], prog = (t*r.spd*20+r.off)%1, r1 = b*0.35+prog*maxD, r2 = r1+maxD*r.len*(0.3+prog), rAng = r.ang-Math.cos(t*0.5)*0.15;
-                var x1 = sp.x+Math.cos(rAng)*r1, y1 = sp.y+Math.sin(rAng)*r1, x2 = sp.x+Math.cos(rAng)*r2, y2 = sp.y+Math.sin(rAng)*r2;
-                var lg = x.createLinearGradient(x1, y1, x2, y2);
-                lg.addColorStop(0, 'transparent'); lg.addColorStop(0.4, r.col); lg.addColorStop(0.9, '#ffffff'); lg.addColorStop(1, 'transparent');
-                x.strokeStyle = lg; x.lineWidth = r.w*(0.5+prog); x.lineCap = 'round'; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+            for (var j = 0; j < embers.length; j++) {
+                var em = embers[j], ep = (t * em.spd + em.life) % 1, eRise = ep * b * 2.15, eSway = Math.sin(ep * 6.5 + em.phase + t * 1.9) * b * em.sway * (0.4 + ep);
+                var ex = sp.x + em.ox * b * 0.68 + eSway, ey = sp.y + em.oy * b * 0.45 - eRise, eAlpha = Math.sin(ep * Math.PI) * (0.55 + 0.45 * Math.sin(t * 9 + em.phase));
+                x.fillStyle = ep < 0.45 ? 'rgba(255, 225, 120, ' + eAlpha + ')' : 'rgba(255, 115, 25, ' + eAlpha + ')';
+                x.beginPath(); x.arc(ex, ey, em.sz * (1 - ep * 0.45), 0, Math.PI * 2); x.fill();
             }
+            x.restore();
+            x.save(); x.shadowColor = '#000'; x.shadowBlur = 45; box(b * 1.04, b * 1.04, -55, -52, rx, ry, rz, cx + 14, cy + 38, 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', null); x.restore();
+            var pcb = x.createLinearGradient(cx - b, cy - b, cx + b, cy + b); pcb.addColorStop(0, '#006d77'); pcb.addColorStop(0.5, '#003844'); pcb.addColorStop(1, '#01161e');
+            box(b, b, 0, 16, rx, ry, rz, cx, cy, pcb, '#021b22', '#00818a', '#00f2fe');
+            for (var i = -5; i <= 5; i++) {
+                var off = (i / 5.5) * (b * 0.84), pf = p3(off, b * 0.92, 8, rx, ry, rz, cx, cy), pb = p3(off, -b * 0.92, 8, rx, ry, rz, cx, cy), pl = p3(-b * 0.92, off, 8, rx, ry, rz, cx, cy), pr = p3(b * 0.92, off, 8, rx, ry, rz, cx, cy);
+                box(b * 0.028, b * 0.065, 2, 12, rx, ry, rz, pf.x, pf.y, '#ffd000', '#9a3412', '#f59e0b', null); box(b * 0.028, b * 0.065, 2, 12, rx, ry, rz, pb.x, pb.y, '#ffd000', '#9a3412', '#f59e0b', null);
+                box(b * 0.065, b * 0.028, 2, 12, rx, ry, rz, pl.x, pl.y, '#ffd000', '#9a3412', '#f59e0b', null); box(b * 0.065, b * 0.028, 2, 12, rx, ry, rz, pr.x, pr.y, '#ffd000', '#9a3412', '#f59e0b', null);
+            }
+            var ihs = x.createLinearGradient(cx - b * 0.7, cy - b * 0.7, cx + b * 0.7, cy + b * 0.7); ihs.addColorStop(0, '#e2e8f0'); ihs.addColorStop(0.45, '#475569'); ihs.addColorStop(0.8, '#94a3b8'); ihs.addColorStop(1, '#0f172a');
+            box(b * 0.76, b * 0.76, 16, 34, rx, ry, rz, cx, cy, ihs, '#1e293b', '#64748b', 'rgba(255,255,255,0.6)');
+            box(b * 0.54, b * 0.54, 34, 40, rx, ry, rz, cx, cy, '#02040a', '#000', '#1e293b', '#00f2fe');
+            var core = x.createLinearGradient(cx - b * 0.4, cy - b * 0.4, cx + b * 0.4, cy + b * 0.4); core.addColorStop(0, '#00f2fe'); core.addColorStop(0.45, '#2563eb'); core.addColorStop(1, '#d946ef');
+            x.save(); x.shadowColor = '#ffaa00'; x.shadowBlur = 32; box(b * 0.38, b * 0.38, 40, 56, rx, ry, rz, cx, cy, core, '#1e3a8a', '#38bdf8', '#ffffff'); x.restore();
+            x.strokeStyle = 'rgba(2,4,10,0.9)'; x.lineWidth = 2.6; var gs = b * 0.32;
+            for (var g = -2; g <= 2; g++) {
+                var p1 = p3(-gs, g * gs * 0.38, 57, rx, ry, rz, cx, cy), p2 = p3(gs, g * gs * 0.38, 57, rx, ry, rz, cx, cy); x.beginPath(); x.moveTo(p1.x, p1.y); x.lineTo(p2.x, p2.y); x.stroke();
+                var p3v = p3(g * gs * 0.38, -gs, 57, rx, ry, rz, cx, cy), p4v = p3(g * gs * 0.38, gs, 57, rx, ry, rz, cx, cy); x.beginPath(); x.moveTo(p3v.x, p3v.y); x.lineTo(p4v.x, p4v.y); x.stroke();
+            }
+            var oP = p3(0, b * 0.65, 35, rx, ry, rz, cx, cy), rP = p3(50, b * 0.65, 35, rx, ry, rz, cx, cy), dP = p3(0, b * 0.65 + 50, 35, rx, ry, rz, cx, cy);
+            x.save(); x.setTransform((rP.x - oP.x) / 50, (rP.y - oP.y) / 50, (dP.x - oP.x) / 50, (dP.y - oP.y) / 50, oP.x, oP.y); x.fillStyle = '#020617'; x.font = '800 ' + Math.max(12, b * 0.11) + 'px Poppins, sans-serif'; x.textAlign = 'center'; x.fillText("SWAGATA'S AI", 0, 0); x.restore();
+            t += 0.018; requestAnimationFrame(run);
+        }
+        run();
+    </script>
+</body>
+</html>
