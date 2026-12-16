@@ -60,14 +60,13 @@
             </div>
         </div>
     </section>
-    <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>
-        <script>
+    <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>    <script>
         var c = document.getElementById('processor3D'), x = c.getContext('2d'), w = 0, h = 0, lw = 0, t = 0;
         function sz() { if (window.innerWidth !== lw) { lw = w = c.width = window.innerWidth; h = c.height = Math.max(window.innerHeight, document.documentElement.clientHeight); } }
         window.addEventListener('resize', sz); sz();
         var firePlumes = [], embers = [];
-        for (var k = 0; k < 28; k++) firePlumes.push({ life: Math.random(), spd: 0.28 + (k % 5) * 0.055, ox: (Math.random() - 0.5) * 1.45, oy: (Math.random() - 0.3) * 0.7, sway: 0.25 + (k % 4) * 0.09, phase: k * 1.37, rad: 0.34 + (k % 3) * 0.11 });
-        for (var j = 0; j < 65; j++) embers.push({ life: Math.random(), spd: 0.16 + (j % 6) * 0.045, ox: (Math.random() - 0.5) * 1.9, oy: (Math.random() - 0.2) * 1.0, sway: 0.18 + (j % 5) * 0.06, phase: j * 0.91, sz: 1.1 + (j % 3) * 0.85 });
+        for (var k = 0; k < 56; k++) firePlumes.push({ life: Math.random(), spd: 0.34 + (k % 5) * 0.06, ang: (k / 56) * Math.PI * 2, ox: (Math.random() - 0.5) * 2.4, oy: (Math.random() - 0.4) * 2.2, sway: 0.45 + (k % 4) * 0.14, phase: k * 1.17, rad: 0.72 + (k % 4) * 0.22 });
+        for (var j = 0; j < 110; j++) embers.push({ life: Math.random(), spd: 0.22 + (j % 6) * 0.055, ang: (j / 110) * Math.PI * 2, ox: (Math.random() - 0.5) * 3.2, oy: (Math.random() - 0.3) * 2.8, sway: 0.38 + (j % 5) * 0.11, phase: j * 0.83, sz: 1.5 + (j % 4) * 1.1 });
         function p3(px, py, pz, rx, ry, rz, cx, cy) {
             var x0 = px * Math.cos(rz) - py * Math.sin(rz), y0 = px * Math.sin(rz) + py * Math.cos(rz);
             var y1 = y0 * Math.cos(rx) + pz * Math.sin(rx), z1 = -y0 * Math.sin(rx) + pz * Math.cos(rx);
@@ -88,27 +87,55 @@
             x.fillStyle = '#02040a'; x.fillRect(0, 0, w, h);
             x.save(); x.globalCompositeOperation = 'screen';
             var sp = p3(0, 0, -10, rx, ry, rz, cx, cy);
-            var auraR = b * (1.55 + Math.sin(t * 3.1) * 0.04 + Math.cos(t * 5.3) * 0.025);
-            var aura = x.createRadialGradient(sp.x, sp.y - b * 0.1, b * 0.12, sp.x, sp.y - b * 0.1, auraR);
-            aura.addColorStop(0, 'rgba(255, 225, 130, 0.55)'); aura.addColorStop(0.32, 'rgba(255, 135, 30, 0.34)'); aura.addColorStop(0.65, 'rgba(195, 45, 5, 0.14)'); aura.addColorStop(1, 'transparent');
-            x.fillStyle = aura; x.beginPath(); x.arc(sp.x, sp.y - b * 0.1, auraR, 0, Math.PI * 2); x.fill();
+
+            // ৪ গুণ বড় ও বিস্তৃত তাপীয় আভা (4x Massive Thermal Aura)
+            var auraR = b * (3.1 + Math.sin(t * 3.1) * 0.14 + Math.cos(t * 5.3) * 0.08);
+            var aura = x.createRadialGradient(sp.x, sp.y, b * 0.25, sp.x, sp.y, auraR);
+            aura.addColorStop(0, 'rgba(255, 240, 150, 0.85)');
+            aura.addColorStop(0.28, 'rgba(255, 165, 35, 0.58)');
+            aura.addColorStop(0.58, 'rgba(235, 65, 10, 0.32)');
+            aura.addColorStop(0.85, 'rgba(150, 20, 0, 0.12)');
+            aura.addColorStop(1, 'transparent');
+            x.fillStyle = aura; x.beginPath(); x.arc(sp.x, sp.y, auraR, 0, Math.PI * 2); x.fill();
+
+            // চিপের চারদিক (উপর, নিচ, বাম, ডান) দিয়ে বের হওয়া বিশাল ন্যাচারাল আগুনের শিখা
             for (var k = 0; k < firePlumes.length; k++) {
-                var fl = firePlumes[k], p = (t * fl.spd + fl.life) % 1, rise = p * b * 1.48, swayX = Math.sin(p * 5.2 + fl.phase + t * 1.6) * b * fl.sway * p;
-                var px = sp.x + fl.ox * b * 0.52 * (1 - p * 0.38) + swayX, py = sp.y + fl.oy * b * 0.32 - rise, r = b * fl.rad * (1 - p * 0.65) * (0.85 + Math.sin(p * Math.PI) * 0.25);
-                if (r > 2) {
+                var fl = firePlumes[k], p = (t * fl.spd + fl.life) % 1;
+                var outDist = p * b * 2.45;
+                var riseUp = p * b * 1.15;
+                var sway = Math.sin(p * 5.5 + fl.phase + t * 2.1) * b * fl.sway * p;
+                var px = sp.x + Math.cos(fl.ang) * (b * 0.55 + outDist) + fl.ox * b * 0.35 + sway;
+                var py = sp.y + Math.sin(fl.ang) * (b * 0.55 + outDist) - riseUp + fl.oy * b * 0.25;
+                var r = b * fl.rad * (1.15 - p * 0.55) * (0.85 + Math.sin(p * Math.PI) * 0.35);
+                if (r > 3) {
                     var fg = x.createRadialGradient(px, py, 0, px, py, r), alpha = Math.sin(p * Math.PI);
-                    if (p < 0.38) { fg.addColorStop(0, 'rgba(255, 245, 185, ' + (alpha * 0.42) + ')'); fg.addColorStop(0.45, 'rgba(255, 155, 35, ' + (alpha * 0.26) + ')'); fg.addColorStop(1, 'transparent'); }
-                    else { fg.addColorStop(0, 'rgba(255, 125, 20, ' + (alpha * 0.32) + ')'); fg.addColorStop(0.55, 'rgba(205, 40, 5, ' + (alpha * 0.16) + ')'); fg.addColorStop(1, 'transparent'); }
+                    if (p < 0.42) {
+                        fg.addColorStop(0, 'rgba(255, 250, 190, ' + (alpha * 0.52) + ')');
+                        fg.addColorStop(0.45, 'rgba(255, 165, 30, ' + (alpha * 0.35) + ')');
+                        fg.addColorStop(1, 'transparent');
+                    } else {
+                        fg.addColorStop(0, 'rgba(255, 115, 15, ' + (alpha * 0.42) + ')');
+                        fg.addColorStop(0.55, 'rgba(210, 40, 5, ' + (alpha * 0.22) + ')');
+                        fg.addColorStop(1, 'transparent');
+                    }
                     x.fillStyle = fg; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
                 }
             }
+
+            // চারদিকে ছড়িয়ে পড়া ও ওপরে ওঠা অসংখ্য উজ্জ্বল স্ফুলিঙ্গ (4x Spreading Embers)
             for (var j = 0; j < embers.length; j++) {
-                var em = embers[j], ep = (t * em.spd + em.life) % 1, eRise = ep * b * 2.15, eSway = Math.sin(ep * 6.5 + em.phase + t * 1.9) * b * em.sway * (0.4 + ep);
-                var ex = sp.x + em.ox * b * 0.68 + eSway, ey = sp.y + em.oy * b * 0.45 - eRise, eAlpha = Math.sin(ep * Math.PI) * (0.55 + 0.45 * Math.sin(t * 9 + em.phase));
-                x.fillStyle = ep < 0.45 ? 'rgba(255, 225, 120, ' + eAlpha + ')' : 'rgba(255, 115, 25, ' + eAlpha + ')';
-                x.beginPath(); x.arc(ex, ey, em.sz * (1 - ep * 0.45), 0, Math.PI * 2); x.fill();
+                var em = embers[j], ep = (t * em.spd + em.life) % 1;
+                var eOut = ep * b * 3.1;
+                var eRise = ep * b * 1.45;
+                var eSway = Math.sin(ep * 6.5 + em.phase + t * 2.2) * b * em.sway * (0.4 + ep);
+                var ex = sp.x + Math.cos(em.ang) * (b * 0.65 + eOut) + eSway;
+                var ey = sp.y + Math.sin(em.ang) * (b * 0.65 + eOut) - eRise;
+                var eAlpha = Math.sin(ep * Math.PI) * (0.65 + 0.35 * Math.sin(t * 10 + em.phase));
+                x.fillStyle = ep < 0.45 ? 'rgba(255, 235, 130, ' + eAlpha + ')' : 'rgba(255, 120, 20, ' + eAlpha + ')';
+                x.beginPath(); x.arc(ex, ey, em.sz * (1.2 - ep * 0.45), 0, Math.PI * 2); x.fill();
             }
             x.restore();
+
             x.save(); x.shadowColor = '#000'; x.shadowBlur = 45; box(b * 1.04, b * 1.04, -55, -52, rx, ry, rz, cx + 14, cy + 38, 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', 'rgba(0,0,0,0.92)', null); x.restore();
             var pcb = x.createLinearGradient(cx - b, cy - b, cx + b, cy + b); pcb.addColorStop(0, '#006d77'); pcb.addColorStop(0.5, '#003844'); pcb.addColorStop(1, '#01161e');
             box(b, b, 0, 16, rx, ry, rz, cx, cy, pcb, '#021b22', '#00818a', '#00f2fe');
