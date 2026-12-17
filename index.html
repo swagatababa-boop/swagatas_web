@@ -26,64 +26,109 @@
 <footer><p>&copy; 2026 SWAGATA'S | <a href="privacy.html">Privacy Policy</a></p></footer>
 <script>
 const cv=document.getElementById('processor3D'),g=cv.getContext('2d');let tm=0;
-const fl=Array.from({length:56},(_,k)=>({l:Math.random(),s:0.35+(k%5)*0.06,a:(k/56)*6.283,sw:0.45+(k%4)*0.12,p:k*1.17,r:0.95+(k%4)*0.25}));
-const em=Array.from({length:110},(_,j)=>({l:Math.random(),s:0.24+(j%6)*0.05,a:(j/110)*6.283,sw:0.4+(j%5)*0.1,p:j*0.83,z:1.5+(j%4)*1.1}));
+const fl=Array.from({length:36},(_,k)=>({l:Math.random(),s:0.38+(k%5)*0.07,a:(k/36)*6.283,sw:0.35+(k%4)*0.1,p:k*1.17,r:0.48+(k%3)*0.15}));
+const fb=Array.from({length:32},(_,m)=>({l:Math.random(),s:0.42+(m%5)*0.09,a:(m/32)*6.283+0.19,sw:0.32+(m%4)*0.08,p:m*1.41,r:4.5+(m%4)*2.2}));
+const em=Array.from({length:85},(_,j)=>({l:Math.random(),s:0.32+(j%6)*0.08,a:(j/85)*6.283,sw:0.3+(j%5)*0.09,p:j*0.83,z:1.3+(j%3)*0.9}));
+
 function pt(x,y,z,rx,ry,rz,cx,cy){
-let x0=x*Math.cos(rz)-y*Math.sin(rz),y0=x*Math.sin(rz)+y*Math.cos(rz),y1=y0*Math.cos(rx)+z*Math.sin(rx),z1=-y0*Math.sin(rx)+z*Math.cos(rx),x2=x0*Math.cos(ry)+z1*Math.sin(ry),z2=-x0*Math.sin(ry)+z1*Math.cos(ry),s=740/(860-z2);
-return{x:cx+x2*s,y:cy+y1*s,z:z2};
+let x0=x*Math.cos(rz)-y*Math.sin(rz),y0=x*Math.sin(rz)+y*Math.cos(rz);
+let y1=y0*Math.cos(rx)+z*Math.sin(rx),z1=-y0*Math.sin(rx)+z*Math.cos(rx);
+let x2=x0*Math.cos(ry)+z1*Math.sin(ry),z2=-x0*Math.sin(ry)+z1*Math.cos(ry);
+let s=740/(860-z2);return{x:cx+x2*s,y:cy+y1*s,z:z2};
 }
+
 function bx(hw,hh,zb,zt,rx,ry,rz,cx,cy,tc,fc,sc,st){
-let b=[pt(-hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,hh,zb,rx,ry,rz,cx,cy),pt(-hw,hh,zb,rx,ry,rz,cx,cy)],u=[pt(-hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,hh,zt,rx,ry,rz,cx,cy),pt(-hw,hh,zt,rx,ry,rz,cx,cy)];
+let b=[pt(-hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,hh,zb,rx,ry,rz,cx,cy),pt(-hw,hh,zb,rx,ry,rz,cx,cy)];
+let u=[pt(-hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,hh,zt,rx,ry,rz,cx,cy),pt(-hw,hh,zt,rx,ry,rz,cx,cy)];
 [{p:[b[3],b[2],u[2],u[3]],c:fc,z:b[3].z+b[2].z},{p:[b[1],b[2],u[2],u[1]],c:sc,z:b[1].z+b[2].z},{p:[b[0],b[3],u[3],u[0]],c:sc,z:b[0].z+b[3].z},{p:[b[0],b[1],u[1],u[0]],c:fc,z:b[0].z+b[1].z}].sort((a,b)=>a.z-b.z).forEach(f=>{
 g.beginPath();f.p.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.closePath();g.fillStyle=f.c;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.7;g.stroke();}
 });
 g.beginPath();u.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.closePath();g.fillStyle=tc;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.9;g.stroke();}
 }
-function lead(sd,of,b,rx,ry,rz,cx,cy){
-let d0=b*0.95,d1=b*1.12,d2=b*1.22,d3=b*1.35,zt=b*0.14,zb=-b*0.17;
+
+function leadAndPad(sd,of,b,rx,ry,rz,cx,cy){
+let d0=b*0.95,d1=b*1.12,d2=b*1.22,d3=b*1.35,zt=b*0.14,zb=-b*0.16;
 let q=sd===0?[[of,d0,zt],[of,d1,zt],[of,d2,zb],[of,d3,zb]]:sd===1?[[of,-d0,zt],[of,-d1,zt],[of,-d2,zb],[of,-d3,zb]]:sd===2?[[-d0,of,zt],[-d1,of,zt],[-d2,of,zb],[-d3,of,zb]]:[[d0,of,zt],[d1,of,zt],[d2,of,zb],[d3,of,zb]];
 let p=q.map(v=>pt(v[0],v[1],v[2],rx,ry,rz,cx,cy));
-g.save();g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1e293b';g.lineWidth=Math.max(2.3,b*0.046);
+// প্ল্যাটফর্মের ওপর সোনালি সোল্ডার প্যাড যেখানে পিনের পা লাগানো থাকবে
+g.fillStyle='#f59e0b';g.beginPath();g.arc(p[3].x,p[3].y,Math.max(1.8,b*0.036),0,6.283);g.fill();
+// নিচের দিকে বাঁকানো আসল IC মেটাল পিন
+g.save();g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0f172a';g.lineWidth=Math.max(2.3,b*0.046);
 g.beginPath();p.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.stroke();
-let lg=g.createLinearGradient(p[0].x,p[0].y,p[3].x,p[3].y);lg.addColorStop(0,'#94a3b8');lg.addColorStop(0.5,'#f8fafc');lg.addColorStop(0.8,'#fbbf24');lg.addColorStop(1,'#b45309');
+let lg=g.createLinearGradient(p[0].x,p[0].y,p[3].x,p[3].y);lg.addColorStop(0,'#94a3b8');lg.addColorStop(0.5,'#f8fafc');lg.addColorStop(0.85,'#fbbf24');lg.addColorStop(1,'#d97706');
 g.strokeStyle=lg;g.lineWidth=Math.max(1.3,b*0.026);g.beginPath();p.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.stroke();g.restore();
 }
+
 function loop(){
 if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight;}
-let cx=cv.width/2,cy=cv.height/2,fs=Math.min(cv.width,cv.height)*0.45,b=Math.min(cv.width,cv.height)*0.11;
-let rx=Math.sin(tm*0.72)*0.58+Math.cos(tm*0.31)*0.25,ry=Math.sin(tm*0.53)*0.58+Math.sin(tm*0.23)*0.25,rz=Math.sin(tm*0.37)*0.35;
+let cx=cv.width/2,cy=cv.height/2,b=Math.min(cv.width,cv.height)*0.115,fs=b*1.65;
+let rx=Math.sin(tm*0.72)*0.55+Math.cos(tm*0.31)*0.22,ry=Math.sin(tm*0.53)*0.55+Math.sin(tm*0.23)*0.22,rz=Math.sin(tm*0.37)*0.32;
+
+// গভীর কালো ব্যাকগ্রাউন্ড (Deep Dark Surroundings)
 g.fillStyle='#02040a';g.fillRect(0,0,cv.width,cv.height);
+
 g.save();g.globalCompositeOperation='screen';
-let sp=pt(0,0,-10,rx,ry,rz,cx,cy),ar=fs*(2.65+Math.sin(tm*3.1)*0.12),au=g.createRadialGradient(sp.x,sp.y,b*0.3,sp.x,sp.y,ar);
-au.addColorStop(0,'rgba(255,245,165,0.92)');au.addColorStop(0.26,'rgba(255,175,40,0.68)');au.addColorStop(0.56,'rgba(235,70,10,0.38)');au.addColorStop(0.85,'rgba(160,25,0,0.14)');au.addColorStop(1,'transparent');
+let sp=pt(0,0,-b*0.2,rx,ry,rz,cx,cy);
+
+// ১. চিপের পেছনের নিয়ন্ত্রিত ও ছোট আগুনের কেন্দ্র (Compact Core Fire Glow)
+let ar=fs*(1.35+Math.sin(tm*3.4)*0.08),au=g.createRadialGradient(sp.x,sp.y,b*0.25,sp.x,sp.y,ar);
+au.addColorStop(0,'rgba(255,245,160,0.92)');
+au.addColorStop(0.32,'rgba(255,150,25,0.62)');
+au.addColorStop(0.68,'rgba(210,45,5,0.24)');
+au.addColorStop(1,'transparent');
 g.fillStyle=au;g.beginPath();g.arc(sp.x,sp.y,ar,0,6.283);g.fill();
+
+// ২. চিপের চারপাশের ছোট আগুনের শিখা
 fl.forEach(f=>{
-let p=(tm*f.s+f.l)%1,od=p*fs*2.15,ru=p*fs*1.12,sw=Math.sin(p*5.5+f.p+tm*2.1)*fs*f.sw*p,px=sp.x+Math.cos(f.a)*(b*0.9+od)+sw,py=sp.y+Math.sin(f.a)*(b*0.9+od)-ru,r=fs*f.r*(1.1-p*0.5)*(0.85+Math.sin(p*3.1416)*0.35);
-if(r>3){let fg=g.createRadialGradient(px,py,0,px,py,r),al=Math.sin(p*3.1416);fg.addColorStop(0,p<0.42?`rgba(255,252,195,${al*0.58})`:`rgba(255,115,15,${al*0.48})`);fg.addColorStop(0.5,p<0.42?`rgba(255,170,30,${al*0.4})`:`rgba(215,40,5,${al*0.25})`);fg.addColorStop(1,'transparent');g.fillStyle=fg;g.beginPath();g.arc(px,py,r,0,6.283);g.fill();}
+let p=(tm*f.s+f.l)%1,od=p*fs*1.05,ru=p*fs*0.45,sw=Math.sin(p*5.5+f.p+tm*2.1)*fs*f.sw*p;
+let px=sp.x+Math.cos(f.a)*(b*0.95+od)+sw,py=sp.y+Math.sin(f.a)*(b*0.95+od)-ru,r=fs*f.r*(1.0-p*0.55);
+if(r>2){
+let fg=g.createRadialGradient(px,py,0,px,py,r),al=Math.sin(p*3.1416);
+fg.addColorStop(0,p<0.4?`rgba(255,245,175,${al*0.6})`:`rgba(255,110,15,${al*0.48})`);
+fg.addColorStop(0.55,p<0.4?`rgba(255,155,25,${al*0.35})`:`rgba(195,35,5,${al*0.2})`);
+fg.addColorStop(1,'transparent');
+g.fillStyle=fg;g.beginPath();g.arc(px,py,r,0,6.283);g.fill();
+}
 });
+
+// ৩. অন্ধকারের ভেতর দিয়ে চারদিকে ছুটে বেরোনো উজ্জ্বল আগুনের গোলা (Shooting Fireballs)
+fb.forEach(m=>{
+let mp=(tm*m.s+m.l)%1,mo=mp*fs*2.55,mr=mp*fs*0.75,ms=Math.sin(mp*5.0+m.p+tm*2.5)*fs*m.sw*mp;
+let mx=sp.x+Math.cos(m.a)*(b*1.05+mo)+ms,my=sp.y+Math.sin(m.a)*(b*1.05+mo)-mr;
+let rad=m.r*(1.15-mp*0.65),ma=Math.sin(mp*3.1416);
+if(rad>0.8){
+let bg=g.createRadialGradient(mx,my,0,mx,my,rad*2.2);
+bg.addColorStop(0,`rgba(255,255,210,${ma*0.95})`);
+bg.addColorStop(0.4,`rgba(255,155,20,${ma*0.75})`);
+bg.addColorStop(1,'transparent');
+g.fillStyle=bg;g.beginPath();g.arc(mx,my,rad*2.2,0,6.283);g.fill();
+}
+});
+
+// ৪. অন্ধকারে ছিটকে বেরোনো সূক্ষ্ম স্ফুলিঙ্গ (Flying Sparks)
 em.forEach(e=>{
-let ep=(tm*e.s+e.l)%1,eo=ep*fs*2.75,er=ep*fs*1.3,es=Math.sin(ep*6.5+e.p+tm*2.2)*fs*e.sw*(0.4+ep),ex=sp.x+Math.cos(e.a)*(b+eo)+es,ey=sp.y+Math.sin(e.a)*(b+eo)-er,ea=Math.sin(ep*3.1416)*(0.68+0.32*Math.sin(tm*10+e.p));
-g.fillStyle=ep<0.45?`rgba(255,240,140,${ea})`:`rgba(255,120,20,${ea})`;g.beginPath();g.arc(ex,ey,e.z*(1.25-ep*0.45),0,6.283);g.fill();
+let ep=(tm*e.s+e.l)%1,eo=ep*fs*2.85,er=ep*fs*0.9,es=Math.sin(ep*6.5+e.p+tm*2.2)*fs*e.sw*(0.4+ep);
+let ex=sp.x+Math.cos(e.a)*(b*1.1+eo)+es,ey=sp.y+Math.sin(e.a)*(b*1.1+eo)-er,ea=Math.sin(ep*3.1416)*(0.75+0.25*Math.sin(tm*10+e.p));
+g.fillStyle=ep<0.45?`rgba(255,240,140,${ea})`:`rgba(255,115,20,${ea})`;
+g.beginPath();g.arc(ex,ey,e.z*(1.2-ep*0.45),0,6.283);g.fill();
 });
 g.restore();
-g.save();g.shadowColor='#000';g.shadowBlur=24;bx(b*1.16,b*1.16,-b*0.24,-b*0.22,rx,ry,rz,cx+6,cy+16,'rgba(0,0,0,0.88)','rgba(0,0,0,0.88)','rgba(0,0,0,0.88)',null);g.restore();
-for(let i=-3.5;i<=3.5;i+=1){let of=(i/4.2)*b*0.86;[0,1,2,3].forEach(s=>lead(s,of,b,rx,ry,rz,cx,cy));}
+
+// ৫. চিপের সাথে সমান তালে ঘূর্ণায়মান ৩ডি সকেট প্ল্যাটফর্ম (Locked 3D Motherboard Socket Platform)
+let plat=g.createLinearGradient(cx-b*1.5,cy-b*1.5,cx+b*1.5,cy+b*1.5);
+plat.addColorStop(0,'#0f172a');plat.addColorStop(0.5,'#060b14');plat.addColorStop(1,'#02040a');
+bx(b*1.48,b*1.48,-b*0.28,-b*0.16,rx,ry,rz,cx,cy,plat,'#02040a','#1e293b','rgba(245,158,11,0.45)');
+
+// প্ল্যাটফর্মের ওপর সোনালি সোল্ডার প্যাড ও চিপের বাঁকানো পিন (Locked Together)
+for(let i=-3.5;i<=3.5;i+=1){let of=(i/4.2)*b*0.86;[0,1,2,3].forEach(s=>leadAndPad(s,of,b,rx,ry,rz,cx,cy));}
+
+// আসল ম্যাট কার্বন-সিলিকন চিপ বডি
 let sg=g.createLinearGradient(cx-b,cy-b,cx+b,cy+b);sg.addColorStop(0,'#1e293b');sg.addColorStop(0.5,'#0f172a');sg.addColorStop(1,'#020617');
-bx(b,b,0,b*0.22,rx,ry,rz,cx,cy,sg,'#090d16','#334155','rgba(148,163,184,0.35)');
+bx(b,b,-b*0.02,b*0.22,rx,ry,rz,cx,cy,sg,'#090d16','#334155','rgba(148,163,184,0.35)');
+
+// চিপের ওপর সূক্ষ্ম সোনালি সার্কিট ট্রেস ও Pin-1 চিহ্ন
 g.strokeStyle='rgba(217,119,6,0.55)';g.lineWidth=0.8;
 for(let tr=-3;tr<=3;tr++){let to=(tr/4)*b*0.8,t1=pt(to,-b*0.92,b*0.225,rx,ry,rz,cx,cy),t2=pt(to,b*0.92,b*0.225,rx,ry,rz,cx,cy),t3=pt(-b*0.92,to,b*0.225,rx,ry,rz,cx,cy),t4=pt(b*0.92,to,b*0.225,rx,ry,rz,cx,cy);g.beginPath();g.moveTo(t1.x,t1.y);g.lineTo(t2.x,t2.y);g.stroke();g.beginPath();g.moveTo(t3.x,t3.y);g.lineTo(t4.x,t4.y);g.stroke();}
 let p1d=pt(-b*0.82,-b*0.82,b*0.23,rx,ry,rz,cx,cy);g.fillStyle='#fbbf24';g.beginPath();g.arc(p1d.x,p1d.y,Math.max(1.5,b*0.04),0,6.283);g.fill();
-let ih=g.createLinearGradient(cx-b*0.75,cy-b*0.75,cx+b*0.75,cy+b*0.75);ih.addColorStop(0,'#cbd5e1');ih.addColorStop(0.4,'#64748b');ih.addColorStop(0.7,'#94a3b8');ih.addColorStop(1,'#334155');
-bx(b*0.74,b*0.74,b*0.22,b*0.36,rx,ry,rz,cx,cy,ih,'#1e293b','#475569','rgba(226,232,240,0.5)');
-let di=g.createLinearGradient(cx-b*0.4,cy-b*0.4,cx+b*0.4,cy+b*0.4);di.addColorStop(0,'#0f172a');di.addColorStop(0.5,'#1e293b');di.addColorStop(1,'#090d16');
-bx(b*0.42,b*0.42,b*0.36,b*0.44,rx,ry,rz,cx,cy,di,'#020617','#334155','rgba(148,163,184,0.45)');
-g.strokeStyle='rgba(148,163,184,0.28)';g.lineWidth=0.7;let gs=b*0.36;
-for(let k=-3;k<=3;k++){let p1=pt(-gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p2=pt(gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p3=pt(k*gs*0.28,-gs,b*0.445,rx,ry,rz,cx,cy),p4=pt(k*gs*0.28,gs,b*0.445,rx,ry,rz,cx,cy);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();g.beginPath();g.moveTo(p3.x,p3.y);g.lineTo(p4.x,p4.y);g.stroke();}
-let o=pt(0,b*0.61,b*0.365,rx,ry,rz,cx,cy),r=pt(50,b*0.61,b*0.365,rx,ry,rz,cx,cy),d=pt(0,b*0.61+50,b*0.365,rx,ry,rz,cx,cy);
-g.save();g.setTransform((r.x-o.x)/50,(r.y-o.y)/50,(d.x-o.x)/50,(d.y-o.y)/50,o.x,o.y);g.fillStyle='#0f172a';g.font='800 '+Math.max(7,b*0.13)+'px sans-serif';g.textAlign='center';g.fillText("SWAGATA'S AI",0,0);g.restore();
-tm+=0.018;requestAnimationFrame(loop);
-}
-loop();
-</script>
-</body>
-</html>
+
+// ব্রাশড মেটাল হিট স্প্রেডার
