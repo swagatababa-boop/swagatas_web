@@ -56,159 +56,86 @@
             <p>Have a project in mind or feedback on our apps? Reach out directly!</p>
             <div class="contact-details">
                 <a href="mailto:swagatababa@gmail.com" class="contact-item">📧 swagatababa@gmail.com</a>
-                <a    <script>
+                <a href="https://wa.me" target="_blank" class="contact-item">💬 WhatsApp: +91 8250431769</a>
+            </div>
+        </div>
+    </section>
+    <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>    <script>
         var c = document.getElementById('processor3D'), x = c.getContext('2d'), w = 0, h = 0, lw = 0, t = 0;
         function sz() { if (window.innerWidth !== lw) { lw = w = c.width = window.innerWidth; h = c.height = Math.max(window.innerHeight, document.documentElement.clientHeight); } }
         window.addEventListener('resize', sz); sz();
-
         var firePlumes = [], embers = [];
         for (var k = 0; k < 64; k++) firePlumes.push({ life: Math.random(), spd: 0.36 + (k % 5) * 0.06, ang: (k / 64) * Math.PI * 2, ox: (Math.random() - 0.5) * 2.2, oy: (Math.random() - 0.4) * 2.0, sway: 0.48 + (k % 4) * 0.14, phase: k * 1.17, rad: 0.95 + (k % 4) * 0.28 });
         for (var j = 0; j < 130; j++) embers.push({ life: Math.random(), spd: 0.24 + (j % 6) * 0.055, ang: (j / 130) * Math.PI * 2, ox: (Math.random() - 0.5) * 3.0, oy: (Math.random() - 0.3) * 2.6, sway: 0.42 + (j % 5) * 0.11, phase: j * 0.83, sz: 1.6 + (j % 4) * 1.2 });
-
         function p3(px, py, pz, rx, ry, rz, cx, cy) {
             var x0 = px * Math.cos(rz) - py * Math.sin(rz), y0 = px * Math.sin(rz) + py * Math.cos(rz);
             var y1 = y0 * Math.cos(rx) + pz * Math.sin(rx), z1 = -y0 * Math.sin(rx) + pz * Math.cos(rx);
             var x2 = x0 * Math.cos(ry) + z1 * Math.sin(ry), z2 = -x0 * Math.sin(ry) + z1 * Math.cos(ry);
-            var s = 740 / (860 - z2);
-            return { x: cx + x2 * s, y: cy + y1 * s, s: s, z: z2 };
+            var s = 740 / (860 - z2); return { x: cx + x2 * s, y: cy + y1 * s, s: s, z: z2 };
         }
-
         function box(hw, hh, zb, zt, rx, ry, rz, cx, cy, topC, frontC, sideC, str) {
             var b = [p3(-hw, -hh, zb, rx, ry, rz, cx, cy), p3(hw, -hh, zb, rx, ry, rz, cx, cy), p3(hw, hh, zb, rx, ry, rz, cx, cy), p3(-hw, hh, zb, rx, ry, rz, cx, cy)];
             var u = [p3(-hw, -hh, zt, rx, ry, rz, cx, cy), p3(hw, -hh, zt, rx, ry, rz, cx, cy), p3(hw, hh, zt, rx, ry, rz, cx, cy), p3(-hw, hh, zt, rx, ry, rz, cx, cy)];
-            var fs = [
-                { p: [b[3], b[2], u[2], u[3]], col: frontC, z: b[3].z + b[2].z },
-                { p: [b[1], b[2], u[2], u[1]], col: sideC, z: b[1].z + b[2].z },
-                { p: [b[0], b[3], u[3], u[0]], col: sideC, z: b[0].z + b[3].z },
-                { p: [b[0], b[1], u[1], u[0]], col: frontC, z: b[0].z + b[1].z }
-            ].sort(function (a, b) { return a.z - b.z; });
-            for (var i = 0; i < fs.length; i++) {
-                var f = fs[i];
-                x.beginPath(); x.moveTo(f.p[0].x, f.p[0].y); x.lineTo(f.p[1].x, f.p[1].y); x.lineTo(f.p[2].x, f.p[2].y); x.lineTo(f.p[3].x, f.p[3].y); x.closePath();
-                x.fillStyle = f.col; x.fill();
-                if (str) { x.strokeStyle = str; x.lineWidth = 0.7; x.stroke(); }
-            }
-            x.beginPath(); x.moveTo(u[0].x, u[0].y); x.lineTo(u[1].x, u[1].y); x.lineTo(u[2].x, u[2].y); x.lineTo(u[3].x, u[3].y); x.closePath();
-            x.fillStyle = topC; x.fill();
-            if (str) { x.strokeStyle = str; x.lineWidth = 0.9; x.stroke(); }
+            var fs = [{ p: [b[3], b[2], u[2], u[3]], col: frontC, z: b[3].z + b[2].z }, { p: [b[1], b[2], u[2], u[1]], col: sideC, z: b[1].z + b[2].z }, { p: [b[0], b[3], u[3], u[0]], col: sideC, z: b[0].z + b[3].z }, { p: [b[0], b[1], u[1], u[0]], col: frontC, z: b[0].z + b[1].z }].sort(function (a, b) { return a.z - b.z; });
+            for (var i = 0; i < fs.length; i++) { var f = fs[i]; x.beginPath(); x.moveTo(f.p[0].x, f.p[0].y); x.lineTo(f.p[1].x, f.p[1].y); x.lineTo(f.p[2].x, f.p[2].y); x.lineTo(f.p[3].x, f.p[3].y); x.closePath(); x.fillStyle = f.col; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 0.7; x.stroke(); } }
+            x.beginPath(); x.moveTo(u[0].x, u[0].y); x.lineTo(u[1].x, u[1].y); x.lineTo(u[2].x, u[2].y); x.lineTo(u[3].x, u[3].y); x.closePath(); x.fillStyle = topC; x.fill(); if (str) { x.strokeStyle = str; x.lineWidth = 0.9; x.stroke(); }
         }
-
-        // আসল প্রসেসরের নিচের দিকে বাঁকানো Gull-Wing মেটালিক পিন আঁকার ফাংশন
         function drawBentPin(side, offset, b, rx, ry, rz, cx, cy) {
-            var pts = [];
-            var d0 = b * 0.96, d1 = b * 1.12, d2 = b * 1.22, d3 = b * 1.34;
-            var zTop = b * 0.14, zBot = -b * 0.16;
+            var d0 = b * 0.96, d1 = b * 1.12, d2 = b * 1.22, d3 = b * 1.34, zTop = b * 0.14, zBot = -b * 0.16, pts = [];
             if (side === 0) pts = [[offset, d0, zTop], [offset, d1, zTop], [offset, d2, zBot], [offset, d3, zBot]];
             if (side === 1) pts = [[offset, -d0, zTop], [offset, -d1, zTop], [offset, -d2, zBot], [offset, -d3, zBot]];
             if (side === 2) pts = [[-d0, offset, zTop], [-d1, offset, zTop], [-d2, offset, zBot], [-d3, offset, zBot]];
             if (side === 3) pts = [[d0, offset, zTop], [d1, offset, zTop], [d2, offset, zBot], [d3, offset, zBot]];
-
             var p = pts.map(function (pt) { return p3(pt[0], pt[1], pt[2], rx, ry, rz, cx, cy); });
-            x.save();
-            x.lineCap = 'round';
-            x.lineJoin = 'round';
-            // পিনের ডার্ক মেটাল শ্যাডো বর্ডার
-            x.strokeStyle = '#334155';
-            x.lineWidth = Math.max(2.2, b * 0.045);
+            x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#334155'; x.lineWidth = Math.max(2.2, b * 0.045);
             x.beginPath(); x.moveTo(p[0].x, p[0].y); x.lineTo(p[1].x, p[1].y); x.lineTo(p[2].x, p[2].y); x.lineTo(p[3].x, p[3].y); x.stroke();
-            // পিনের ওপরের চকচকে সিলভার-গোল্ড ধাতব প্রলেপ
-            var pinGrad = x.createLinearGradient(p[0].x, p[0].y, p[3].x, p[3].y);
-            pinGrad.addColorStop(0, '#94a3b8');
-            pinGrad.addColorStop(0.45, '#f8fafc');
-            pinGrad.addColorStop(0.75, '#fbbf24');
-            pinGrad.addColorStop(1, '#d97706');
-            x.strokeStyle = pinGrad;
-            x.lineWidth = Math.max(1.3, b * 0.026);
-            x.beginPath(); x.moveTo(p[0].x, p[0].y); x.lineTo(p[1].x, p[1].y); x.lineTo(p[2].x, p[2].y); x.lineTo(p[3].x, p[3].y); x.stroke();
-            x.restore();
+            var pg = x.createLinearGradient(p[0].x, p[0].y, p[3].x, p[3].y); pg.addColorStop(0, '#94a3b8'); pg.addColorStop(0.45, '#f8fafc'); pg.addColorStop(0.75, '#fbbf24'); pg.addColorStop(1, '#d97706');
+            x.strokeStyle = pg; x.lineWidth = Math.max(1.3, b * 0.026);
+            x.beginPath(); x.moveTo(p[0].x, p[0].y); x.lineTo(p[1].x, p[1].y); x.lineTo(p[2].x, p[2].y); x.lineTo(p[3].x, p[3].y); x.stroke(); x.restore();
         }
-
         function run() {
             x.clearRect(0, 0, w, h);
-            var cx = w / 2, cy = h / 2;
-            var fScale = Math.min(w, h) * 0.45;
-            // আগের সাইজের ৩ ভাগের ২ ভাগ (2/3 Size) করা হলো
-            var b = Math.min(w, h) * 0.11;
+            var cx = w / 2, cy = h / 2, fScale = Math.min(w, h) * 0.45, b = Math.min(w, h) * 0.11;
             var rx = Math.sin(t * 0.72) * 0.58 + Math.cos(t * 0.31) * 0.25, ry = Math.sin(t * 0.53) * 0.58 + Math.sin(t * 0.23) * 0.25, rz = Math.sin(t * 0.37) * 0.35;
-
             x.fillStyle = '#02040a'; x.fillRect(0, 0, w, h);
             x.save(); x.globalCompositeOperation = 'screen';
             var sp = p3(0, 0, -10, rx, ry, rz, cx, cy);
-
             var auraR = fScale * (2.6 + Math.sin(t * 3.1) * 0.12 + Math.cos(t * 5.3) * 0.08);
             var aura = x.createRadialGradient(sp.x, sp.y, b * 0.3, sp.x, sp.y, auraR);
-            aura.addColorStop(0, 'rgba(255, 245, 165, 0.92)');
-            aura.addColorStop(0.25, 'rgba(255, 175, 40, 0.68)');
-            aura.addColorStop(0.55, 'rgba(235, 70, 10, 0.38)');
-            aura.addColorStop(0.82, 'rgba(160, 25, 0, 0.15)');
-            aura.addColorStop(1, 'transparent');
+            aura.addColorStop(0, 'rgba(255, 245, 165, 0.92)'); aura.addColorStop(0.25, 'rgba(255, 175, 40, 0.68)'); aura.addColorStop(0.55, 'rgba(235, 70, 10, 0.38)'); aura.addColorStop(0.82, 'rgba(160, 25, 0, 0.15)'); aura.addColorStop(1, 'transparent');
             x.fillStyle = aura; x.beginPath(); x.arc(sp.x, sp.y, auraR, 0, Math.PI * 2); x.fill();
-
             for (var k = 0; k < firePlumes.length; k++) {
-                var fl = firePlumes[k], p = (t * fl.spd + fl.life) % 1;
-                var outDist = p * fScale * 2.1, riseUp = p * fScale * 1.1;
-                var sway = Math.sin(p * 5.5 + fl.phase + t * 2.1) * fScale * fl.sway * p;
-                var px = sp.x + Math.cos(fl.ang) * (b * 0.9 + outDist) + fl.ox * fScale * 0.28 + sway;
-                var py = sp.y + Math.sin(fl.ang) * (b * 0.9 + outDist) - riseUp + fl.oy * fScale * 0.22;
+                var fl = firePlumes[k], p = (t * fl.spd + fl.life) % 1, outDist = p * fScale * 2.1, riseUp = p * fScale * 1.1, sway = Math.sin(p * 5.5 + fl.phase + t * 2.1) * fScale * fl.sway * p;
+                var px = sp.x + Math.cos(fl.ang) * (b * 0.9 + outDist) + fl.ox * fScale * 0.28 + sway, py = sp.y + Math.sin(fl.ang) * (b * 0.9 + outDist) - riseUp + fl.oy * fScale * 0.22;
                 var r = fScale * fl.rad * (1.1 - p * 0.5) * (0.85 + Math.sin(p * Math.PI) * 0.35);
                 if (r > 3) {
                     var fg = x.createRadialGradient(px, py, 0, px, py, r), alpha = Math.sin(p * Math.PI);
-                    if (p < 0.42) {
-                        fg.addColorStop(0, 'rgba(255, 252, 195, ' + (alpha * 0.58) + ')');
-                        fg.addColorStop(0.45, 'rgba(255, 170, 30, ' + (alpha * 0.4) + ')');
-                        fg.addColorStop(1, 'transparent');
-                    } else {
-                        fg.addColorStop(0, 'rgba(255, 115, 15, ' + (alpha * 0.48) + ')');
-                        fg.addColorStop(0.55, 'rgba(215, 40, 5, ' + (alpha * 0.25) + ')');
-                        fg.addColorStop(1, 'transparent');
-                    }
+                    if (p < 0.42) { fg.addColorStop(0, 'rgba(255, 252, 195, ' + (alpha * 0.58) + ')'); fg.addColorStop(0.45, 'rgba(255, 170, 30, ' + (alpha * 0.4) + ')'); fg.addColorStop(1, 'transparent'); }
+                    else { fg.addColorStop(0, 'rgba(255, 115, 15, ' + (alpha * 0.48) + ')'); fg.addColorStop(0.55, 'rgba(215, 40, 5, ' + (alpha * 0.25) + ')'); fg.addColorStop(1, 'transparent'); }
                     x.fillStyle = fg; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
                 }
             }
-
             for (var j = 0; j < embers.length; j++) {
-                var em = embers[j], ep = (t * em.spd + em.life) % 1;
-                var eOut = ep * fScale * 2.7, eRise = ep * fScale * 1.3;
-                var eSway = Math.sin(ep * 6.5 + em.phase + t * 2.2) * fScale * em.sway * (0.4 + ep);
-                var ex = sp.x + Math.cos(em.ang) * (b * 1.0 + eOut) + eSway;
-                var ey = sp.y + Math.sin(em.ang) * (b * 1.0 + eOut) - eRise;
-                var eAlpha = Math.sin(ep * Math.PI) * (0.68 + 0.32 * Math.sin(t * 10 + em.phase));
+                var em = embers[j], ep = (t * em.spd + em.life) % 1, eOut = ep * fScale * 2.7, eRise = ep * fScale * 1.3, eSway = Math.sin(ep * 6.5 + em.phase + t * 2.2) * fScale * em.sway * (0.4 + ep);
+                var ex = sp.x + Math.cos(em.ang) * (b * 1.0 + eOut) + eSway, ey = sp.y + Math.sin(em.ang) * (b * 1.0 + eOut) - eRise, eAlpha = Math.sin(ep * Math.PI) * (0.68 + 0.32 * Math.sin(t * 10 + em.phase));
                 x.fillStyle = ep < 0.45 ? 'rgba(255, 240, 140, ' + eAlpha + ')' : 'rgba(255, 120, 20, ' + eAlpha + ')';
                 x.beginPath(); x.arc(ex, ey, em.sz * (1.25 - ep * 0.45), 0, Math.PI * 2); x.fill();
             }
             x.restore();
-
-            // চিপের নিচের বাস্তব ছায়া
-            x.save(); x.shadowColor = '#000'; x.shadowBlur = 26;
-            box(b * 1.15, b * 1.15, -b * 0.24, -b * 0.22, rx, ry, rz, cx + 6, cy + 16, 'rgba(0,0,0,0.88)', 'rgba(0,0,0,0.88)', 'rgba(0,0,0,0.88)', null);
-            x.restore();
-
-            // চারদিকের নিচের দিকে বাঁকানো আসল IC মেটাল পিন (৮টি করে প্রতি পাশে = ৩২টি পিন)
-            for (var i = -3.5; i <= 3.5; i += 1) {
-                var off = (i / 4.2) * (b * 0.86);
-                drawBentPin(0, off, b, rx, ry, rz, cx, cy);
-                drawBentPin(1, off, b, rx, ry, rz, cx, cy);
-                drawBentPin(2, off, b, rx, ry, rz, cx, cy);
-                drawBentPin(3, off, b, rx, ry, rz, cx, cy);
-            }
-
-            // আসল ম্যাট কার্বন-সিলিকন সাবস্ট্রেট বেস (Real Dark Matte Silicon Package)
-            var subGrad = x.createLinearGradient(cx - b, cy - b, cx + b, cy + b);
-            subGrad.addColorStop(0, '#1e293b');
-            subGrad.addColorStop(0.5, '#0f172a');
-            subGrad.addColorStop(1, '#020617');
+            x.save(); x.shadowColor = '#000'; x.shadowBlur = 26; box(b * 1.15, b * 1.15, -b * 0.24, -b * 0.22, rx, ry, rz, cx + 6, cy + 16, 'rgba(0,0,0,0.88)', 'rgba(0,0,0,0.88)', 'rgba(0,0,0,0.88)', null); x.restore();
+            for (var i = -3.5; i <= 3.5; i += 1) { var off = (i / 4.2) * (b * 0.86); drawBentPin(0, off, b, rx, ry, rz, cx, cy); drawBentPin(1, off, b, rx, ry, rz, cx, cy); drawBentPin(2, off, b, rx, ry, rz, cx, cy); drawBentPin(3, off, b, rx, ry, rz, cx, cy); }
+            var subGrad = x.createLinearGradient(cx - b, cy - b, cx + b, cy + b); subGrad.addColorStop(0, '#1e293b'); subGrad.addColorStop(0.5, '#0f172a'); subGrad.addColorStop(1, '#020617');
             box(b, b, 0, b * 0.22, rx, ry, rz, cx, cy, subGrad, '#090d16', '#334155', 'rgba(148, 163, 184, 0.35)');
-
-            // সাবস্ট্রেটের ওপরে সূক্ষ্ম সোনালি সার্কিট ট্রেস ও Pin-1 চিহ্ন
-            x.strokeStyle = 'rgba(217, 119, 6, 0.55)';
-            x.lineWidth = 0.8;
+            x.strokeStyle = 'rgba(217, 119, 6, 0.55)'; x.lineWidth = 0.8;
             for (var tr = -3; tr <= 3; tr++) {
-                var toff = (tr / 4) * b * 0.8;
-                var t1 = p3(toff, -b * 0.92, b * 0.225, rx, ry, rz, cx, cy), t2 = p3(toff, b * 0.92, b * 0.225, rx, ry, rz, cx, cy);
-                x.beginPath(); x.moveTo(t1.x, t1.y); x.lineTo(t2.x, t2.y); x.stroke();
-                var t3 = p3(-b * 0.92, toff, b * 0.225, rx, ry, rz, cx, cy), t4 = p3(b * 0.92, toff, b * 0.225, rx, ry, rz, cx, cy);
- href="https://wa.me" target="_blank" class="contact-item">💬 WhatsApp: +91 8250431769</a>
-            </div>
-        </div>
-    </section>
-    <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer>
+                var toff = (tr / 4) * b * 0.8, t1 = p3(toff, -b * 0.92, b * 0.225, rx, ry, rz, cx, cy), t2 = p3(toff, b * 0.92, b * 0.225, rx, ry, rz, cx, cy), t3 = p3(-b * 0.92, toff, b * 0.225, rx, ry, rz, cx, cy), t4 = p3(b * 0.92, toff, b * 0.225, rx, ry, rz, cx, cy);
+                x.beginPath(); x.moveTo(t1.x, t1.y); x.lineTo(t2.x, t2.y); x.stroke(); x.beginPath(); x.moveTo(t3.x, t3.y); x.lineTo(t4.x, t4.y); x.stroke();
+            }
+            var pin1Dot = p3(-b * 0.82, -b * 0.82, b * 0.23, rx, ry, rz, cx, cy); x.fillStyle = '#fbbf24'; x.beginPath(); x.arc(pin1Dot.x, pin1Dot.y, Math.max(1.5, b * 0.04), 0, Math.PI * 2); x.fill();
+            var ihs = x.createLinearGradient(cx - b * 0.75, cy - b * 0.75, cx + b * 0.75, cy + b * 0.75); ihs.addColorStop(0, '#cbd5e1'); ihs.addColorStop(0.35, '#64748b'); ihs.addColorStop(0.65, '#94a3b8'); ihs.addColorStop(1, '#334155');
+            box(b * 0.74, b * 0.74, b * 0.22, b * 0.36, rx, ry, rz, cx, cy, ihs, '#1e293b', '#475569', 'rgba(226, 232, 240, 0.5)');
+            var die = x.createLinearGradient(cx - b * 0.4, cy - b * 0.4, cx + b * 0.4, cy + b * 0.4); die.addColorStop(0, '#0f172a'); die.addColorStop(0.5, '#1e293b'); die.addColorStop(1, '#090d16');
+            box(b * 0.42, b * 0.42, b * 0.36, b * 0.44, rx, ry, rz, cx, cy, die, '#020617', '#334155', 'rgba(148, 163, 184, 0.45)');
+            x.strokeStyle = 'rgba(148, 163, 184, 0.28)'; x.lineWidth = 0.7; var gs = b * 0.36;
+            for (var g = -3; g <= 3; g++) {
+                var p1 = p3(-gs, g * gs * 0.28, b * 0.445, rx, ry, rz, cx, cy), p2 = p3(gs, g * gs * 0.28, b * 0.445, rx, ry, rz, cx, cy); x.beginPath(); x.moveTo(p1.x, p1.y); x.lineTo(p2.x, p2.y); x.stroke();
