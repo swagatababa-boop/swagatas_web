@@ -11,7 +11,8 @@ body,p,.hero p,.app-card p,.service-card p{color:#ffffff !important;font-weight:
 h1,h2,h3,.section-title,.logo{color:#ffffff !important;font-weight:800 !important;text-shadow:0 3px 10px #000 !important;}
 .highlight{color:#38bdf8 !important;text-shadow:0 0 12px #00f2fe !important;}
 .nav-links a,.contact-item,footer,footer a{color:#f8fafc !important;font-weight:700 !important;text-shadow:0 2px 5px #000 !important;}
-.card-3d{position:relative !important;z-index:1;background:rgba(6,12,24,0.62) !important;backdrop-filter:blur(5px);border:2px solid rgba(0,242,254,0.45) !important;box-shadow:0 8px 28px rgba(0,0,0,0.7) !important;}
+.card-3d{position:relative !important;z-index:1;background:rgba(4,8,18,0.14) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border:2px solid rgba(0,242,254,0.5) !important;box-shadow:0 8px 28px rgba(0,0,0,0.45),inset 0 0 18px rgba(255,255,255,0.08) !important;}
+
 .card-3d::before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:3px;z-index:-1;pointer-events:none;background:conic-gradient(from var(--ang),transparent 210deg,#0066ff 280deg,#00f2fe 330deg,#fff 348deg,#00f2fe 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinRay 3s linear infinite;}
 </style>
 </head>
