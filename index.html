@@ -1,123 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SWAGATA'S | Android Apps & 3D Web Development</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SWAGATA'S | Studio</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="processor3D"></canvas>
-    <header>
-        <nav class="glass-nav">
-            <div class="logo">SWAGATA'S</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#apps">Apps</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="privacy.html">Privacy Policy</a></li>
-            </ul>
-        </nav>
-    </header>
-    <section id="home" class="hero">
-        <div class="hero-content card-3d">
-            <h1>Building Next-Gen <span class="highlight">Android Apps</span> & <span class="highlight">3D Websites</span></h1>
-            <p>Welcome to SWAGATA'S Digital Studio. Crafting innovative mobile experiences and modern web solutions.</p>
-            <div class="hero-buttons">
-                <a href="#apps" class="btn primary-btn">Explore 6 Apps</a>
-                <a href="https://wa.me" target="_blank" class="btn secondary-btn">WhatsApp Us</a>
-            </div>
-        </div>
-    </section>
-    <section id="apps" class="section">
-        <h2 class="section-title">Our 6 Android Applications</h2>
-        <div class="grid-container">
-            <div class="card-3d app-card"><div class="app-icon">📱</div><h3>App One</h3><p>Smart utility and daily productivity tool built for speed and simplicity.</p><span class="badge">Coming Soon on Play Store</span></div>
-            <div class="card-3d app-card"><div class="app-icon">⚡</div><h3>App Two</h3><p>Fast, lightweight performance enhancer and user-friendly interface.</p><span class="badge">Coming Soon on Play Store</span></div>
-            <div class="card-3d app-card"><div class="app-icon">🎨</div><h3>App Three</h3><p>Creative design and customization companion for Android devices.</p><span class="badge">Coming Soon on Play Store</span></div>
-            <div class="card-3d app-card"><div class="app-icon">🛡️</div><h3>App Four</h3><p>Secure data management and smart organization for everyday tasks.</p><span class="badge">Coming Soon on Play Store</span></div>
-            <div class="card-3d app-card"><div class="app-icon">🚀</div><h3>App Five</h3><p>Next-level digital assistant engineered for seamless navigation.</p><span class="badge">Coming Soon on Play Store</span></div>
-            <div class="card-3d app-card"><div class="app-icon">🌐</div><h3>App Six</h3><p>Connected smart tools designed to simplify your digital lifestyle.</p><span class="badge">Coming Soon on Play Store</span></div>
-        </div>
-    </section>
-    <section id="services" class="section">
-        <h2 class="section-title">Web Development Services</h2>
-        <div class="grid-container">
-            <div class="card-3d service-card"><h3>3D Interactive Websites</h3><p>Modern, responsive websites with 3D glassmorphism effects and smooth animations.</p></div>
-            <div class="card-3d service-card"><h3>Custom Android Development</h3><p>End-to-end Android application design, development, and Play Store deployment.</p></div>
-            <div class="card-3d service-card"><h3>Business Portfolio & Landing Pages</h3><p>High-converting, fast-loading websites tailored for brands and startups.</p></div>
-        </div>
-    </section>
-    <section id="contact" class="section">
-        <div class="card-3d contact-box">
-            <h2>Get In Touch</h2>
-            <p>Have a project in mind or feedback on our apps? Reach out directly!</p>
-            <div class="contact-details">
-                <a href="mailto:swagatababa@gmail.com" class="contact-item">📧 swagatababa@gmail.com</a>
-                <a href="https://wa.me" target="_blank" class="contact-item">💬 WhatsApp: +91 8250431769</a>
-            </div>
-        </div>
-    </section>
-    <footer><p>&copy; 2026 SWAGATA'S. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p></footer><script>
-var c=document.getElementById('processor3D'),x=c.getContext('2d'),w=0,h=0,lw=0,t=0;
-function sz(){if(innerWidth!==lw){lw=w=c.width=innerWidth;h=c.height=Math.max(innerHeight,document.documentElement.clientHeight);}}
-addEventListener('resize',sz);sz();
-var fp=[],em=[];
-for(var k=0;k<60;k++)fp.push({l:Math.random(),s:0.36+(k%5)*0.06,a:(k/60)*6.283,ox:(Math.random()-0.5)*2.2,oy:(Math.random()-0.4)*2,sw:0.48+(k%4)*0.14,p:k*1.17,r:0.95+(k%4)*0.28});
-for(var j=0;j<120;j++)em.push({l:Math.random(),s:0.24+(j%6)*0.055,a:(j/120)*6.283,sw:0.42+(j%5)*0.11,p:j*0.83,z:1.6+(j%4)*1.2});
-function p3(px,py,pz,rx,ry,rz,cx,cy){
-var x0=px*Math.cos(rz)-py*Math.sin(rz),y0=px*Math.sin(rz)+py*Math.cos(rz),y1=y0*Math.cos(rx)+pz*Math.sin(rx),z1=-y0*Math.sin(rx)+pz*Math.cos(rx),x2=x0*Math.cos(ry)+z1*Math.sin(ry),z2=-x0*Math.sin(ry)+z1*Math.cos(ry),s=740/(860-z2);
+<canvas id="processor3D"></canvas>
+<header><nav class="glass-nav"><div class="logo">SWAGATA'S</div><ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#apps">Apps</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav></header>
+<section id="home" class="hero"><div class="hero-content card-3d"><h1>Crafting Next-Gen <span class="highlight">Android Apps</span> & <span class="highlight">3D Websites</span></h1><p>SWAGATA'S Digital Studio creates fast mobile tools and interactive web experiences.</p><div class="hero-buttons"><a href="#apps" class="btn primary-btn">Explore 6 Apps</a><a href="https://wa.me" target="_blank" class="btn secondary-btn">WhatsApp Us</a></div></div></section>
+<section id="apps" class="section"><h2 class="section-title">Our 6 Android Applications</h2><div class="grid-container">
+<div class="card-3d app-card"><div class="app-icon">📱</div><h3>App One</h3><p>Fast daily utility and smart productivity companion.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">⚡</div><h3>App Two</h3><p>Lightweight system optimizer with clean controls.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🎨</div><h3>App Three</h3><p>Visual customization and creative design suite.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🛡️</div><h3>App Four</h3><p>Private file organizer and everyday task vault.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🚀</div><h3>App Five</h3><p>Intelligent shortcut launcher for quick navigation.</p><span class="badge">Coming Soon</span></div>
+<div class="card-3d app-card"><div class="app-icon">🌐</div><h3>App Six</h3><p>All-in-one connected tools for modern workflows.</p><span class="badge">Coming Soon</span></div>
+</div></section>
+<section id="services" class="section"><h2 class="section-title">Web & App Services</h2><div class="grid-container">
+<div class="card-3d service-card"><h3>3D Interactive Websites</h3><p>Glassmorphism UI with real-time 3D canvas visuals.</p></div>
+<div class="card-3d service-card"><h3>Custom Android Apps</h3><p>Complete Android engineering and Play Store release.</p></div>
+<div class="card-3d service-card"><h3>Brand Landing Pages</h3><p>Responsive, high-speed portfolios for businesses.</p></div>
+</div></section>
+<section id="contact" class="section"><div class="card-3d contact-box"><h2>Get In Touch</h2><div class="contact-details"><a href="mailto:swagatababa@gmail.com" class="contact-item">📧 swagatababa@gmail.com</a><a href="https://wa.me" target="_blank" class="contact-item">💬 +91 8250431769</a></div></div></section>
+<footer><p>&copy; 2026 SWAGATA'S | <a href="privacy.html">Privacy Policy</a></p></footer>
+<script>
+const cv=document.getElementById('processor3D'),g=cv.getContext('2d');let tm=0;
+const fl=Array.from({length:56},(_,k)=>({l:Math.random(),s:0.35+(k%5)*0.06,a:(k/56)*6.283,sw:0.45+(k%4)*0.12,p:k*1.17,r:0.95+(k%4)*0.25}));
+const em=Array.from({length:110},(_,j)=>({l:Math.random(),s:0.24+(j%6)*0.05,a:(j/110)*6.283,sw:0.4+(j%5)*0.1,p:j*0.83,z:1.5+(j%4)*1.1}));
+function pt(x,y,z,rx,ry,rz,cx,cy){
+let x0=x*Math.cos(rz)-y*Math.sin(rz),y0=x*Math.sin(rz)+y*Math.cos(rz),y1=y0*Math.cos(rx)+z*Math.sin(rx),z1=-y0*Math.sin(rx)+z*Math.cos(rx),x2=x0*Math.cos(ry)+z1*Math.sin(ry),z2=-x0*Math.sin(ry)+z1*Math.cos(ry),s=740/(860-z2);
 return{x:cx+x2*s,y:cy+y1*s,z:z2};
 }
-function box(hw,hh,zb,zt,rx,ry,rz,cx,cy,tc,fc,sc,st){
-var b=[p3(-hw,-hh,zb,rx,ry,rz,cx,cy),p3(hw,-hh,zb,rx,ry,rz,cx,cy),p3(hw,hh,zb,rx,ry,rz,cx,cy),p3(-hw,hh,zb,rx,ry,rz,cx,cy)],u=[p3(-hw,-hh,zt,rx,ry,rz,cx,cy),p3(hw,-hh,zt,rx,ry,rz,cx,cy),p3(hw,hh,zt,rx,ry,rz,cx,cy),p3(-hw,hh,zt,rx,ry,rz,cx,cy)];
-var fs=[{p:[b[3],b[2],u[2],u[3]],c:fc,z:b[3].z+b[2].z},{p:[b[1],b[2],u[2],u[1]],c:sc,z:b[1].z+b[2].z},{p:[b[0],b[3],u[3],u[0]],c:sc,z:b[0].z+b[3].z},{p:[b[0],b[1],u[1],u[0]],c:fc,z:b[0].z+b[1].z}].sort(function(a,b){return a.z-b.z;});
-for(var i=0;i<4;i++){var f=fs[i];x.beginPath();x.moveTo(f.p[0].x,f.p[0].y);x.lineTo(f.p[1].x,f.p[1].y);x.lineTo(f.p[2].x,f.p[2].y);x.lineTo(f.p[3].x,f.p[3].y);x.closePath();x.fillStyle=f.c;x.fill();if(st){x.strokeStyle=st;x.lineWidth=0.7;x.stroke();}}
-x.beginPath();x.moveTo(u[0].x,u[0].y);x.lineTo(u[1].x,u[1].y);x.lineTo(u[2].x,u[2].y);x.lineTo(u[3].x,u[3].y);x.closePath();x.fillStyle=tc;x.fill();if(st){x.strokeStyle=st;x.lineWidth=0.9;x.stroke();}
+function bx(hw,hh,zb,zt,rx,ry,rz,cx,cy,tc,fc,sc,st){
+let b=[pt(-hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,hh,zb,rx,ry,rz,cx,cy),pt(-hw,hh,zb,rx,ry,rz,cx,cy)],u=[pt(-hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,hh,zt,rx,ry,rz,cx,cy),pt(-hw,hh,zt,rx,ry,rz,cx,cy)];
+[{p:[b[3],b[2],u[2],u[3]],c:fc,z:b[3].z+b[2].z},{p:[b[1],b[2],u[2],u[1]],c:sc,z:b[1].z+b[2].z},{p:[b[0],b[3],u[3],u[0]],c:sc,z:b[0].z+b[3].z},{p:[b[0],b[1],u[1],u[0]],c:fc,z:b[0].z+b[1].z}].sort((a,b)=>a.z-b.z).forEach(f=>{
+g.beginPath();f.p.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.closePath();g.fillStyle=f.c;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.7;g.stroke();}
+});
+g.beginPath();u.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.closePath();g.fillStyle=tc;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.9;g.stroke();}
 }
-function pin(sd,of,b,rx,ry,rz,cx,cy){
-var d0=b*0.96,d1=b*1.12,d2=b*1.22,d3=b*1.34,zt=b*0.14,zb=-b*0.16,q=sd===0?[[of,d0,zt],[of,d1,zt],[of,d2,zb],[of,d3,zb]]:sd===1?[[of,-d0,zt],[of,-d1,zt],[of,-d2,zb],[of,-d3,zb]]:sd===2?[[-d0,of,zt],[-d1,of,zt],[-d2,of,zb],[-d3,of,zb]]:[[d0,of,zt],[d1,of,zt],[d2,of,zb],[d3,of,zb]];
-var p=q.map(function(v){return p3(v[0],v[1],v[2],rx,ry,rz,cx,cy);});
-x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle='#334155';x.lineWidth=Math.max(2.2,b*0.045);
-x.beginPath();x.moveTo(p[0].x,p[0].y);x.lineTo(p[1].x,p[1].y);x.lineTo(p[2].x,p[2].y);x.lineTo(p[3].x,p[3].y);x.stroke();
-var pg=x.createLinearGradient(p[0].x,p[0].y,p[3].x,p[3].y);pg.addColorStop(0,'#94a3b8');pg.addColorStop(0.5,'#f8fafc');pg.addColorStop(0.8,'#fbbf24');pg.addColorStop(1,'#d97706');
-x.strokeStyle=pg;x.lineWidth=Math.max(1.3,b*0.026);x.beginPath();x.moveTo(p[0].x,p[0].y);x.lineTo(p[1].x,p[1].y);x.lineTo(p[2].x,p[2].y);x.lineTo(p[3].x,p[3].y);x.stroke();x.restore();
+function lead(sd,of,b,rx,ry,rz,cx,cy){
+let d0=b*0.95,d1=b*1.12,d2=b*1.22,d3=b*1.35,zt=b*0.14,zb=-b*0.17;
+let q=sd===0?[[of,d0,zt],[of,d1,zt],[of,d2,zb],[of,d3,zb]]:sd===1?[[of,-d0,zt],[of,-d1,zt],[of,-d2,zb],[of,-d3,zb]]:sd===2?[[-d0,of,zt],[-d1,of,zt],[-d2,of,zb],[-d3,of,zb]]:[[d0,of,zt],[d1,of,zt],[d2,of,zb],[d3,of,zb]];
+let p=q.map(v=>pt(v[0],v[1],v[2],rx,ry,rz,cx,cy));
+g.save();g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1e293b';g.lineWidth=Math.max(2.3,b*0.046);
+g.beginPath();p.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.stroke();
+let lg=g.createLinearGradient(p[0].x,p[0].y,p[3].x,p[3].y);lg.addColorStop(0,'#94a3b8');lg.addColorStop(0.5,'#f8fafc');lg.addColorStop(0.8,'#fbbf24');lg.addColorStop(1,'#b45309');
+g.strokeStyle=lg;g.lineWidth=Math.max(1.3,b*0.026);g.beginPath();p.forEach((v,i)=>i?g.lineTo(v.x,v.y):g.moveTo(v.x,v.y));g.stroke();g.restore();
 }
-function run(){
-x.clearRect(0,0,w,h);
-var cx=w/2,cy=h/2,fs=Math.min(w,h)*0.45,b=Math.min(w,h)*0.11,rx=Math.sin(t*0.72)*0.58+Math.cos(t*0.31)*0.25,ry=Math.sin(t*0.53)*0.58+Math.sin(t*0.23)*0.25,rz=Math.sin(t*0.37)*0.35;
-x.fillStyle='#02040a';x.fillRect(0,0,w,h);x.save();x.globalCompositeOperation='screen';
-var sp=p3(0,0,-10,rx,ry,rz,cx,cy),ar=fs*(2.6+Math.sin(t*3.1)*0.12),au=x.createRadialGradient(sp.x,sp.y,b*0.3,sp.x,sp.y,ar);
-au.addColorStop(0,'rgba(255,245,165,0.92)');au.addColorStop(0.25,'rgba(255,175,40,0.68)');au.addColorStop(0.55,'rgba(235,70,10,0.38)');au.addColorStop(0.85,'rgba(160,25,0,0.14)');au.addColorStop(1,'transparent');
-x.fillStyle=au;x.beginPath();x.arc(sp.x,sp.y,ar,0,6.283);x.fill();
-for(var k=0;k<fp.length;k++){
-var fl=fp[k],p=(t*fl.s+fl.l)%1,od=p*fs*2.1,ru=p*fs*1.1,sw=Math.sin(p*5.5+fl.p+t*2.1)*fs*fl.sw*p,px=sp.x+Math.cos(fl.a)*(b*0.9+od)+fl.ox*fs*0.28+sw,py=sp.y+Math.sin(fl.a)*(b*0.9+od)-ru+fl.oy*fs*0.22,r=fs*fl.r*(1.1-p*0.5)*(0.85+Math.sin(p*3.1416)*0.35);
-if(r>3){var fg=x.createRadialGradient(px,py,0,px,py,r),al=Math.sin(p*3.1416);if(p<0.42){fg.addColorStop(0,'rgba(255,252,195,'+al*0.58+')');fg.addColorStop(0.45,'rgba(255,170,30,'+al*0.4+')');}else{fg.addColorStop(0,'rgba(255,115,15,'+al*0.48+')');fg.addColorStop(0.55,'rgba(215,40,5,'+al*0.25+')');}fg.addColorStop(1,'transparent');x.fillStyle=fg;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();}
+function loop(){
+if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight;}
+let cx=cv.width/2,cy=cv.height/2,fs=Math.min(cv.width,cv.height)*0.45,b=Math.min(cv.width,cv.height)*0.11;
+let rx=Math.sin(tm*0.72)*0.58+Math.cos(tm*0.31)*0.25,ry=Math.sin(tm*0.53)*0.58+Math.sin(tm*0.23)*0.25,rz=Math.sin(tm*0.37)*0.35;
+g.fillStyle='#02040a';g.fillRect(0,0,cv.width,cv.height);
+g.save();g.globalCompositeOperation='screen';
+let sp=pt(0,0,-10,rx,ry,rz,cx,cy),ar=fs*(2.65+Math.sin(tm*3.1)*0.12),au=g.createRadialGradient(sp.x,sp.y,b*0.3,sp.x,sp.y,ar);
+au.addColorStop(0,'rgba(255,245,165,0.92)');au.addColorStop(0.26,'rgba(255,175,40,0.68)');au.addColorStop(0.56,'rgba(235,70,10,0.38)');au.addColorStop(0.85,'rgba(160,25,0,0.14)');au.addColorStop(1,'transparent');
+g.fillStyle=au;g.beginPath();g.arc(sp.x,sp.y,ar,0,6.283);g.fill();
+fl.forEach(f=>{
+let p=(tm*f.s+f.l)%1,od=p*fs*2.15,ru=p*fs*1.12,sw=Math.sin(p*5.5+f.p+tm*2.1)*fs*f.sw*p,px=sp.x+Math.cos(f.a)*(b*0.9+od)+sw,py=sp.y+Math.sin(f.a)*(b*0.9+od)-ru,r=fs*f.r*(1.1-p*0.5)*(0.85+Math.sin(p*3.1416)*0.35);
+if(r>3){let fg=g.createRadialGradient(px,py,0,px,py,r),al=Math.sin(p*3.1416);fg.addColorStop(0,p<0.42?`rgba(255,252,195,${al*0.58})`:`rgba(255,115,15,${al*0.48})`);fg.addColorStop(0.5,p<0.42?`rgba(255,170,30,${al*0.4})`:`rgba(215,40,5,${al*0.25})`);fg.addColorStop(1,'transparent');g.fillStyle=fg;g.beginPath();g.arc(px,py,r,0,6.283);g.fill();}
+});
+em.forEach(e=>{
+let ep=(tm*e.s+e.l)%1,eo=ep*fs*2.75,er=ep*fs*1.3,es=Math.sin(ep*6.5+e.p+tm*2.2)*fs*e.sw*(0.4+ep),ex=sp.x+Math.cos(e.a)*(b+eo)+es,ey=sp.y+Math.sin(e.a)*(b+eo)-er,ea=Math.sin(ep*3.1416)*(0.68+0.32*Math.sin(tm*10+e.p));
+g.fillStyle=ep<0.45?`rgba(255,240,140,${ea})`:`rgba(255,120,20,${ea})`;g.beginPath();g.arc(ex,ey,e.z*(1.25-ep*0.45),0,6.283);g.fill();
+});
+g.restore();
+g.save();g.shadowColor='#000';g.shadowBlur=24;bx(b*1.16,b*1.16,-b*0.24,-b*0.22,rx,ry,rz,cx+6,cy+16,'rgba(0,0,0,0.88)','rgba(0,0,0,0.88)','rgba(0,0,0,0.88)',null);g.restore();
+for(let i=-3.5;i<=3.5;i+=1){let of=(i/4.2)*b*0.86;[0,1,2,3].forEach(s=>lead(s,of,b,rx,ry,rz,cx,cy));}
+let sg=g.createLinearGradient(cx-b,cy-b,cx+b,cy+b);sg.addColorStop(0,'#1e293b');sg.addColorStop(0.5,'#0f172a');sg.addColorStop(1,'#020617');
+bx(b,b,0,b*0.22,rx,ry,rz,cx,cy,sg,'#090d16','#334155','rgba(148,163,184,0.35)');
+g.strokeStyle='rgba(217,119,6,0.55)';g.lineWidth=0.8;
+for(let tr=-3;tr<=3;tr++){let to=(tr/4)*b*0.8,t1=pt(to,-b*0.92,b*0.225,rx,ry,rz,cx,cy),t2=pt(to,b*0.92,b*0.225,rx,ry,rz,cx,cy),t3=pt(-b*0.92,to,b*0.225,rx,ry,rz,cx,cy),t4=pt(b*0.92,to,b*0.225,rx,ry,rz,cx,cy);g.beginPath();g.moveTo(t1.x,t1.y);g.lineTo(t2.x,t2.y);g.stroke();g.beginPath();g.moveTo(t3.x,t3.y);g.lineTo(t4.x,t4.y);g.stroke();}
+let p1d=pt(-b*0.82,-b*0.82,b*0.23,rx,ry,rz,cx,cy);g.fillStyle='#fbbf24';g.beginPath();g.arc(p1d.x,p1d.y,Math.max(1.5,b*0.04),0,6.283);g.fill();
+let ih=g.createLinearGradient(cx-b*0.75,cy-b*0.75,cx+b*0.75,cy+b*0.75);ih.addColorStop(0,'#cbd5e1');ih.addColorStop(0.4,'#64748b');ih.addColorStop(0.7,'#94a3b8');ih.addColorStop(1,'#334155');
+bx(b*0.74,b*0.74,b*0.22,b*0.36,rx,ry,rz,cx,cy,ih,'#1e293b','#475569','rgba(226,232,240,0.5)');
+let di=g.createLinearGradient(cx-b*0.4,cy-b*0.4,cx+b*0.4,cy+b*0.4);di.addColorStop(0,'#0f172a');di.addColorStop(0.5,'#1e293b');di.addColorStop(1,'#090d16');
+bx(b*0.42,b*0.42,b*0.36,b*0.44,rx,ry,rz,cx,cy,di,'#020617','#334155','rgba(148,163,184,0.45)');
+g.strokeStyle='rgba(148,163,184,0.28)';g.lineWidth=0.7;let gs=b*0.36;
+for(let k=-3;k<=3;k++){let p1=pt(-gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p2=pt(gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p3=pt(k*gs*0.28,-gs,b*0.445,rx,ry,rz,cx,cy),p4=pt(k*gs*0.28,gs,b*0.445,rx,ry,rz,cx,cy);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();g.beginPath();g.moveTo(p3.x,p3.y);g.lineTo(p4.x,p4.y);g.stroke();}
+let o=pt(0,b*0.61,b*0.365,rx,ry,rz,cx,cy),r=pt(50,b*0.61,b*0.365,rx,ry,rz,cx,cy),d=pt(0,b*0.61+50,b*0.365,rx,ry,rz,cx,cy);
+g.save();g.setTransform((r.x-o.x)/50,(r.y-o.y)/50,(d.x-o.x)/50,(d.y-o.y)/50,o.x,o.y);g.fillStyle='#0f172a';g.font='800 '+Math.max(7,b*0.13)+'px sans-serif';g.textAlign='center';g.fillText("SWAGATA'S AI",0,0);g.restore();
+tm+=0.018;requestAnimationFrame(loop);
 }
-for(var j=0;j<em.length;j++){
-var e=em[j],ep=(t*e.s+e.l)%1,eo=ep*fs*2.7,er=ep*fs*1.3,es=Math.sin(ep*6.5+e.p+t*2.2)*fs*e.sw*(0.4+ep),ex=sp.x+Math.cos(e.a)*(b+eo)+es,ey=sp.y+Math.sin(e.a)*(b+eo)-er,ea=Math.sin(ep*3.1416)*(0.68+0.32*Math.sin(t*10+e.p));
-x.fillStyle=ep<0.45?'rgba(255,240,140,'+ea+')':'rgba(255,120,20,'+ea+')';x.beginPath();x.arc(ex,ey,e.z*(1.25-ep*0.45),0,6.283);x.fill();
-}
-x.restore();x.save();x.shadowColor='#000';x.shadowBlur=26;box(b*1.15,b*1.15,-b*0.24,-b*0.22,rx,ry,rz,cx+6,cy+16,'rgba(0,0,0,0.88)','rgba(0,0,0,0.88)','rgba(0,0,0,0.88)',null);x.restore();
-for(var i=-3.5;i<=3.5;i+=1){var of=(i/4.2)*b*0.86;pin(0,of,b,rx,ry,rz,cx,cy);pin(1,of,b,rx,ry,rz,cx,cy);pin(2,of,b,rx,ry,rz,cx,cy);pin(3,of,b,rx,ry,rz,cx,cy);}
-var sg=x.createLinearGradient(cx-b,cy-b,cx+b,cy+b);sg.addColorStop(0,'#1e293b');sg.addColorStop(0.5,'#0f172a');sg.addColorStop(1,'#020617');
-box(b,b,0,b*0.22,rx,ry,rz,cx,cy,sg,'#090d16','#334155','rgba(148,163,184,0.35)');
-x.strokeStyle='rgba(217,119,6,0.55)';x.lineWidth=0.8;
-for(var tr=-3;tr<=3;tr++){var to=(tr/4)*b*0.8,t1=p3(to,-b*0.92,b*0.225,rx,ry,rz,cx,cy),t2=p3(to,b*0.92,b*0.225,rx,ry,rz,cx,cy),t3=p3(-b*0.92,to,b*0.225,rx,ry,rz,cx,cy),t4=p3(b*0.92,to,b*0.225,rx,ry,rz,cx,cy);x.beginPath();x.moveTo(t1.x,t1.y);x.lineTo(t2.x,t2.y);x.stroke();x.beginPath();x.moveTo(t3.x,t3.y);x.lineTo(t4.x,t4.y);x.stroke();}
-var p1d=p3(-b*0.82,-b*0.82,b*0.23,rx,ry,rz,cx,cy);x.fillStyle='#fbbf24';x.beginPath();x.arc(p1d.x,p1d.y,Math.max(1.5,b*0.04),0,6.283);x.fill();
-var ih=x.createLinearGradient(cx-b*0.75,cy-b*0.75,cx+b*0.75,cy+b*0.75);ih.addColorStop(0,'#cbd5e1');ih.addColorStop(0.4,'#64748b');ih.addColorStop(0.7,'#94a3b8');ih.addColorStop(1,'#334155');
-box(b*0.74,b*0.74,b*0.22,b*0.36,rx,ry,rz,cx,cy,ih,'#1e293b','#475569','rgba(226,232,240,0.5)');
-var di=x.createLinearGradient(cx-b*0.4,cy-b*0.4,cx+b*0.4,cy+b*0.4);di.addColorStop(0,'#0f172a');di.addColorStop(0.5,'#1e293b');di.addColorStop(1,'#090d16');
-box(b*0.42,b*0.42,b*0.36,b*0.44,rx,ry,rz,cx,cy,di,'#020617','#334155','rgba(148,163,184,0.45)');
-x.strokeStyle='rgba(148,163,184,0.28)';x.lineWidth=0.7;var gs=b*0.36;
-for(var g=-3;g<=3;g++){var p1=p3(-gs,g*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p2=p3(gs,g*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p3v=p3(g*gs*0.28,-gs,b*0.445,rx,ry,rz,cx,cy),p4v=p3(g*gs*0.28,gs,b*0.445,rx,ry,rz,cx,cy);x.beginPath();x.moveTo(p1.x,p1.y);x.lineTo(p2.x,p2.y);x.stroke();x.beginPath();x.moveTo(p3v.x,p3v.y);x.lineTo(p4v.x,p4v.y);x.stroke();}
-var oP=p3(0,b*0.61,b*0.365,rx,ry,rz,cx,cy),rP=p3(50,b*0.61,b*0.365,rx,ry,rz,cx,cy),dP=p3(0,b*0.61+50,b*0.365,rx,ry,rz,cx,cy);
-x.save();x.setTransform((rP.x-oP.x)/50,(rP.y-oP.y)/50,(dP.x-oP.x)/50,(dP.y-oP.y)/50,oP.x,oP.y);x.fillStyle='#0f172a';x.font='800 '+Math.max(7,b*0.13)+'px Poppins, sans-serif';x.textAlign='center';x.fillText("SWAGATA'S AI",0,0);x.restore();
-t+=0.018;requestAnimationFrame(run);
-}
-run();
+loop();
 </script>
 </body>
 </html>
