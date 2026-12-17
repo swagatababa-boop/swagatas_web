@@ -91,3 +91,21 @@ g.fillStyle=ep<0.45?'rgba(255,240,140,'+ea+')':'rgba(255,115,20,'+ea+')';g.begin
 g.restore();
 let plat=g.createLinearGradient(cx-b*1.65,cy-b*1.65,cx+b*1.65,cy+b*1.65);plat.addColorStop(0,'#0f172a');plat.addColorStop(0.5,'#050811');plat.addColorStop(1,'#010205');
 bx(b*1.68,b*1.68,-b*0.32,-b*0.16,rx,ry,rz,cx,cy,plat,'#010205','#1e293b','rgba(0,242,254,0.55)');
+for(let i=-3.5;i<=3.5;i+=1){let of=(i/4.2)*b*0.86;lead(0,of,b,rx,ry,rz,cx,cy);lead(1,of,b,rx,ry,rz,cx,cy);lead(2,of,b,rx,ry,rz,cx,cy);lead(3,of,b,rx,ry,rz,cx,cy);}
+let sg=g.createLinearGradient(cx-b,cy-b,cx+b,cy+b);sg.addColorStop(0,'#1e293b');sg.addColorStop(0.5,'#0f172a');sg.addColorStop(1,'#020617');
+bx(b,b,-b*0.02,b*0.22,rx,ry,rz,cx,cy,sg,'#090d16','#334155','rgba(148,163,184,0.35)');
+let p1d=pt(-b*0.82,-b*0.82,b*0.23,rx,ry,rz,cx,cy);g.fillStyle='#fbbf24';g.beginPath();g.arc(p1d.x,p1d.y,Math.max(1.5,b*0.04),0,6.283);g.fill();
+let ih=g.createLinearGradient(cx-b*0.75,cy-b*0.75,cx+b*0.75,cy+b*0.75);ih.addColorStop(0,'#cbd5e1');ih.addColorStop(0.4,'#64748b');ih.addColorStop(0.7,'#94a3b8');ih.addColorStop(1,'#334155');
+bx(b*0.74,b*0.74,b*0.22,b*0.36,rx,ry,rz,cx,cy,ih,'#1e293b','#475569','rgba(226,232,240,0.5)');
+let di=g.createLinearGradient(cx-b*0.4,cy-b*0.4,cx+b*0.4,cy+b*0.4);di.addColorStop(0,'#0f172a');di.addColorStop(0.5,'#1e293b');di.addColorStop(1,'#090d16');
+bx(b*0.42,b*0.42,b*0.36,b*0.44,rx,ry,rz,cx,cy,di,'#020617','#334155','rgba(148,163,184,0.45)');
+g.strokeStyle='rgba(148,163,184,0.28)';g.lineWidth=0.7;let gs=b*0.36;
+for(let k=-3;k<=3;k++){let p1=pt(-gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p2=pt(gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p3=pt(k*gs*0.28,-gs,b*0.445,rx,ry,rz,cx,cy),p4=pt(k*gs*0.28,gs,b*0.445,rx,ry,rz,cx,cy);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();g.beginPath();g.moveTo(p3.x,p3.y);g.lineTo(p4.x,p4.y);g.stroke();}
+let o=pt(0,b*0.61,b*0.365,rx,ry,rz,cx,cy),r=pt(50,b*0.61,b*0.365,rx,ry,rz,cx,cy),d=pt(0,b*0.61+50,b*0.365,rx,ry,rz,cx,cy);
+g.save();g.setTransform((r.x-o.x)/50,(r.y-o.y)/50,(d.x-o.x)/50,(d.y-o.y)/50,o.x,o.y);g.fillStyle='#0f172a';g.font='800 '+Math.max(7,b*0.13)+'px sans-serif';g.textAlign='center';g.fillText("SWAGATA'S AI",0,0);g.restore();
+tm+=0.018;requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
