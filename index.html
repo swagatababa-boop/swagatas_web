@@ -42,14 +42,11 @@ for(let k=0;k<36;k++)fl.push({l:Math.random(),s:0.4+(k%5)*0.07,a:k*0.1745,p:k*1.
 for(let m=0;m<30;m++)fb.push({l:Math.random(),s:0.45+(m%5)*0.08,a:m*0.2094,p:m*1.4,r:4.5+(m%4)*2});
 for(let j=0;j<80;j++)em.push({l:Math.random(),s:0.35+(j%6)*0.07,a:j*0.0785,p:j*0.8,z:1.4+(j%3)*0.8});
 function pt(x,y,z,rx,ry,rz,cx,cy){
-let x0=x*Math.cos(rz)-y*Math.sin(rz),y0=x*Math.sin(rz)+y*Math.cos(rz);
-let y1=y0*Math.cos(rx)+z*Math.sin(rx),z1=-y0*Math.sin(rx)+z*Math.cos(rx);
-let x2=x0*Math.cos(ry)+z1*Math.sin(ry),z2=-x0*Math.sin(ry)+z1*Math.cos(ry);
-let s=740/(860-z2);return{x:cx+x2*s,y:cy+y1*s,z:z2};
+let x0=x*Math.cos(rz)-y*Math.sin(rz),y0=x*Math.sin(rz)+y*Math.cos(rz),y1=y0*Math.cos(rx)+z*Math.sin(rx),z1=-y0*Math.sin(rx)+z*Math.cos(rx),x2=x0*Math.cos(ry)+z1*Math.sin(ry),z2=-x0*Math.sin(ry)+z1*Math.cos(ry),s=740/(860-z2);
+return{x:cx+x2*s,y:cy+y1*s,z:z2};
 }
 function bx(hw,hh,zb,zt,rx,ry,rz,cx,cy,tc,fc,sc,st){
-let b=[pt(-hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,hh,zb,rx,ry,rz,cx,cy),pt(-hw,hh,zb,rx,ry,rz,cx,cy)];
-let u=[pt(-hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,hh,zt,rx,ry,rz,cx,cy),pt(-hw,hh,zt,rx,ry,rz,cx,cy)];
+let b=[pt(-hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,hh,zb,rx,ry,rz,cx,cy),pt(-hw,hh,zb,rx,ry,rz,cx,cy)],u=[pt(-hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,hh,zt,rx,ry,rz,cx,cy),pt(-hw,hh,zt,rx,ry,rz,cx,cy)];
 let f=[{p:[b[3],b[2],u[2],u[3]],c:fc,z:b[3].z+b[2].z},{p:[b[1],b[2],u[2],u[1]],c:sc,z:b[1].z+b[2].z},{p:[b[0],b[3],u[3],u[0]],c:sc,z:b[0].z+b[3].z},{p:[b[0],b[1],u[1],u[0]],c:fc,z:b[0].z+b[1].z}].sort((a,b)=>a.z-b.z);
 for(let i=0;i<4;i++){g.beginPath();g.moveTo(f[i].p[0].x,f[i].p[0].y);g.lineTo(f[i].p[1].x,f[i].p[1].y);g.lineTo(f[i].p[2].x,f[i].p[2].y);g.lineTo(f[i].p[3].x,f[i].p[3].y);g.closePath();g.fillStyle=f[i].c;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.7;g.stroke();}}
 g.beginPath();g.moveTo(u[0].x,u[0].y);g.lineTo(u[1].x,u[1].y);g.lineTo(u[2].x,u[2].y);g.lineTo(u[3].x,u[3].y);g.closePath();g.fillStyle=tc;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.9;g.stroke();}
@@ -74,18 +71,15 @@ let sp=pt(0,0,-b*0.22,rx,ry,rz,cx,cy),ar=fs*(1.35+Math.sin(tm*3.4)*0.08),au=g.cr
 au.addColorStop(0,'rgba(255,245,160,0.92)');au.addColorStop(0.35,'rgba(255,150,25,0.6)');au.addColorStop(0.7,'rgba(210,45,5,0.22)');au.addColorStop(1,'transparent');
 g.fillStyle=au;g.beginPath();g.arc(sp.x,sp.y,ar,0,6.283);g.fill();
 for(let k=0;k<fl.length;k++){
-let f=fl[k],p=(tm*f.s+f.l)%1,od=p*fs*1.05,ru=p*fs*0.45,sw=Math.sin(p*5.5+f.p+tm*2)*fs*0.35*p;
-let px=sp.x+Math.cos(f.a)*(b*0.95+od)+sw,py=sp.y+Math.sin(f.a)*(b*0.95+od)-ru,r=fs*f.r*(1-p*0.55);
+let f=fl[k],p=(tm*f.s+f.l)%1,od=p*fs*1.05,ru=p*fs*0.45,sw=Math.sin(p*5.5+f.p+tm*2)*fs*0.35*p,px=sp.x+Math.cos(f.a)*(b*0.95+od)+sw,py=sp.y+Math.sin(f.a)*(b*0.95+od)-ru,r=fs*f.r*(1-p*0.55);
 if(r>2){let fg=g.createRadialGradient(px,py,0,px,py,r),al=Math.sin(p*3.1416);fg.addColorStop(0,'rgba(255,210,80,'+(al*0.55)+')');fg.addColorStop(0.6,'rgba(220,55,10,'+(al*0.28)+')');fg.addColorStop(1,'transparent');g.fillStyle=fg;g.beginPath();g.arc(px,py,r,0,6.283);g.fill();}
 }
 for(let m=0;m<fb.length;m++){
-let q=fb[m],mp=(tm*q.s+q.l)%1,mo=mp*fs*2.55,mr=mp*fs*0.75,ms=Math.sin(mp*5+q.p+tm*2.5)*fs*0.32*mp;
-let mx=sp.x+Math.cos(q.a)*(b*1.05+mo)+ms,my=sp.y+Math.sin(q.a)*(b*1.05+mo)-mr,rad=q.r*(1.15-mp*0.65),ma=Math.sin(mp*3.1416);
+let q=fb[m],mp=(tm*q.s+q.l)%1,mo=mp*fs*2.55,mr=mp*fs*0.75,ms=Math.sin(mp*5+q.p+tm*2.5)*fs*0.32*mp,mx=sp.x+Math.cos(q.a)*(b*1.05+mo)+ms,my=sp.y+Math.sin(q.a)*(b*1.05+mo)-mr,rad=q.r*(1.15-mp*0.65),ma=Math.sin(mp*3.1416);
 if(rad>0.8){let bg=g.createRadialGradient(mx,my,0,mx,my,rad*2.2);bg.addColorStop(0,'rgba(255,250,200,'+(ma*0.95)+')');bg.addColorStop(0.45,'rgba(255,140,20,'+(ma*0.7)+')');bg.addColorStop(1,'transparent');g.fillStyle=bg;g.beginPath();g.arc(mx,my,rad*2.2,0,6.283);g.fill();}
 }
 for(let j=0;j<em.length;j++){
-let e=em[j],ep=(tm*e.s+e.l)%1,eo=ep*fs*2.85,er=ep*fs*0.9,es=Math.sin(ep*6.5+e.p+tm*2.2)*fs*0.3*(0.4+ep);
-let ex=sp.x+Math.cos(e.a)*(b*1.1+eo)+es,ey=sp.y+Math.sin(e.a)*(b*1.1+eo)-er,ea=Math.sin(ep*3.1416)*0.85;
+let e=em[j],ep=(tm*e.s+e.l)%1,eo=ep*fs*2.85,er=ep*fs*0.9,es=Math.sin(ep*6.5+e.p+tm*2.2)*fs*0.3*(0.4+ep),ex=sp.x+Math.cos(e.a)*(b*1.1+eo)+es,ey=sp.y+Math.sin(e.a)*(b*1.1+eo)-er,ea=Math.sin(ep*3.1416)*0.85;
 g.fillStyle=ep<0.45?'rgba(255,240,140,'+ea+')':'rgba(255,115,20,'+ea+')';g.beginPath();g.arc(ex,ey,e.z*(1.2-ep*0.45),0,6.283);g.fill();
 }
 g.restore();
