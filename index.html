@@ -7,12 +7,12 @@
 <style>
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false;}
 @keyframes spinRay{to{--ang:360deg;}}
+*{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
 body,p,.hero p,.app-card p,.service-card p{color:#ffffff !important;font-weight:500 !important;text-shadow:0 2px 6px #000 !important;}
 h1,h2,h3,.section-title,.logo{color:#ffffff !important;font-weight:800 !important;text-shadow:0 3px 10px #000 !important;}
 .highlight{color:#38bdf8 !important;text-shadow:0 0 12px #00f2fe !important;}
 .nav-links a,.contact-item,footer,footer a{color:#f8fafc !important;font-weight:700 !important;text-shadow:0 2px 5px #000 !important;}
-.card-3d{position:relative !important;z-index:1;background:rgba(4,8,18,0.14) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border:2px solid rgba(0,242,254,0.5) !important;box-shadow:0 8px 28px rgba(0,0,0,0.45),inset 0 0 18px rgba(255,255,255,0.08) !important;}
-
+.card-3d,.glass-nav{position:relative !important;z-index:1;background:rgba(4,8,18,0.08) !important;border:2px solid rgba(0,242,254,0.5) !important;box-shadow:0 8px 24px rgba(0,0,0,0.4),inset 0 0 16px rgba(255,255,255,0.08) !important;}
 .card-3d::before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:3px;z-index:-1;pointer-events:none;background:conic-gradient(from var(--ang),transparent 210deg,#0066ff 280deg,#00f2fe 330deg,#fff 348deg,#00f2fe 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinRay 3s linear infinite;}
 </style>
 </head>
@@ -36,7 +36,7 @@ h1,h2,h3,.section-title,.logo{color:#ffffff !important;font-weight:800 !importan
 <section id="contact" class="section"><div class="card-3d contact-box"><h2>Get In Touch</h2><div class="contact-details"><a href="mailto:swagatababa@gmail.com" class="contact-item">📧 swagatababa@gmail.com</a><a href="https://wa.me" target="_blank" class="contact-item">💬 +91 8250431769</a></div></div></section>
 <footer><p>&copy; 2026 SWAGATA'S | <a href="privacy.html">Privacy Policy</a></p></footer>
 <script>
-const cv=document.getElementById('processor3D'),g=cv.getContext('2d');let tm=0;
+const cv=document.getElementById('processor3D'),g=cv.getContext('2d');let tm=0,lw=0;
 const fl=[],fb=[],em=[];
 for(let k=0;k<36;k++)fl.push({l:Math.random(),s:0.4+(k%5)*0.07,a:k*0.1745,p:k*1.1,r:0.5+(k%3)*0.15});
 for(let m=0;m<30;m++)fb.push({l:Math.random(),s:0.45+(m%5)*0.08,a:m*0.2094,p:m*1.4,r:4.5+(m%4)*2});
@@ -65,7 +65,7 @@ let lg=g.createLinearGradient(p[0].x,p[0].y,p[3].x,p[3].y);lg.addColorStop(0,'#9
 g.strokeStyle=lg;g.lineWidth=Math.max(1.3,b*0.026);g.beginPath();g.moveTo(p[0].x,p[0].y);g.lineTo(p[1].x,p[1].y);g.lineTo(p[2].x,p[2].y);g.lineTo(p[3].x,p[3].y);g.stroke();g.restore();
 }
 function loop(){
-if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight;}
+if(innerWidth!==lw){lw=cv.width=innerWidth;cv.height=Math.max(innerHeight,screen.height);}
 let cx=cv.width/2,cy=cv.height/2,b=Math.min(cv.width,cv.height)*0.115,fs=b*1.65;
 let rx=Math.sin(tm*0.72)*0.52+Math.cos(tm*0.31)*0.2,ry=Math.sin(tm*0.53)*0.52+Math.sin(tm*0.23)*0.2,rz=Math.sin(tm*0.37)*0.3;
 g.fillStyle='#02040a';g.fillRect(0,0,cv.width,cv.height);
@@ -91,21 +91,3 @@ g.fillStyle=ep<0.45?'rgba(255,240,140,'+ea+')':'rgba(255,115,20,'+ea+')';g.begin
 g.restore();
 let plat=g.createLinearGradient(cx-b*1.65,cy-b*1.65,cx+b*1.65,cy+b*1.65);plat.addColorStop(0,'#0f172a');plat.addColorStop(0.5,'#050811');plat.addColorStop(1,'#010205');
 bx(b*1.68,b*1.68,-b*0.32,-b*0.16,rx,ry,rz,cx,cy,plat,'#010205','#1e293b','rgba(0,242,254,0.55)');
-for(let i=-3.5;i<=3.5;i+=1){let of=(i/4.2)*b*0.86;lead(0,of,b,rx,ry,rz,cx,cy);lead(1,of,b,rx,ry,rz,cx,cy);lead(2,of,b,rx,ry,rz,cx,cy);lead(3,of,b,rx,ry,rz,cx,cy);}
-let sg=g.createLinearGradient(cx-b,cy-b,cx+b,cy+b);sg.addColorStop(0,'#1e293b');sg.addColorStop(0.5,'#0f172a');sg.addColorStop(1,'#020617');
-bx(b,b,-b*0.02,b*0.22,rx,ry,rz,cx,cy,sg,'#090d16','#334155','rgba(148,163,184,0.35)');
-let p1d=pt(-b*0.82,-b*0.82,b*0.23,rx,ry,rz,cx,cy);g.fillStyle='#fbbf24';g.beginPath();g.arc(p1d.x,p1d.y,Math.max(1.5,b*0.04),0,6.283);g.fill();
-let ih=g.createLinearGradient(cx-b*0.75,cy-b*0.75,cx+b*0.75,cy+b*0.75);ih.addColorStop(0,'#cbd5e1');ih.addColorStop(0.4,'#64748b');ih.addColorStop(0.7,'#94a3b8');ih.addColorStop(1,'#334155');
-bx(b*0.74,b*0.74,b*0.22,b*0.36,rx,ry,rz,cx,cy,ih,'#1e293b','#475569','rgba(226,232,240,0.5)');
-let di=g.createLinearGradient(cx-b*0.4,cy-b*0.4,cx+b*0.4,cy+b*0.4);di.addColorStop(0,'#0f172a');di.addColorStop(0.5,'#1e293b');di.addColorStop(1,'#090d16');
-bx(b*0.42,b*0.42,b*0.36,b*0.44,rx,ry,rz,cx,cy,di,'#020617','#334155','rgba(148,163,184,0.45)');
-g.strokeStyle='rgba(148,163,184,0.28)';g.lineWidth=0.7;let gs=b*0.36;
-for(let k=-3;k<=3;k++){let p1=pt(-gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p2=pt(gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p3=pt(k*gs*0.28,-gs,b*0.445,rx,ry,rz,cx,cy),p4=pt(k*gs*0.28,gs,b*0.445,rx,ry,rz,cx,cy);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();g.beginPath();g.moveTo(p3.x,p3.y);g.lineTo(p4.x,p4.y);g.stroke();}
-let o=pt(0,b*0.61,b*0.365,rx,ry,rz,cx,cy),r=pt(50,b*0.61,b*0.365,rx,ry,rz,cx,cy),d=pt(0,b*0.61+50,b*0.365,rx,ry,rz,cx,cy);
-g.save();g.setTransform((r.x-o.x)/50,(r.y-o.y)/50,(d.x-o.x)/50,(d.y-o.y)/50,o.x,o.y);g.fillStyle='#0f172a';g.font='800 '+Math.max(7,b*0.13)+'px sans-serif';g.textAlign='center';g.fillText("SWAGATA'S AI",0,0);g.restore();
-tm+=0.018;requestAnimationFrame(loop);
-}
-loop();
-</script>
-</body>
-</html>
