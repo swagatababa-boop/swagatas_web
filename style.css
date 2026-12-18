@@ -3,7 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
 }
 
 body {
@@ -59,7 +59,6 @@ body {
     text-decoration: none;
     font-weight: 500;
     font-size: 0.98rem;
-    transition: color 0.3s;
 }
 
 .nav-links a:hover {
@@ -115,7 +114,6 @@ body {
     border-radius: 30px;
     text-decoration: none;
     font-weight: 600;
-    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .primary-btn {
@@ -128,10 +126,6 @@ body {
     background: rgba(4, 7, 17, 0.65);
     color: #00f2fe;
     border: 1px solid rgba(0, 242, 254, 0.6);
-}
-
-.btn:hover {
-    transform: translateY(-4px);
 }
 
 .section {
@@ -149,24 +143,30 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 28px;
-    perspective: 1200px;
 }
 
-/* Zero-Blur Crystal Clear Cards so 3D Chip stays 100% sharp underneath */
+/* Zero-Blur Crystal Clear Static Cards (All tilt/hover/border animations removed) */
 .card-3d {
     background: rgba(4, 8, 18, 0.28);
-    border: 1px solid rgba(0, 242, 254, 0.45);
-    border-top: 1px solid rgba(255, 255, 255, 0.45);
-    border-left: 1px solid rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(0, 242, 254, 0.55);
     border-radius: 20px;
     padding: 30px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
-    transition: transform 0.4s ease, border-color 0.4s ease;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
 }
 
-.card-3d:hover {
-    transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
-    border-color: #00f2fe;
+.card-3d:hover,
+.card-3d:active,
+.card-3d:focus {
+    transform: none !important;
+    border-color: rgba(0, 242, 254, 0.55);
+}
+
+.card-3d::before,
+.card-3d::after {
+    animation: none !important;
 }
 
 .app-icon {
@@ -257,6 +257,7 @@ footer a {
         font-size: 1.9rem;
     }
 }
+
 .glass-nav, header, nav {
     position: fixed !important;
     top: 0 !important;
