@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>SWAGATA'S | Studio</title>
 <link rel="stylesheet" href="style.css">
 <style>
@@ -38,168 +37,12 @@ h1,h2,h3,.section-title,.logo{color:#ffffff !important;font-weight:800 !importan
 <section id="contact" class="section"><div class="card-3d contact-box"><h2>Get In Touch</h2><div class="contact-details"><a href="mailto:swagatababa@gmail.com" class="contact-item">📧 swagatababa@gmail.com</a><a href="https://wa.me" target="_blank" class="contact-item">💬 +91 8250431769</a></div></div></section>
 <footer><p>&copy; 2026 SWAGATA'S | <a href="privacy.html">Privacy Policy</a></p></footer>
 <script>
-const cv = document.getElementById('processor3D');
-const g = cv.getContext('2d');
-
-function pt(x, y, z, rx, ry, rz, cx, cy) {
-  let x0 = x * Math.cos(rz) - y * Math.sin(rz);
-  let y0 = x * Math.sin(rz) + y * Math.cos(rz);
-  let y1 = y0 * Math.cos(rx) + z * Math.sin(rx);
-  let z1 = -y0 * Math.sin(rx) + z * Math.cos(rx);
-  let x2 = x0 * Math.cos(ry) + z1 * Math.sin(ry);
-  let z2 = -x0 * Math.sin(ry) + z1 * Math.cos(ry);
-  let s = 740 / (860 - z2);
-  return { x: cx + x2 * s, y: cy + y1 * s, z: z2 };
-}
-
-function bx(hw, hh, zb, zt, rx, ry, rz, cx, cy, tc, fc, sc, st) {
-  let b = [
-    pt(-hw, -hh, zb, rx, ry, rz, cx, cy),
-    pt(hw, -hh, zb, rx, ry, rz, cx, cy),
-    pt(hw, hh, zb, rx, ry, rz, cx, cy),
-    pt(-hw, hh, zb, rx, ry, rz, cx, cy)
-  ];
-  let u = [
-    pt(-hw, -hh, zt, rx, ry, rz, cx, cy),
-    pt(hw, -hh, zt, rx, ry, rz, cx, cy),
-    pt(hw, hh, zt, rx, ry, rz, cx, cy),
-    pt(-hw, hh, zt, rx, ry, rz, cx, cy)
-  ];
-  let f = [
-    { p: [b[3], b[2], u[2], u[3]], c: fc, z: b[3].z + b[2].z },
-    { p: [b[1], b[2], u[2], u[1]], c: sc, z: b[1].z + b[2].z },
-    { p: [b[0], b[3], u[3], u[0]], c: sc, z: b[0].z + b[3].z },
-    { p: [b[0], b[1], u[1], u[0]], c: fc, z: b[0].z + b[1].z }
-  ].sort((a, b) => a.z - b.z);
-  for (let i = 0; i < 4; i++) {
-    g.beginPath();
-    g.moveTo(f[i].p[0].x, f[i].p[0].y);
-    g.lineTo(f[i].p[1].x, f[i].p[1].y);
-    g.lineTo(f[i].p[2].x, f[i].p[2].y);
-    g.lineTo(f[i].p[3].x, f[i].p[3].y);
-    g.closePath();
-    g.fillStyle = f[i].c;
-    g.fill();
-    if (st) { g.strokeStyle = st; g.lineWidth = 0.7; g.stroke(); }
-  }
-  g.beginPath();
-  g.moveTo(u[0].x, u[0].y);
-  g.lineTo(u[1].x, u[1].y);
-  g.lineTo(u[2].x, u[2].y);
-  g.lineTo(u[3].x, u[3].y);
-  g.closePath();
-  g.fillStyle = tc;
-  g.fill();
-  if (st) { g.strokeStyle = st; g.lineWidth = 0.9; g.stroke(); }
-}
-
-function lead(sd, of, b, rx, ry, rz, cx, cy) {
-  let d0 = b * 0.95, d1 = b * 1.12, d2 = b * 1.22, d3 = b * 1.36;
-  let zt = b * 0.14, zb = -b * 0.15;
-  let q = sd === 0 ? [[of, d0, zt], [of, d1, zt], [of, d2, zb], [of, d3, zb]]
-        : sd === 1 ? [[of, -d0, zt], [of, -d1, zt], [of, -d2, zb], [of, -d3, zb]]
-        : sd === 2 ? [[-d0, of, zt], [-d1, of, zt], [-d2, of, zb], [-d3, of, zb]]
-        : [[d0, of, zt], [d1, of, zt], [d2, of, zb], [d3, of, zb]];
-  let p = [
-    pt(q[0][0], q[0][1], q[0][2], rx, ry, rz, cx, cy),
-    pt(q[1][0], q[1][1], q[1][2], rx, ry, rz, cx, cy),
-    pt(q[2][0], q[2][1], q[2][2], rx, ry, rz, cx, cy),
-    pt(q[3][0], q[3][1], q[3][2], rx, ry, rz, cx, cy)
-  ];
-  g.fillStyle = '#f59e0b';
-  g.beginPath();
-  g.arc(p[3].x, p[3].y, Math.max(1.9, b * 0.038), 0, 6.283);
-  g.fill();
-  g.save();
-  g.lineCap = 'round';
-  g.lineJoin = 'round';
-  g.strokeStyle = '#0f172a';
-  g.lineWidth = Math.max(2.3, b * 0.046);
-  g.beginPath();
-  g.moveTo(p[0].x, p[0].y);
-  g.lineTo(p[1].x, p[1].y);
-  g.lineTo(p[2].x, p[2].y);
-  g.lineTo(p[3].x, p[3].y);
-  g.stroke();
-  let lg = g.createLinearGradient(p[0].x, p[0].y, p[3].x, p[3].y);
-  lg.addColorStop(0, '#94a3b8');
-  lg.addColorStop(0.5, '#f8fafc');
-  lg.addColorStop(0.85, '#fbbf24');
-  lg.addColorStop(1, '#d97706');
-  g.strokeStyle = lg;
-  g.lineWidth = Math.max(1.3, b * 0.026);
-  g.beginPath();
-  g.moveTo(p[0].x, p[0].y);
-  g.lineTo(p[1].x, p[1].y);
-  g.lineTo(p[2].x, p[2].y);
-  g.lineTo(p[3].x, p[3].y);
-  g.stroke();
-  g.restore();
-}
-
-function draw3D() {
-  cv.width = window.innerWidth;
-  cv.height = Math.max(window.innerHeight, screen.height);
-  let cx = cv.width / 2;
-  let cy = cv.height * 0.42;
-  let b = Math.min(cv.width, cv.height) * 0.125;
-  let fs = b * 1.85;
-  let rx = 0.38, ry = -0.34, rz = -0.22;
-
-  g.fillStyle = '#02040a';
-  g.fillRect(0, 0, cv.width, cv.height);
-
-  g.save();
-  g.globalCompositeOperation = 'screen';
-
-  let sp = pt(0, 0, -b * 0.22, rx, ry, rz, cx, cy);
-  let ar = fs * 1.9;
-  let au = g.createRadialGradient(sp.x, sp.y, b * 0.15, sp.x, sp.y, ar);
-  au.addColorStop(0, 'rgba(255,255,225,1)');
-  au.addColorStop(0.25, 'rgba(255,205,65,0.95)');
-  au.addColorStop(0.55, 'rgba(250,90,15,0.6)');
-  au.addColorStop(0.85, 'rgba(190,30,5,0.22)');
-  au.addColorStop(1, 'transparent');
-  g.fillStyle = au;
-  g.beginPath();
-  g.arc(sp.x, sp.y, ar, 0, 6.283);
-  g.fill();
-
-  for (let s = 0; s < 32; s++) {
-    let ang = (s / 32) * 6.283 + 0.12;
-    let len = fs * (1.35 + (s % 3) * 0.65);
-    let ex = sp.x + Math.cos(ang) * len;
-    let ey = sp.y + Math.sin(ang) * len;
-    let sg = g.createLinearGradient(sp.x, sp.y, ex, ey);
-    sg.addColorStop(0, 'rgba(255,250,185,0.92)');
-    sg.addColorStop(0.45, 'rgba(255,140,20,0.52)');
-    sg.addColorStop(1, 'transparent');
-    g.strokeStyle = sg;
-    g.lineWidth = 2.8 + (s % 3) * 1.6;
-    g.beginPath();
-    g.moveTo(sp.x, sp.y);
-    g.lineTo(ex, ey);
-    g.stroke();
-  }
-
-  for (let m = 0; m < 55; m++) {
-    let mp = (m * 0.381) % 1;
-    let a = m * 0.114;
-    let mo = mp * fs * 2.8;
-    let mx = sp.x + Math.cos(a) * (b * 1.05 + mo);
-    let my = sp.y + Math.sin(a) * (b * 1.05 + mo);
-    let rad = (5.5 + (m % 4) * 2.5) * (1.3 - mp * 0.5);
-    let bg = g.createRadialGradient(mx, my, 0, mx, my, rad * 2.5);
-    bg.addColorStop(0, 'rgba(255,255,230,0.95)');
-    bg.addColorStop(0.4, 'rgba(255,165,30,0.85)');
-    bg.addColorStop(1, 'transparent');
-    g.fillStyle = bg;
-    g.beginPath();
-    g.arc(mx, my, rad * 2.5, 0, 6.283);
-    g.fill();
-  }
-
-  for (let j = 0; j < 160; j++) {
-    let ep = (j * 0.754) % 1;
-    let a = j * 0.039;
-    let eo = ep * fs * 3.2;
+const cv=document.getElementById('processor3D'),g=cv.getContext('2d');
+function pt(x,y,z,rx,ry,rz,cx,cy){let x0=x*Math.cos(rz)-y*Math.sin(rz),y0=x*Math.sin(rz)+y*Math.cos(rz),y1=y0*Math.cos(rx)+z*Math.sin(rx),z1=-y0*Math.sin(rx)+z*Math.cos(rx),x2=x0*Math.cos(ry)+z1*Math.sin(ry),z2=-x0*Math.sin(ry)+z1*Math.cos(ry),s=740/(860-z2);return{x:cx+x2*s,y:cy+y1*s,z:z2};}
+function bx(hw,hh,zb,zt,rx,ry,rz,cx,cy,tc,fc,sc,st){let b=[pt(-hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,-hh,zb,rx,ry,rz,cx,cy),pt(hw,hh,zb,rx,ry,rz,cx,cy),pt(-hw,hh,zb,rx,ry,rz,cx,cy)],u=[pt(-hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,-hh,zt,rx,ry,rz,cx,cy),pt(hw,hh,zt,rx,ry,rz,cx,cy),pt(-hw,hh,zt,rx,ry,rz,cx,cy)],f=[{p:[b[3],b[2],u[2],u[3]],c:fc,z:b[3].z+b[2].z},{p:[b[1],b[2],u[2],u[1]],c:sc,z:b[1].z+b[2].z},{p:[b[0],b[3],u[3],u[0]],c:sc,z:b[0].z+b[3].z},{p:[b[0],b[1],u[1],u[0]],c:fc,z:b[0].z+b[1].z}].sort((a,b)=>a.z-b.z);for(let i=0;i<4;i++){g.beginPath();g.moveTo(f[i].p[0].x,f[i].p[0].y);g.lineTo(f[i].p[1].x,f[i].p[1].y);g.lineTo(f[i].p[2].x,f[i].p[2].y);g.lineTo(f[i].p[3].x,f[i].p[3].y);g.closePath();g.fillStyle=f[i].c;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.7;g.stroke();}}g.beginPath();g.moveTo(u[0].x,u[0].y);g.lineTo(u[1].x,u[1].y);g.lineTo(u[2].x,u[2].y);g.lineTo(u[3].x,u[3].y);g.closePath();g.fillStyle=tc;g.fill();if(st){g.strokeStyle=st;g.lineWidth=0.9;g.stroke();}}
+function lead(sd,of,b,rx,ry,rz,cx,cy){let d0=b*0.95,d1=b*1.12,d2=b*1.22,d3=b*1.36,zt=b*0.14,zb=-b*0.15,q=sd===0?[[of,d0,zt],[of,d1,zt],[of,d2,zb],[of,d3,zb]]:sd===1?[[of,-d0,zt],[of,-d1,zt],[of,-d2,zb],[of,-d3,zb]]:sd===2?[[-d0,of,zt],[-d1,of,zt],[-d2,of,zb],[-d3,of,zb]]:[[d0,of,zt],[d1,of,zt],[d2,of,zb],[d3,of,zb]],p=[pt(q[0][0],q[0][1],q[0][2],rx,ry,rz,cx,cy),pt(q[1][0],q[1][1],q[1][2],rx,ry,rz,cx,cy),pt(q[2][0],q[2][1],q[2][2],rx,ry,rz,cx,cy),pt(q[3][0],q[3][1],q[3][2],rx,ry,rz,cx,cy)];g.fillStyle='#f59e0b';g.beginPath();g.arc(p[3].x,p[3].y,Math.max(1.9,b*0.038),0,6.283);g.fill();g.save();g.lineCap='round';g.lineJoin='round';g.strokeStyle='#0f172a';g.lineWidth=Math.max(2.3,b*0.046);g.beginPath();g.moveTo(p[0].x,p[0].y);g.lineTo(p[1].x,p[1].y);g.lineTo(p[2].x,p[2].y);g.lineTo(p[3].x,p[3].y);g.stroke();let lg=g.createLinearGradient(p[0].x,p[0].y,p[3].x,p[3].y);lg.addColorStop(0,'#94a3b8');lg.addColorStop(0.5,'#f8fafc');lg.addColorStop(0.85,'#fbbf24');lg.addColorStop(1,'#d97706');g.strokeStyle=lg;g.lineWidth=Math.max(1.3,b*0.026);g.beginPath();g.moveTo(p[0].x,p[0].y);g.lineTo(p[1].x,p[1].y);g.lineTo(p[2].x,p[2].y);g.lineTo(p[3].x,p[3].y);g.stroke();g.restore();}
+function draw3D(){cv.width=innerWidth;cv.height=Math.max(innerHeight,screen.height);let cx=cv.width/2,cy=cv.height*0.42,b=Math.min(cv.width,cv.height)*0.125,fs=b*1.85,rx=0.38,ry=-0.34,rz=-0.22;g.fillStyle='#02040a';g.fillRect(0,0,cv.width,cv.height);g.save();g.globalCompositeOperation='screen';let sp=pt(0,0,-b*0.22,rx,ry,rz,cx,cy),ar=fs*1.95,au=g.createRadialGradient(sp.x,sp.y,b*0.15,sp.x,sp.y,ar);au.addColorStop(0,'rgba(255,255,230,1)');au.addColorStop(0.25,'rgba(255,205,65,0.95)');au.addColorStop(0.55,'rgba(250,90,15,0.62)');au.addColorStop(0.85,'rgba(190,30,5,0.22)');au.addColorStop(1,'transparent');g.fillStyle=au;g.beginPath();g.arc(sp.x,sp.y,ar,0,6.283);g.fill();for(let s=0;s<36;s++){let ang=(s/36)*6.283+0.12,len=fs*(1.4+(s%3)*0.65),ex=sp.x+Math.cos(ang)*len,ey=sp.y+Math.sin(ang)*len,sg=g.createLinearGradient(sp.x,sp.y,ex,ey);sg.addColorStop(0,'rgba(255,250,190,0.95)');sg.addColorStop(0.45,'rgba(255,140,20,0.55)');sg.addColorStop(1,'transparent');g.strokeStyle=sg;g.lineWidth=2.8+(s%3)*1.6;g.beginPath();g.moveTo(sp.x,sp.y);g.lineTo(ex,ey);g.stroke();}for(let m=0;m<60;m++){let mp=(m*0.381)%1,a=m*0.104,mo=mp*fs*2.85,mx=sp.x+Math.cos(a)*(b*1.05+mo),my=sp.y+Math.sin(a)*(b*1.05+mo),rad=(5.5+(m%4)*2.5)*(1.3-mp*0.5),bg=g.createRadialGradient(mx,my,0,mx,my,rad*2.5);bg.addColorStop(0,'rgba(255,255,235,0.98)');bg.addColorStop(0.4,'rgba(255,165,30,0.88)');bg.addColorStop(1,'transparent');g.fillStyle=bg;g.beginPath();g.arc(mx,my,rad*2.5,0,6.283);g.fill();}for(let j=0;j<170;j++){let ep=(j*0.754)%1,a=j*0.037,eo=ep*fs*3.25,ex=sp.x+Math.cos(a)*(b*1.1+eo),ey=sp.y+Math.sin(a)*(b*1.1+eo);g.fillStyle=ep<0.5?'rgba(255,252,195,0.95)':'rgba(255,155,30,0.92)';g.beginPath();g.arc(ex,ey,(2+(j%3)*1.1)*(1.35-ep*0.4),0,6.283);g.fill();}g.restore();let plat=g.createLinearGradient(cx-b*1.65,cy-b*1.65,cx+b*1.65,cy+b*1.65);plat.addColorStop(0,'#0f172a');plat.addColorStop(0.5,'#050811');plat.addColorStop(1,'#010205');bx(b*1.68,b*1.68,-b*0.32,-b*0.16,rx,ry,rz,cx,cy,plat,'#010205','#1e293b','rgba(0,242,254,0.65)');for(let i=-3.5;i<=3.5;i+=1){let of=(i/4.2)*b*0.86;lead(0,of,b,rx,ry,rz,cx,cy);lead(1,of,b,rx,ry,rz,cx,cy);lead(2,of,b,rx,ry,rz,cx,cy);lead(3,of,b,rx,ry,rz,cx,cy);}let sg=g.createLinearGradient(cx-b,cy-b,cx+b,cy+b);sg.addColorStop(0,'#1e293b');sg.addColorStop(0.5,'#0f172a');sg.addColorStop(1,'#020617');bx(b,b,-b*0.02,b*0.22,rx,ry,rz,cx,cy,sg,'#090d16','#334155','rgba(148,163,184,0.45)');let p1d=pt(-b*0.82,-b*0.82,b*0.23,rx,ry,rz,cx,cy);g.fillStyle='#fbbf24';g.beginPath();g.arc(p1d.x,p1d.y,Math.max(1.5,b*0.04),0,6.283);g.fill();let ih=g.createLinearGradient(cx-b*0.75,cy-b*0.75,cx+b*0.75,cy+b*0.75);ih.addColorStop(0,'#cbd5e1');ih.addColorStop(0.4,'#64748b');ih.addColorStop(0.7,'#94a3b8');ih.addColorStop(1,'#334155');bx(b*0.74,b*0.74,b*0.22,b*0.36,rx,ry,rz,cx,cy,ih,'#1e293b','#475569','rgba(226,232,240,0.55)');let di=g.createLinearGradient(cx-b*0.4,cy-b*0.4,cx+b*0.4,cy+b*0.4);di.addColorStop(0,'#0f172a');di.addColorStop(0.5,'#1e293b');di.addColorStop(1,'#090d16');bx(b*0.42,b*0.42,b*0.36,b*0.44,rx,ry,rz,cx,cy,di,'#020617','#334155','rgba(148,163,184,0.5)');g.strokeStyle='rgba(148,163,184,0.32)';g.lineWidth=0.7;let gs=b*0.36;for(let k=-3;k<=3;k++){let p1=pt(-gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p2=pt(gs,k*gs*0.28,b*0.445,rx,ry,rz,cx,cy),p3=pt(k*gs*0.28,-gs,b*0.445,rx,ry,rz,cx,cy),p4=pt(k*gs*0.28,gs,b*0.445,rx,ry,rz,cx,cy);g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();g.beginPath();g.moveTo(p3.x,p3.y);g.lineTo(p4.x,p4.y);g.stroke();}let o=pt(0,b*0.61,b*0.365,rx,ry,rz,cx,cy),r=pt(50,b*0.61,b*0.365,rx,ry,rz,cx,cy),d=pt(0,b*0.61+50,b*0.365,rx,ry,rz,cx,cy);g.save();g.setTransform((r.x-o.x)/50,(r.y-o.y)/50,(d.x-o.x)/50,(d.y-o.y)/50,o.x,o.y);g.fillStyle='#0f172a';g.font='800 '+Math.max(7,b*0.13)+'px sans-serif';g.textAlign='center';g.fillText("SWAGATA'S AI",0,0);g.restore();}
+draw3D();window.addEventListener('resize',draw3D);
+</script>
+</body>
+</html>
