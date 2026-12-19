@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SWAGATA APPS & WEBSITES | Studio</title>
+<title>SWAGATA APPS &amp; WEBSITES | Studio</title>
 <link rel="stylesheet" href="style.css">
 <style>
 *{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
@@ -10,19 +10,22 @@ body,p,.hero p,.app-card p,.service-card p{color:#ffffff !important;font-weight:
 h1,h2,h3,.section-title,.logo{color:#ffffff !important;font-weight:800 !important;text-shadow:0 3px 10px #000 !important;}
 .highlight{color:#00f2fe !important;text-shadow:0 2px 6px #000 !important;}
 .nav-links a,.contact-item,footer,footer a{color:#f8fafc !important;font-weight:700 !important;text-shadow:0 2px 5px #000 !important;}
-.glass-nav{position:fixed !important;top:0 !important;left:0 !important;width:100% !important;z-index:99999 !important;background:rgba(4,8,18,0.88) !important;border-bottom:2px solid rgba(0,242,254,0.55) !important;box-shadow:0 8px 24px rgba(0,0,0,0.65) !important;}
 .card-3d{position:relative !important;z-index:1;background:rgba(4,8,18,0.22) !important;border:2px solid rgba(0,242,254,0.6) !important;box-shadow:0 10px 28px rgba(0,0,0,0.55),inset 0 0 16px rgba(0,242,254,0.12) !important;transform:none !important;transition:none !important;animation:none !important;}
 .card-3d::before,.card-3d::after{display:none !important;content:none !important;animation:none !important;}
-.hero{display:flex !important;justify-content:center !important;padding-top:calc(50vh + 85px) !important;}
-#processor3D{top:-95px !important;}header{position:sticky !important;top:10px !important;z-index:9999 !important;width:94% !important;max-width:1200px !important;margin:10px auto !important;border-radius:20px !important;background:#040814 !important;padding:2px !important;box-shadow:0 10px 30px #000 !important;}
-header::before{content:"";position:absolute;inset:0;border-radius:20px;padding:2.5px;z-index:-1;background:conic-gradient(from var(--ang),#0066ff,#00f2fe,#ffffff,#00f2fe,#0066ff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinRay 3s linear infinite;}
-.glass-nav{width:100% !important;margin:0 !important;border:none !important;border-radius:18px !important;background:#040814 !important;opacity:1 !important;}header .logo, .glass-nav .logo{display:flex !important;flex-direction:column !important;align-items:flex-start !important;line-height:1.15 !important;background:none !important;}header .logo .brand-main, .glass-nav .logo .brand-main{font-size:2.1rem !important;font-weight:900 !important;letter-spacing:2px !important;color:#c084fc !important;-webkit-text-fill-color:#c084fc !important;text-shadow:0 0 12px rgba(168,85,247,0.85),0 2px 4px #000 !important;}header .logo .brand-sub, .glass-nav .logo .brand-sub{font-size:1.25rem !important;font-weight:800 !important;letter-spacing:1.2px !important;color:#00f2fe !important;-webkit-text-fill-color:#00f2fe !important;text-shadow:0 0 10px rgba(0,242,254,0.7),0 2px 4px #000 !important;margin-top:2px !important;}
+.hero{display:flex !important;justify-content:center !important;padding-top:calc(50vh + 115px) !important;}
+#processor3D{position:fixed !important;top:-65px !important;left:0 !important;width:100vw !important;height:100vh !important;z-index:-1 !important;}
+header{position:fixed !important;top:0 !important;left:0 !important;width:100% !important;z-index:99999 !important;background:#040814 !important;border-bottom:2px solid rgba(0,242,254,0.55) !important;box-shadow:0 8px 24px rgba(0,0,0,0.75) !important;}
+.glass-nav{width:100% !important;max-width:1200px !important;margin:0 auto !important;border:none !important;background:transparent !important;display:flex !important;justify-content:space-between !important;align-items:center !important;padding:10px 4% !important;}
+header .logo, .glass-nav .logo{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;line-height:1.1 !important;background:none !important;}
+header .logo .brand-main, .glass-nav .logo .brand-main{font-size:clamp(2.8rem, 11vw, 3.8rem) !important;font-weight:900 !important;letter-spacing:4px !important;margin-right:-4px !important;color:#c084fc !important;-webkit-text-fill-color:#c084fc !important;text-shadow:0 0 14px rgba(168,85,247,0.9),0 2px 4px #000 !important;white-space:nowrap !important;}
+header .logo .brand-sub, .glass-nav .logo .brand-sub{font-size:clamp(1.65rem, 6.2vw, 2.2rem) !important;font-weight:800 !important;letter-spacing:1.2px !important;margin-right:-1.2px !important;color:#00f2fe !important;-webkit-text-fill-color:#00f2fe !important;text-shadow:0 0 10px rgba(0,242,254,0.75),0 2px 4px #000 !important;margin-top:2px !important;white-space:nowrap !important;}
+@media(max-width:768px){.glass-nav{flex-direction:column !important;gap:6px !important;}.hero h1{font-size:1.55rem !important;}.card-3d h3{font-size:1.2rem !important;}}
 </style>
 </head>
 <body>
 <canvas id="processor3D"></canvas>
 <header><nav class="glass-nav"><div class="logo"><span class="brand-main">SWAGATA</span><span class="brand-sub">APPS &amp; WEBSITES</span></div><ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#apps">Apps</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav></header>
-<section id="home" class="hero"><div class="hero-content card-3d"><h1>Crafting Next-Gen <span class="highlight">Android Apps</span> & <span class="highlight">3D Websites</span></h1><p>SWAGATA APPS &amp; WEBSITES Digital Studio creates fast mobile tools and interactive web experiences.</p><div class="hero-buttons"><a href="#apps" class="btn primary-btn">Explore 6 Apps</a><a href="https://wa.me" target="_blank" class="btn secondary-btn">WhatsApp Us</a></div></div></section>
+<section id="home" class="hero"><div class="hero-content card-3d"><h1>Crafting Next-Gen <span class="highlight">Android Apps</span> &amp; <span class="highlight">3D Websites</span></h1><p>SWAGATA APPS &amp; WEBSITES Digital Studio creates fast mobile tools and interactive web experiences.</p><div class="hero-buttons"><a href="#apps" class="btn primary-btn">Explore 6 Apps</a><a href="https://wa.me" target="_blank" class="btn secondary-btn">WhatsApp Us</a></div></div></section>
 <section id="apps" class="section"><h2 class="section-title">Our 6 Android Applications</h2><div class="grid-container">
 <div class="card-3d app-card"><div class="app-icon">📱</div><h3>App One</h3><p>Fast daily utility and smart productivity companion.</p><span class="badge">Coming Soon</span></div>
 <div class="card-3d app-card"><div class="app-icon">⚡</div><h3>App Two</h3><p>Lightweight system optimizer with clean controls.</p><span class="badge">Coming Soon</span></div>
@@ -31,7 +34,7 @@ header::before{content:"";position:absolute;inset:0;border-radius:20px;padding:2
 <div class="card-3d app-card"><div class="app-icon">🚀</div><h3>App Five</h3><p>Intelligent shortcut launcher for quick navigation.</p><span class="badge">Coming Soon</span></div>
 <div class="card-3d app-card"><div class="app-icon">🌐</div><h3>App Six</h3><p>All-in-one connected tools for modern workflows.</p><span class="badge">Coming Soon</span></div>
 </div></section>
-<section id="services" class="section"><h2 class="section-title">Web & App Services</h2><div class="grid-container">
+<section id="services" class="section"><h2 class="section-title">Web &amp; App Services</h2><div class="grid-container">
 <div class="card-3d service-card"><h3>3D Interactive Websites</h3><p>Glassmorphism UI with real-time 3D canvas visuals.</p></div>
 <div class="card-3d service-card"><h3>Custom Android Apps</h3><p>Complete Android engineering and Play Store release.</p></div>
 <div class="card-3d service-card"><h3>Brand Landing Pages</h3><p>Responsive, high-speed portfolios for businesses.</p></div>
