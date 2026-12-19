@@ -213,16 +213,18 @@ function draw3D() {
     g.beginPath(); g.moveTo(p1.x, p1.y); g.lineTo(p2.x, p2.y); g.stroke();
     g.beginPath(); g.moveTo(p3.x, p3.y); g.lineTo(p4.x, p4.y); g.stroke();
   }
-
-  let o = pt(0, b * 0.58, b * 0.365, rx, ry, rz, cx, cy);
-  let r = pt(50, b * 0.58, b * 0.365, rx, ry, rz, cx, cy);
-  let d = pt(0, b * 0.58 + 50, b * 0.365, rx, ry, rz, cx, cy);
+  let o = pt(0, -b * 0.56, b * 0.365, rx, ry, rz, cx, cy);
+  let r = pt(50, -b * 0.56, b * 0.365, rx, ry, rz, cx, cy);
+  let d = pt(0, -b * 0.56 + 50, b * 0.365, rx, ry, rz, cx, cy);
   g.save();
   g.setTransform((r.x - o.x) / 50, (r.y - o.y) / 50, (d.x - o.x) / 50, (d.y - o.y) / 50, o.x, o.y);
   g.fillStyle = '#020617';
-  g.font = '900 ' + Math.max(10, b * 0.15) + 'px sans-serif';
+  g.shadowColor = 'rgba(255,255,255,0.65)';
+  g.shadowBlur = 1.5;
+  g.font = '900 ' + Math.max(12, b * 0.17) + 'px sans-serif';
   g.textAlign = 'center';
-  g.fillText("SWAGATA'S AI", 0, 0);
+  g.textBaseline = 'middle';
+  g.fillText("SWAGATA AI", 0, 0);
   g.restore();
 }
 
@@ -231,3 +233,5 @@ window.addEventListener('resize', draw3D);
 </script>
 </body>
 </html>
+
+  
